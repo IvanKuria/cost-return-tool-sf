@@ -1265,6 +1265,19 @@ function pageColumns(lines: Line[], from: number, to: number, cols: { labels: st
   return { labels: cols.labels, ends, zoneStart: Math.min(...full.map(t => t[0].start)) - 2 };
 }
 
+/** The yield line's label without the "Operations:" column header printed on the same line, its price as "@ $x/unit"
+ *  (the form the repricer reads the sale price from): "$17/Box, Boxes Per Acre:" reads "Boxes Per Acre @ $17/box". */
+function yieldLabel(label: string): string {
+  let l = label.replace(/^Operations?:?\s*/i, '').replace(/\/lbs\.?(?=\s|$)/i, '/lb').trim();
+  const lead = l.match(/^(\$[\d,.]+)\s*\/\s*([A-Za-z]+),\s*(.+?):?$/);
+  if (lead) l = `${lead[3]} @ ${lead[1]}/${lead[2].toLowerCase()}`;
+  return l;
+}
+
+/** A yield line printed in the body of the table ("Total Yield: Dry, In-Shell Pounds Per Acre", "Total Tons Per Acre:",
+ *  "4.5- Bandejas Libras Por Acre:"): quantities, not costs. */
+const YIELD_LINE = /\bYIELD\b|\b(?:TONS|POUNDS|LBS?\.?|CARTONS|BOXES|BINS)\s+PER\s+ACRE\b|\bLIBRAS\s+POR\s+ACRE\b/i;
+
 function rowKind(label: string, section: string): EstablishmentTableRow['kind'] {
   const L = label.toUpperCase();
   if (/^INTEREST ON OPERATING/.test(L)) return 'interest';
@@ -1281,6 +1294,12 @@ function rowKind(label: string, section: string): EstablishmentTableRow['kind'] 
   if (/^TOTAL .*(COSTS?|EXPENSES?)\b/.test(L) || /^TOTAL.*(COSTS?|EXPENSES?)$/.test(D)) return 'subtotal';
   if (/^INTERESTONOPERATING/.test(D)) return 'interest';
   if (/^ACCUMULATED|^CUMULATIVE/.test(D)) return 'accumulated';
+  // Spanish: "COSTOS/ACRE DE OPERACIÓN TOTAL" is the operating total; "GANANCIA NETA ...", "RETORNOS NETOS ..." are net rows
+  if (/^COSTOS?\/ACREDEOPERACI[OÓ]NTOTAL/.test(D)) return 'total';
+  if (/^(?:GANANCIAS?|RETORNOS?)\b/.test(L)) return 'net';
+  // Any other total line totals the lines above it, never an item: TOTAL CAPITAL RECOVERY and TOTAL DEPRECIATION (walnut
+  // studies), "Material Costs Total:" (2002 Riverside grapes), "COSTOS AGRONÓMICOS TOTALES". A yield line is not one.
+  if (!YIELD_LINE.test(L) && (/^TOTAL\b/.test(L) || /\bTOTAL(?:ES)?:?$/.test(L))) return 'subtotal';
   if (/OVERHEAD/i.test(section.replace(/\s+/g, ''))) return 'overheadItem';
   return 'operation';
 }
@@ -1352,7 +1371,8 @@ function parseEstablishmentTable(lines: Line[], all: TableHeading[], warn: (s: s
         continue;
       }
       const unbalanced = (x: string) => (x.match(/\(/g) ?? []).length > (x.match(/\)/g) ?? []).length;
-      const looksContinued = /^[a-z0-9)(]/.test(label) || (!!prev && unbalanced(prev.label)) || (!!prev && /[&,;\-–]$/.test(prev.label));
+      // also a label cut after a preposition ("RETORNOS NETOS / ACRE POR ENCIMA DE LOS COSTOS DE" / "EFECTIVO  5,477 ...")
+      const looksContinued = /^[a-z0-9)(]/.test(label) || (!!prev && unbalanced(prev.label)) || (!!prev && /[&,;\-–]$/.test(prev.label)) || (!!prev && /\s(?:DE|DEL|LOS|LAS|OF|THE|FOR|ABOVE|SOBRE)$/.test(prev.label));
       if (prev && prev.kind !== 'heading' && looksContinued && !/:\s*$/.test(label)) {
         if (!toks.length && wrapped === prev) { prev.label = clean(`${prev.label} ${label}`); prev.quote = clean(`${prev.quote} ${raw}`); prev.kind = rowKind(prev.label, section); wrapped = null; continue; }
         if (toks.length && prevOpen) { prev.label = clean(`${prev.label} ${label}`); prev.quote = clean(`${prev.quote} ${raw}`); prev.values = placeValues(toks, cols.ends); prev.kind = rowKind(prev.label, section); continue; }
@@ -1360,7 +1380,7 @@ function parseEstablishmentTable(lines: Line[], all: TableHeading[], warn: (s: s
       wrapped = null;
       // yield or price line under the header (repeats on continuation pages)
       if (sinceHeader === 0 && /(yield|price|\$|per acre|tons? per|lbs? per|pounds per)/i.test(label) && /(per acre|per ton|tons?\b|lbs?\b|pounds|cartons?|boxes|trays?|bins?)/i.test(label) && !/^(total|net|income|accumulated)/i.test(label)) {
-        if (toks.length && !yieldRow) yieldRow = { label: label.replace(/^Operation:?\s*/i, ''), values: placeValues(toks, cols.ends), quote: clean(raw) };
+        if (toks.length && !yieldRow) yieldRow = { label: yieldLabel(label), values: placeValues(toks, cols.ends), quote: clean(raw) };
         continue;
       }
       if (/^Operation:?$/i.test(label)) continue;
@@ -1368,7 +1388,9 @@ function parseEstablishmentTable(lines: Line[], all: TableHeading[], warn: (s: s
       sinceHeader++;
       // also a numbered heading without a colon: "II. CASH OVERHEAD COSTS", "III. NON-CASH OVERHEAD COSTS (Depreciation & Interest)"
       const roman = !toks.length && /^(?:I|II|III|IV|V)\.\s+[A-Z][A-Z\s()&,-]*COSTS?\b/.test(label);
-      const isHeading = (/:\s*$/.test(label) && (!toks.length || /costs?:$/i.test(label))) || (!toks.length && /^[A-Za-z][^:()]{1,60}:\s*\([^)]*\)$/.test(label)) || roman;
+      // "Cash Overhead" printed without a colon and without numbers (the almond studies) heads the cash overhead lines
+      const overheadHead = !toks.length && /^(?:Non-?\s*)?Cash\s+Overhead(?:\s+Costs?)?$/i.test(label);
+      const isHeading = (/:\s*$/.test(label) && (!toks.length || /costs?:$/i.test(label))) || (!toks.length && /^[A-Za-z][^:()]{1,60}:\s*\([^)]*\)$/.test(label)) || roman || overheadHead;
       if (isHeading) {
         orphan = null; wrapped = null;
         section = label.replace(/^(?:I|II|III|IV|V)\.\s+/, '').replace(/:\s*(?:\([^)]*\))?\s*$/, '');
@@ -1416,6 +1438,26 @@ function parseEstablishmentTable(lines: Line[], all: TableHeading[], warn: (s: s
       const sum = ops.reduce((s, o) => s + (o.values[c] ?? 0), 0);
       if (Math.abs(sum - v) > Math.max(2, 0.02 * Math.abs(v))) warn(`establishment table: ${r.label} column ${best!.years[c]} prints ${v} but its rows sum to ${sum}`);
     });
+  }
+  // Yield lines in the body are quantities; they must never be summed as costs.
+  best.rows = best.rows.filter(r => {
+    if ((r.kind !== 'operation' && r.kind !== 'overheadItem') || !(YIELD_LINE.test(r.label) || /\(in\s*Cartons?\)/i.test(r.label))) return true;
+    warn(`establishment table: ${r.label} (page ${r.page}) is a yield line, not a cost; left out of the table`);
+    return false;
+  });
+  for (const r of best.rows) {
+    // A total printed with a period for the thousands comma ("2.482" among "2,020 ... 2,830"): whole dollars, so x1000.
+    if (/^(total|net|income|accumulated)$/.test(r.kind)) r.values = r.values.map((v, c) => {
+      const others = r.values.filter((x, k) => k !== c && x != null && x !== 0);
+      if (v == null || !/^-?\d{1,3}\.\d{3}$/.test(String(v)) || !others.length || !others.every(x => Number.isInteger(x) && Math.abs(x!) >= 100)) return v;
+      warn(`establishment table: ${r.label} column ${best!.years[c]} prints ${v} with a period for the thousands comma; read as ${Math.round(v * 1000)} (page ${r.page})`);
+      return Math.round(v * 1000);
+    });
+    // "LESS INCOME FROM PRODUCTION" printed as negatives (2002 Riverside wine grapes): the income itself is the positive amount.
+    if (r.kind === 'income' && /^LESS\b/i.test(r.label) && r.values.some(v => v != null && v < 0) && r.values.every(v => v == null || v <= 0)) {
+      warn(`establishment table: ${r.label} prints the income as negatives to subtract; stored as positive income (page ${r.page})`);
+      r.values = r.values.map(v => v == null || v === 0 ? v : -v);
+    }
   }
   return best;
 }
