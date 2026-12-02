@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/pub/2022/08/17/2022organicstrawberrycc-final_draft-august_2022.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/archived/commodities/strawberries",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-30",
   "archived": true,
   "indexYear": 2022,
   "priceYear": {
@@ -766,6 +766,24 @@
     "materials": 8400,
     "customRent": 0,
     "totalCost": 8400
+   }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 0,
+    "rows": 33,
+    "value": 26499,
+    "page": 11,
+    "quote": "TOTAL CULTURAL COSTS 47.79 12,124 856 568 12,605 346 26,499"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 33,
+    "rows": 5,
+    "value": 65317,
+    "page": 11,
+    "quote": "TOTAL HARVEST COSTS 50.00 38,425 325 142 20,475 5,950 65,317"
    }
   ]
  },

@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/pub/2021/08/12/2021orangessjvsouth.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/current/commodities/oranges",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-14",
   "archived": false,
   "indexYear": 2021,
   "priceYear": {
@@ -528,6 +528,24 @@
     "customRent": 0,
     "totalCost": 73
    }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 0,
+    "rows": 21,
+    "value": 2800,
+    "page": 20,
+    "quote": "TOTAL CULTURAL COSTS 4.36 482 20 12 1,800 485 2,800"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 21,
+    "rows": 3,
+    "value": 3731,
+    "page": 20,
+    "quote": "TOTAL HARVEST COSTS 0.00 0 0 0 73 3,659 3,731"
+   }
   ]
  },
  "equipment": [
@@ -906,6 +924,105 @@
    "DEC"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 149,
+    "cash": 185,
+    "harvest": false,
+    "interest": 0.5
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 1277,
+    "cash": 1300,
+    "harvest": true,
+    "interest": 4.74
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 207,
+    "cash": 230,
+    "harvest": false,
+    "interest": 5.41
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 1715,
+    "cash": 1880,
+    "harvest": true,
+    "interest": 11.09
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 257,
+    "cash": 281,
+    "harvest": false,
+    "interest": 11.91
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 343,
+    "cash": 367,
+    "harvest": false,
+    "interest": 13.01
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 325,
+    "cash": 361,
+    "harvest": false,
+    "interest": 14.05
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 236,
+    "cash": 259,
+    "harvest": false,
+    "interest": 14.78
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 197,
+    "cash": 220,
+    "harvest": false,
+    "interest": 15.39
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 357,
+    "cash": 481,
+    "harvest": false,
+    "interest": 16.52
+   },
+   {
+    "label": "NOV",
+    "month": 10,
+    "operating": 1446,
+    "cash": 1469,
+    "harvest": true,
+    "interest": 21.27
+   },
+   {
+    "label": "DEC",
+    "month": 11,
+    "operating": 148,
+    "cash": 313,
+    "harvest": false,
+    "interest": 0
+   }
+  ],
+  "interestTotal": 128,
   "page": 24,
   "quote": "MONTHLY PER ACRE CASH COSTS TO PRODUCE ORANGES"
  },

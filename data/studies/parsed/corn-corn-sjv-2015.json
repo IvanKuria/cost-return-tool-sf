@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/8a/b9/8ab9b6ef-72ca-4762-af3c-50b487da72c5/corn-sjv-2015.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/current/commodities/corn",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-14",
   "archived": false,
   "indexYear": 2015,
   "priceYear": {
@@ -59,7 +59,12 @@
    "page": 6,
    "quote": "The interest rate of 4.25% is used to calculate capital recovery."
   },
-  "operatingInterestRatePct": null,
+  "operatingInterestRatePct": {
+   "value": 5.75,
+   "unit": "%",
+   "page": 5,
+   "quote": "Interest on operating capital is based on cash operating costs and is calculated monthly until harvest at a nominal rate of 5.75% per year."
+  },
   "laborMachineRate": {
    "value": 17,
    "unit": "$/hr",
@@ -470,6 +475,32 @@
     "materials": 0,
     "customRent": 75,
     "totalCost": 75
+   }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL PRE-PLANT COSTS",
+    "from": 0,
+    "rows": 8,
+    "value": 182,
+    "page": 9,
+    "quote": "TOTAL PRE-PLANT COSTS 0.82 23 43 16 60 40 182"
+   },
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 8,
+    "rows": 10,
+    "value": 920,
+    "page": 9,
+    "quote": "TOTAL CULTURAL COSTS 1.35 128 36 15 725 15 920"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 18,
+    "rows": 1,
+    "value": 75,
+    "page": 9,
+    "quote": "TOTAL HARVEST COSTS 0.00 0 0 0 0 75 75"
    }
   ]
  },
@@ -1251,6 +1282,105 @@
    "DEC"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 17,
+    "cash": 19,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 1,
+    "cash": 2,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 368,
+    "cash": 368,
+    "harvest": false,
+    "interest": 2
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 11,
+    "cash": 12,
+    "harvest": false,
+    "interest": 2
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 268,
+    "cash": 269,
+    "harvest": false,
+    "interest": 3
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 190,
+    "cash": 190,
+    "harvest": false,
+    "interest": 4
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 157,
+    "cash": 159,
+    "harvest": false,
+    "interest": 5
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 98,
+    "cash": 98,
+    "harvest": false,
+    "interest": 5
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 90,
+    "cash": 490,
+    "harvest": true,
+    "interest": 6
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 1,
+    "cash": 2,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "NOV",
+    "month": 10,
+    "operating": 1,
+    "cash": 2,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "DEC",
+    "month": 11,
+    "operating": 1,
+    "cash": 2,
+    "harvest": false,
+    "interest": 0
+   }
+  ],
+  "interestTotal": 27,
   "page": 11,
   "quote": "MONTHLY COSTS PER ACRE TO PRODUCE GRAIN CORN"
  },

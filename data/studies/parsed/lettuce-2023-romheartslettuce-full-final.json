@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/pub/2023/08/04/2023-romheartslettuce-full-final.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/current/commodities/lettuce",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-14",
   "archived": false,
   "indexYear": 2023,
   "priceYear": {
@@ -562,6 +562,24 @@
     "materials": 0,
     "customRent": 1148,
     "totalCost": 1148
+   }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 0,
+    "rows": 22,
+    "value": 4642,
+    "page": 11,
+    "quote": "TOTAL CULTURAL COSTS 26.32 929 461 242 2,343 666 4,642"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 22,
+    "rows": 3,
+    "value": 9393,
+    "page": 11,
+    "quote": "TOTAL HARVEST COSTS 0.00 0 0 0 0 9,393 9,393"
    }
   ]
  },
@@ -1326,6 +1344,57 @@
    "APR"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "NOV",
+    "month": 10,
+    "operating": 457,
+    "cash": 528,
+    "harvest": false,
+    "interest": 3
+   },
+   {
+    "label": "DEC",
+    "month": 11,
+    "operating": 332,
+    "cash": 403,
+    "harvest": false,
+    "interest": 5
+   },
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 1164,
+    "cash": 1235,
+    "harvest": false,
+    "interest": 11
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 1635,
+    "cash": 1711,
+    "harvest": false,
+    "interest": 21
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 515,
+    "cash": 586,
+    "harvest": false,
+    "interest": 24
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 10075,
+    "cash": 11879,
+    "harvest": true,
+    "interest": 82
+   }
+  ],
+  "interestTotal": 145,
   "page": 14,
   "quote": "MONTHLY COSTS PER ACRE TO PRODUCE AND HARVEST ROMAINE HEARTS LETTUCE"
  },

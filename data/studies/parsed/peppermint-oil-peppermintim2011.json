@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/98/24/9824704c-852f-49e2-9f0c-fc78c330d0d3/peppermintim2011.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/archived/commodities/peppermint-oil",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-30",
   "archived": true,
   "indexYear": 2011,
   "priceYear": {
@@ -64,7 +64,12 @@
    "page": 8,
    "quote": "The interest rate of 4.75% used to calculate capital recovery cost is the effective long term interest rate in January 2011."
   },
-  "operatingInterestRatePct": null,
+  "operatingInterestRatePct": {
+   "value": 5.75,
+   "unit": "%",
+   "page": 7,
+   "quote": "Interest on operating capital is based on cash operating costs and is calculated monthly until harvest at a nominal rate of 5.75% per year."
+  },
   "laborMachineRate": {
    "value": 15,
    "unit": "$/hr",
@@ -460,6 +465,24 @@
     "materials": 0,
     "customRent": 7,
     "totalCost": 134
+   }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL Cultural COSTS",
+    "from": 0,
+    "rows": 14,
+    "value": 1092,
+    "page": 14,
+    "quote": "TOTAL Cultural COSTS 14.20 215 21 8 784 64 1,092"
+   },
+   {
+    "label": "TOTAL Harvest COSTS",
+    "from": 14,
+    "rows": 4,
+    "value": 565,
+    "page": 14,
+    "quote": "TOTAL Harvest COSTS 2.90 57 69 18 10 411 565"
    }
   ]
  },
@@ -1165,6 +1188,105 @@
    "OCT"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "NOV",
+    "month": 10,
+    "operating": 56,
+    "cash": 71,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "DEC",
+    "month": 11,
+    "operating": 3,
+    "cash": 19,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 3,
+    "cash": 12,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 5,
+    "cash": 14,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 3,
+    "cash": 17,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 66,
+    "cash": 83,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 164,
+    "cash": 174,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 268,
+    "cash": 278,
+    "harvest": false,
+    "interest": 3
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 267,
+    "cash": 277,
+    "harvest": false,
+    "interest": 4
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 544,
+    "cash": 554,
+    "harvest": true,
+    "interest": 7
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 246,
+    "cash": 256,
+    "harvest": true,
+    "interest": -1
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 48,
+    "cash": 273,
+    "harvest": false,
+    "interest": 0
+   }
+  ],
+  "interestTotal": 15,
   "page": 17,
   "quote": "MONTHLY CASH COSTS PER ACRE TO PRODUCE PEPPERMINT"
  },

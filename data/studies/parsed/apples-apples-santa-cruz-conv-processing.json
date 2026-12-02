@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/9c/bf/9cbfcb79-c037-47fe-af0b-79ec2edb4031/apples-santa-cruz-conv-processing.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/archived/commodities/apples",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-30",
   "archived": true,
   "indexYear": 2014,
   "priceYear": {
@@ -59,7 +59,12 @@
    "page": 8,
    "quote": "The interest rate of 4.75% used to calculate capital recovery cost is the effective long-term interest rate in January 2014."
   },
-  "operatingInterestRatePct": null,
+  "operatingInterestRatePct": {
+   "value": 5.75,
+   "unit": "%",
+   "page": 7,
+   "quote": "Interest on operating capital is based on cash operating costs and is calculated monthly until harvest at a nominal rate of 5.75% per year."
+  },
   "laborMachineRate": {
    "value": 12,
    "unit": "$/hr",
@@ -565,6 +570,32 @@
     "materials": 25,
     "customRent": 0,
     "totalCost": 44
+   }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 0,
+    "rows": 23,
+    "value": 1959,
+    "page": 11,
+    "quote": "TOTAL CULTURAL COSTS 90.91 1,232 83 31 563 50 1,959"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 23,
+    "rows": 1,
+    "value": 1320,
+    "page": 11,
+    "quote": "TOTAL HARVEST COSTS 0.00 0 0 0 0 1,320 1,320"
+   },
+   {
+    "label": "TOTAL POST-HARVEST COSTS",
+    "from": 24,
+    "rows": 3,
+    "value": 113,
+    "page": 11,
+    "quote": "TOTAL POST-HARVEST COSTS 1.76 24 2 1 85 0 113"
    }
   ]
  },
@@ -1162,6 +1193,97 @@
    "OCT"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "DEC",
+    "month": 11,
+    "operating": 790,
+    "cash": 791,
+    "harvest": false,
+    "interest": 4
+   },
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 42,
+    "cash": 44,
+    "harvest": false,
+    "interest": 4
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 108,
+    "cash": 289,
+    "harvest": false,
+    "interest": 4
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 86,
+    "cash": 88,
+    "harvest": false,
+    "interest": 5
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 151,
+    "cash": 153,
+    "harvest": false,
+    "interest": 6
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 65,
+    "cash": 67,
+    "harvest": false,
+    "interest": 6
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 316,
+    "cash": 318,
+    "harvest": false,
+    "interest": 7
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 273,
+    "cash": 454,
+    "harvest": false,
+    "interest": 9
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 135,
+    "cash": 137,
+    "harvest": false,
+    "interest": 9
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 1357,
+    "cash": 1537,
+    "harvest": true,
+    "interest": 16
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 135,
+    "cash": 137,
+    "harvest": false,
+    "interest": -1
+   }
+  ],
+  "interestTotal": 68,
   "page": 15,
   "quote": "MONTHLY COSTS PER ACRE TO PRODUCE PROCESSING APPLES"
  },

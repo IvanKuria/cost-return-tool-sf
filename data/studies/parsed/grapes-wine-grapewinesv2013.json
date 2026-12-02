@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/42/a7/42a7ee28-6775-426d-9e93-e621128aeb5d/grapewinesv2013.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/archived/commodities/grapes–wine",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-30",
   "archived": true,
   "indexYear": 2013,
   "priceYear": {
@@ -59,7 +59,12 @@
    "page": 9,
    "quote": "The interest rate of 4.75% used to calculate capital recovery cost is the effective long term interest rate as of January 2013."
   },
-  "operatingInterestRatePct": null,
+  "operatingInterestRatePct": {
+   "value": 5.75,
+   "unit": "%",
+   "page": 14,
+   "quote": "Interest on Operating Capital @ 5.75% 48"
+  },
   "laborMachineRate": null,
   "laborNonMachineRate": null,
   "laborOverheadPct": null,
@@ -541,6 +546,24 @@
     "customRent": 0,
     "totalCost": 10
    }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL Cultural COSTS",
+    "from": 0,
+    "rows": 23,
+    "value": 1924,
+    "page": 14,
+    "quote": "TOTAL Cultural COSTS 89.30 1,123 120 48 578 55 1,924"
+   },
+   {
+    "label": "TOTAL Harvest COSTS",
+    "from": 23,
+    "rows": 3,
+    "value": 456,
+    "page": 14,
+    "quote": "TOTAL Harvest COSTS 0.00 0 0 0 10 446 456"
+   }
   ]
  },
  "equipment": [
@@ -1008,6 +1031,89 @@
    "OCT"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 259,
+    "cash": 360,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 15,
+    "cash": 194,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 221,
+    "cash": 241,
+    "harvest": false,
+    "interest": 2
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 165,
+    "cash": 185,
+    "harvest": false,
+    "interest": 3
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 449,
+    "cash": 559,
+    "harvest": false,
+    "interest": 5
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 486,
+    "cash": 506,
+    "harvest": false,
+    "interest": 8
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 148,
+    "cash": 263,
+    "harvest": false,
+    "interest": 8
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 92,
+    "cash": 112,
+    "harvest": false,
+    "interest": 9
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 515,
+    "cash": 535,
+    "harvest": true,
+    "interest": 11
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 77,
+    "cash": 97,
+    "harvest": false,
+    "interest": 0
+   }
+  ],
+  "interestTotal": 48,
   "page": 17,
   "quote": "MONTHLY CASH COSTS PER ACRE TO PRODUCE WINE GRAPES"
  },
@@ -1940,6 +2046,8 @@
    "machineLaborFactor",
    "establishmentAccumulated"
   ],
-  "warnings": []
+  "warnings": [
+   "operating interest rate read from the costs table interest row; the text states none"
+  ]
  }
 }

@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/91/0b/910b6b2a-1f01-4697-be7f-0ae88f5ee11b/asparagusvn2013.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/archived/commodities/asparagus",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-30",
   "archived": true,
   "indexYear": 2013,
   "priceYear": {
@@ -64,7 +64,12 @@
    "page": 8,
    "quote": "An interest rate of 4.75% is used to calculate capital recovery."
   },
-  "operatingInterestRatePct": null,
+  "operatingInterestRatePct": {
+   "value": 5.75,
+   "unit": "%",
+   "page": 6,
+   "quote": "Interest on operating capital is based on cash operating costs and is calculated monthly until harvest at a nominal rate of 5.75% per year."
+  },
   "laborMachineRate": {
    "value": 13,
    "unit": "$/hr",
@@ -441,6 +446,24 @@
     "materials": 32,
     "customRent": 0,
     "totalCost": 32
+   }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 0,
+    "rows": 14,
+    "value": 453,
+    "page": 12,
+    "quote": "TOTAL CULTURAL COSTS 5.61 90 53 19 291 0 453"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 14,
+    "rows": 4,
+    "value": 5169,
+    "page": 12,
+    "quote": "TOTAL HARVEST COSTS 14.49 415 159 54 2,253 2,288 5,169"
    }
   ]
  },
@@ -1100,6 +1123,105 @@
    "DEC"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 17,
+    "cash": 34,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 667,
+    "cash": 684,
+    "harvest": true,
+    "interest": 3
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 1748,
+    "cash": 1759,
+    "harvest": true,
+    "interest": 12
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 1725,
+    "cash": 1781,
+    "harvest": true,
+    "interest": 20
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 1159,
+    "cash": 1169,
+    "harvest": true,
+    "interest": 25
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 132,
+    "cash": 142,
+    "harvest": false,
+    "interest": -2
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 42,
+    "cash": 53,
+    "harvest": false,
+    "interest": -1
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 60,
+    "cash": 76,
+    "harvest": false,
+    "interest": -1
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 22,
+    "cash": 33,
+    "harvest": false,
+    "interest": -1
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 3,
+    "cash": 13,
+    "harvest": false,
+    "interest": -1
+   },
+   {
+    "label": "NOV",
+    "month": 10,
+    "operating": 3,
+    "cash": 13,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "DEC",
+    "month": 11,
+    "operating": 99,
+    "cash": 156,
+    "harvest": false,
+    "interest": 0
+   }
+  ],
+  "interestTotal": 54,
   "page": 14,
   "quote": "MONTHLY CASH COSTS PER ACRE TO PRODUCE ASPARAGUS"
  },

@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/0f/72/0f72d185-bf9d-4952-b9d7-f8c122ce5d13/2018tablegrapessjvsheegenefinaldraft.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/current/commodities/grapes–table",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-14",
   "archived": false,
   "indexYear": 2018,
   "priceYear": {
@@ -661,6 +661,24 @@
     "customRent": 0,
     "totalCost": 313
    }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 0,
+    "rows": 30,
+    "value": 6787,
+    "page": 17,
+    "quote": "TOTAL CULTURAL COSTS 10.17 5,217 94 54 1,377 45 6,787"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 30,
+    "rows": 5,
+    "value": 10825,
+    "page": 17,
+    "quote": "TOTAL HARVEST COSTS 2.25 5,414 30 24 3,368 1,989 10,825"
+   }
   ]
  },
  "equipment": [
@@ -1284,6 +1302,89 @@
    "OCT"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 1670,
+    "cash": 1732,
+    "harvest": false,
+    "interest": 7
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 76,
+    "cash": 316,
+    "harvest": false,
+    "interest": 7
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 78,
+    "cash": 140,
+    "harvest": false,
+    "interest": 8
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 1733,
+    "cash": 1795,
+    "harvest": false,
+    "interest": 15
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 1493,
+    "cash": 1555,
+    "harvest": false,
+    "interest": 21
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 1318,
+    "cash": 1380,
+    "harvest": false,
+    "interest": 26
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 189,
+    "cash": 428,
+    "harvest": false,
+    "interest": 27
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 11015,
+    "cash": 11077,
+    "harvest": true,
+    "interest": 72
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 86,
+    "cash": 154,
+    "harvest": false,
+    "interest": -1
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 134,
+    "cash": 196,
+    "harvest": false,
+    "interest": -1
+   }
+  ],
+  "interestTotal": 181,
   "page": 21,
   "quote": "monthly table without a heading"
  },

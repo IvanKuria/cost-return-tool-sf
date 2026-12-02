@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/2e/7a/2e7a8cf0-b7fd-4207-b945-7b4b8a82625c/17processtomatofresnosdi-final_draft.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/current/commodities/tomatoes",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-14",
   "archived": false,
   "indexYear": 2018,
   "priceYear": {
@@ -908,6 +908,48 @@
     "materials": 27,
     "customRent": 0,
     "totalCost": 27
+   }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL PREPLANT COSTS",
+    "from": 0,
+    "rows": 10,
+    "value": 101,
+    "page": 12,
+    "quote": "TOTAL PREPLANT COSTS 0.74 34 34 16 6 11 101"
+   },
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 10,
+    "rows": 32,
+    "value": 2475,
+    "page": 12,
+    "quote": "TOTAL CULTURAL COSTS 3.67 222 46 28 1,358 821 2,475"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 42,
+    "rows": 4,
+    "value": 574,
+    "page": 12,
+    "quote": "TOTAL HARVEST COSTS 1.38 56 55 86 0 377 574"
+   },
+   {
+    "label": "TOTAL POST-HARVEST COSTS",
+    "from": 46,
+    "rows": 3,
+    "value": 123,
+    "page": 13,
+    "quote": "TOTAL POST-HARVEST COSTS 0.37 84 12 5 22 0 123"
+   },
+   {
+    "label": "TOTAL ASSESSMENT COSTS",
+    "from": 49,
+    "rows": 1,
+    "value": 27,
+    "page": 13,
+    "quote": "TOTAL ASSESSMENT COSTS 0.00 0 0 0 27 0 27"
    }
   ]
  },
@@ -2527,6 +2569,105 @@
    "SEP"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 67,
+    "cash": 80,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "NOV",
+    "month": 10,
+    "operating": 46,
+    "cash": 59,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "DEC",
+    "month": 11,
+    "operating": 10,
+    "cash": 24,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 12,
+    "cash": 83,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 11,
+    "cash": 24,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 47,
+    "cash": 60,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 1007,
+    "cash": 1020,
+    "harvest": false,
+    "interest": 5
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 440,
+    "cash": 454,
+    "harvest": false,
+    "interest": 7
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 309,
+    "cash": 322,
+    "harvest": false,
+    "interest": 8
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 348,
+    "cash": 419,
+    "harvest": false,
+    "interest": 9
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 944,
+    "cash": 957,
+    "harvest": true,
+    "interest": 13
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 133,
+    "cash": 190,
+    "harvest": false,
+    "interest": -1
+   }
+  ],
+  "interestTotal": 45,
   "page": 16,
   "quote": "MONTHLY COSTS PER ACRE TO PRODUCE PROCESS TOMATOES"
  },

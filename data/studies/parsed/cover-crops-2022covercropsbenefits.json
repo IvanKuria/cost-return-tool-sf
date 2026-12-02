@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/pub/2022/09/28/2022covercropsbenefits.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/current/commodities/cover-crops",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-14",
   "archived": false,
   "indexYear": 2022,
   "priceYear": {
@@ -204,6 +204,24 @@
     "customRent": 0,
     "totalCost": 0
    }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL PLANT COSTS",
+    "from": 3,
+    "rows": 1,
+    "value": 69,
+    "page": 7,
+    "quote": "TOTAL PLANT COSTS 0.18 6 8 4 50 0 69"
+   },
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 4,
+    "rows": 4,
+    "value": 87,
+    "page": 7,
+    "quote": "TOTAL CULTURAL COSTS 35 20 9 22 0 87"
+   }
   ]
  },
  "equipment": [],
@@ -335,6 +353,57 @@
    "MAR"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 69,
+    "cash": null,
+    "harvest": false,
+    "interest": null
+   },
+   {
+    "label": "NOV",
+    "month": 10,
+    "operating": 0,
+    "cash": null,
+    "harvest": false,
+    "interest": null
+   },
+   {
+    "label": "DEC",
+    "month": 11,
+    "operating": 22,
+    "cash": null,
+    "harvest": false,
+    "interest": null
+   },
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 0,
+    "cash": null,
+    "harvest": false,
+    "interest": null
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 22,
+    "cash": null,
+    "harvest": false,
+    "interest": null
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 43,
+    "cash": null,
+    "harvest": false,
+    "interest": null
+   }
+  ],
+  "interestTotal": null,
   "page": 8,
   "quote": "MONTHLY COSTS PER ACRE TO ESTABLISH AND PRODUCE COVER CROPS"
  },

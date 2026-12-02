@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/63/a9/63a948b0-8cef-4843-b66c-ac27006f726f/safflowersv2011.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/archived/commodities/safflower",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-30",
   "archived": true,
   "indexYear": 2011,
   "priceYear": {
@@ -54,7 +54,12 @@
    "page": 7,
    "quote": "The interest rate of 4.75% is used to calculate capital recovery cost is the effective long term interest rate in January 2011."
   },
-  "operatingInterestRatePct": null,
+  "operatingInterestRatePct": {
+   "value": 5.75,
+   "unit": "%",
+   "page": 9,
+   "quote": "Interest on operating capital @ 5.75% 5"
+  },
   "laborMachineRate": {
    "value": 11.35,
    "unit": "$/hr",
@@ -404,6 +409,24 @@
     "materials": 0,
     "customRent": 0,
     "totalCost": 8
+   }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 0,
+    "rows": 14,
+    "value": 168,
+    "page": 9,
+    "quote": "TOTAL CULTURAL COSTS 1.62 30 34 102 3 168"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 14,
+    "rows": 2,
+    "value": 33,
+    "page": 9,
+    "quote": "TOTAL HARVEST COSTS 0.40 11 22 0 0 33"
    }
   ]
  },
@@ -1117,6 +1140,105 @@
    "SEP"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 23,
+    "cash": 26,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "NOV",
+    "month": 10,
+    "operating": 1,
+    "cash": 4,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "DEC",
+    "month": 11,
+    "operating": 1,
+    "cash": 4,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 1,
+    "cash": 6,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 13,
+    "cash": 16,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 82,
+    "cash": 86,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 20,
+    "cash": 23,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 22,
+    "cash": 25,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 1,
+    "cash": 5,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 1,
+    "cash": 6,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 35,
+    "cash": 38,
+    "harvest": true,
+    "interest": 1
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 6,
+    "cash": 82,
+    "harvest": false,
+    "interest": 0
+   }
+  ],
+  "interestTotal": 5,
   "page": 11,
   "quote": "MONTHLY CASH COSTS PER ACRE to PRODUCE SAFFLOWER"
  },
@@ -1168,6 +1290,7 @@
   ],
   "warnings": [
    "Table 1 prints one combined fuel, lube and repairs column; it is stored under fuel with lubeRepairs null",
+   "operating interest rate read from the costs table interest row; the text states none",
    "3 equipment or investment rows dropped because their columns did not make sense (salvage above price, life outside 1 to 60 years)"
   ]
  }

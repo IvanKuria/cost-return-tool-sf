@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/f5/c0/f5c0ebbd-292b-4bc2-b5c0-bf8d85915c9b/christmastreesn2005.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/archived/commodities/christmas-trees",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-30",
   "archived": true,
   "indexYear": 2005,
   "priceYear": {
@@ -44,7 +44,12 @@
    "page": 9,
    "quote": "The interest rate of 7.65% used to calculate capital recovery cost is the USDA-ERSs ten- year average of California’s agricultural sector long-run rate of return to production assets from current income."
   },
-  "operatingInterestRatePct": null,
+  "operatingInterestRatePct": {
+   "value": 7.65,
+   "unit": "%",
+   "page": 7,
+   "quote": "Interest on operating capital is based on cash operating costs and is calculated monthly until harvest at a nominal rate of 7.65% per year."
+  },
   "laborMachineRate": null,
   "laborNonMachineRate": null,
   "laborOverheadPct": {
@@ -388,6 +393,105 @@
    "Dec"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "Jan",
+    "month": 0,
+    "operating": 0,
+    "cash": null,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "Feb",
+    "month": 1,
+    "operating": 0,
+    "cash": null,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "Mar",
+    "month": 2,
+    "operating": 0,
+    "cash": null,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "Apr",
+    "month": 3,
+    "operating": 7,
+    "cash": null,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "May",
+    "month": 4,
+    "operating": 35,
+    "cash": null,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "Jun",
+    "month": 5,
+    "operating": 16,
+    "cash": null,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "Jul",
+    "month": 6,
+    "operating": 24,
+    "cash": null,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "Aug",
+    "month": 7,
+    "operating": 9,
+    "cash": null,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "Sep",
+    "month": 8,
+    "operating": 9,
+    "cash": null,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "Oct",
+    "month": 9,
+    "operating": 7,
+    "cash": null,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "Nov",
+    "month": 10,
+    "operating": 40,
+    "cash": null,
+    "harvest": true,
+    "interest": 1
+   },
+   {
+    "label": "Dec",
+    "month": 11,
+    "operating": 1641,
+    "cash": null,
+    "harvest": true,
+    "interest": 11
+   }
+  ],
+  "interestTotal": 15,
   "page": 23,
   "quote": "MONTLY CASH COST BY YEAR FO PRODUCE CHRISTMAS TREES – WHITE FIR"
  },

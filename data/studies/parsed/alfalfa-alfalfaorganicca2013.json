@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/bd/a9/bda9c6f9-4ae2-4778-9a39-453fd223b0c7/alfalfaorganicca2013.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/archived/commodities/alfalfa",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-30",
   "archived": true,
   "indexYear": 2013,
   "priceYear": {
@@ -54,7 +54,12 @@
    "page": 9,
    "quote": "An interest rate of 5.75% is used to calculate capital recovery."
   },
-  "operatingInterestRatePct": null,
+  "operatingInterestRatePct": {
+   "value": 5.75,
+   "unit": "%",
+   "page": 7,
+   "quote": "Interest on operating capital is based on cash operating costs and is calculated monthly until harvest at a nominal rate of 5.75% per year."
+  },
   "laborMachineRate": {
    "value": 10.2,
    "unit": "$/hr",
@@ -288,6 +293,24 @@
     "materials": 0,
     "customRent": 350,
     "totalCost": 350
+   }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL Cultural COSTS",
+    "from": 0,
+    "rows": 7,
+    "value": 300,
+    "page": 14,
+    "quote": "TOTAL Cultural COSTS 2.37 34 9 3 231 24 300"
+   },
+   {
+    "label": "TOTAL Harvest COSTS",
+    "from": 7,
+    "rows": 1,
+    "value": 350,
+    "page": 14,
+    "quote": "TOTAL Harvest COSTS 0.00 0 0 0 0 350 350"
    }
   ]
  },
@@ -667,6 +690,105 @@
    "DEC"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 5,
+    "cash": 20,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 2,
+    "cash": 5,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 58,
+    "cash": 61,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 138,
+    "cash": 172,
+    "harvest": true,
+    "interest": 1
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 69,
+    "cash": 72,
+    "harvest": true,
+    "interest": 1
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 70,
+    "cash": 72,
+    "harvest": true,
+    "interest": 2
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 116,
+    "cash": 118,
+    "harvest": true,
+    "interest": 2
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 134,
+    "cash": 136,
+    "harvest": true,
+    "interest": 3
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 71,
+    "cash": 73,
+    "harvest": true,
+    "interest": 3
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 0,
+    "cash": 1,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "NOV",
+    "month": 10,
+    "operating": 0,
+    "cash": 1,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "DEC",
+    "month": 11,
+    "operating": 0,
+    "cash": 33,
+    "harvest": false,
+    "interest": 0
+   }
+  ],
+  "interestTotal": 12,
   "page": 16,
   "quote": "MONTHLY CASH COSTS PER ACRE TO PRODUCE ORGANIC ALFALFA"
  },

@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/52/c9/52c99335-fcc8-44fe-9ce0-6a0bd5fbe006/2017headlettuce-final_-_5-25-2017.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/archived/commodities/lettuce",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-30",
   "archived": true,
   "indexYear": 2017,
   "priceYear": {
@@ -573,6 +573,24 @@
     "materials": 0,
     "customRent": 675,
     "totalCost": 675
+   }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 0,
+    "rows": 23,
+    "value": 2906,
+    "page": 11,
+    "quote": "TOTAL CULTURAL COSTS 29.96 622 243 201 1,486 354 2,906"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 23,
+    "rows": 3,
+    "value": 6975,
+    "page": 11,
+    "quote": "TOTAL HARVEST COSTS 0.00 0 0 0 0 6,975 6,975"
    }
   ]
  },
@@ -1338,6 +1356,65 @@
    "APR"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 318,
+    "cash": 383,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "NOV",
+    "month": 10,
+    "operating": 349,
+    "cash": 414,
+    "harvest": false,
+    "interest": 2
+   },
+   {
+    "label": "DEC",
+    "month": 11,
+    "operating": 12,
+    "cash": 78,
+    "harvest": false,
+    "interest": 3
+   },
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 745,
+    "cash": 826,
+    "harvest": false,
+    "interest": 5
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 658,
+    "cash": 723,
+    "harvest": false,
+    "interest": 8
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 575,
+    "cash": 640,
+    "harvest": false,
+    "interest": 10
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 7290,
+    "cash": 8806,
+    "harvest": true,
+    "interest": 37
+   }
+  ],
+  "interestTotal": 66,
   "page": 14,
   "quote": "MONTHLY CASH COSTS PER ACRE TO PRODUCE AND HARVEST ICEBERG LETTUCE"
  },

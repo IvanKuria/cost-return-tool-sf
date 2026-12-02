@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/pub/2021/11/03/2021ricesacramentovalley.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/current/commodities/rice",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-14",
   "archived": false,
   "indexYear": 2021,
   "priceYear": {
@@ -64,7 +64,12 @@
    "page": 10,
    "quote": "An interest rate of 4.75 percent is used to calculate capital recovery."
   },
-  "operatingInterestRatePct": null,
+  "operatingInterestRatePct": {
+   "value": 4,
+   "unit": "%",
+   "page": 12,
+   "quote": "Interest on Operating Capital at 4.0 % 21"
+  },
   "laborMachineRate": {
    "value": 19,
    "unit": "$/hr",
@@ -655,6 +660,56 @@
     "materials": 0,
     "customRent": 0,
     "totalCost": 18
+   }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL GROUND PREP COSTS",
+    "from": 0,
+    "rows": 7,
+    "value": 175,
+    "page": 12,
+    "quote": "TOTAL GROUND PREP COSTS 0.92 31 45 17 0 82 175"
+   },
+   {
+    "label": "TOTAL PRE-PLANT COSTS",
+    "from": 7,
+    "rows": 3,
+    "value": 185,
+    "page": 12,
+    "quote": "TOTAL PRE-PLANT COSTS 0.23 8 8 3 122 45 185"
+   },
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 10,
+    "rows": 13,
+    "value": 686,
+    "page": 12,
+    "quote": "TOTAL CULTURAL COSTS 0.97 76 9 5 490 105 686"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 23,
+    "rows": 4,
+    "value": 335,
+    "page": 12,
+    "quote": "TOTAL HARVEST COSTS 0.63 21 42 54 0 218 335"
+   },
+   {
+    "label": "TOTAL ASSESSMENTS COSTS",
+    "from": 27,
+    "rows": 2,
+    "value": 13,
+    "page": 12,
+    "quote": "TOTAL ASSESSMENTS COSTS 0.00 0 0 0 13 0 13"
+   },
+   {
+    "label": "TOTAL POST-HARVEST COSTS",
+    "from": 29,
+    "rows": 3,
+    "value": 51,
+    "page": 12,
+    "quote": "TOTAL POST-HARVEST COSTS 0.58 20 21 10 0 0 51"
    }
   ]
  },
@@ -1401,6 +1456,65 @@
    "OCT"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 368,
+    "cash": 381,
+    "harvest": false,
+    "interest": 1.22
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 287,
+    "cash": 300,
+    "harvest": false,
+    "interest": 2.17
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 180,
+    "cash": 193,
+    "harvest": false,
+    "interest": 2.76
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 123,
+    "cash": 136,
+    "harvest": false,
+    "interest": 3.16
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 49,
+    "cash": 62,
+    "harvest": false,
+    "interest": 3.31
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 217,
+    "cash": 230,
+    "harvest": true,
+    "interest": 4.02
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 242,
+    "cash": 752,
+    "harvest": true,
+    "interest": 4.82
+   }
+  ],
+  "interestTotal": 21.47,
   "page": 16,
   "quote": "MONTHLY CASH COSTS PER ACRE TO PRODUCE RICE"
  },
@@ -1450,6 +1564,8 @@
    "establishmentAccumulated",
    "establishmentAnnual"
   ],
-  "warnings": []
+  "warnings": [
+   "operating interest rate read from the costs table interest row; the text states none"
+  ]
  }
 }

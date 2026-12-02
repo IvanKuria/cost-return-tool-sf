@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/f6/c7/f6c7d8c2-d02a-4c61-a364-6d3b08a5428b/pecansjv2005.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/archived/commodities/pecans",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-30",
   "archived": true,
   "indexYear": 2005,
   "priceYear": {
@@ -64,7 +64,12 @@
    "page": 8,
    "quote": "The interest rate of 6.01% used to calculate capital recovery cost is the USDA-ERS’s ten-year average of California’s agricultural sector long-run rate of return to production assets from current income."
   },
-  "operatingInterestRatePct": null,
+  "operatingInterestRatePct": {
+   "value": 7.65,
+   "unit": "%",
+   "page": 7,
+   "quote": "Interest on operating capital is based on cash operating costs and is calculated monthly until harvest at a nominal rate of 7.65% per year."
+  },
   "laborMachineRate": {
    "value": 13.8,
    "unit": "$/hr",
@@ -443,6 +448,24 @@
     "materials": 0,
     "customRent": 130,
     "totalCost": 130
+   }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 0,
+    "rows": 15,
+    "value": 860,
+    "page": 13,
+    "quote": "TOTAL CULTURAL COSTS 11.31 176 75 520 88 860"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 15,
+    "rows": 3,
+    "value": 480,
+    "page": 13,
+    "quote": "TOTAL HARVEST COSTS 0.00 0 0 0 480 480"
    }
   ]
  },
@@ -836,6 +859,105 @@
    "DEC"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 11,
+    "cash": 73,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 52,
+    "cash": 64,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 11,
+    "cash": 23,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 52,
+    "cash": 63,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 149,
+    "cash": 160,
+    "harvest": false,
+    "interest": 2
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 219,
+    "cash": 231,
+    "harvest": false,
+    "interest": 3
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 109,
+    "cash": 171,
+    "harvest": false,
+    "interest": 4
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 118,
+    "cash": 130,
+    "harvest": false,
+    "interest": 4
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 395,
+    "cash": 407,
+    "harvest": true,
+    "interest": 7
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 170,
+    "cash": 190,
+    "harvest": true,
+    "interest": 8
+   },
+   {
+    "label": "NOV",
+    "month": 10,
+    "operating": 76,
+    "cash": 88,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "DEC",
+    "month": 11,
+    "operating": 9,
+    "cash": 20,
+    "harvest": false,
+    "interest": 0
+   }
+  ],
+  "interestTotal": 29,
   "page": 15,
   "quote": "MONTHLY CASH COSTS PER ACRE TO PRODUCE PECANS"
  },

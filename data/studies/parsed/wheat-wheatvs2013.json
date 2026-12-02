@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/a3/e8/a3e8ade8-082c-4b49-9095-a21569cc85a7/wheatvs2013.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/archived/commodities/wheat",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-30",
   "archived": true,
   "indexYear": 2013,
   "priceYear": {
@@ -58,7 +58,12 @@
    "page": 6,
    "quote": "The interest rate of 4.75% is used to calculate capital recovery."
   },
-  "operatingInterestRatePct": null,
+  "operatingInterestRatePct": {
+   "value": 5.75,
+   "unit": "%",
+   "page": 4,
+   "quote": "Interest on operating capital is based on cash operating costs and is calculated monthly until harvest at a nominal rate of 5.75% per year."
+  },
   "laborMachineRate": {
    "value": 13.8,
    "unit": "$/hr",
@@ -356,6 +361,24 @@
     "materials": 4,
     "customRent": 0,
     "totalCost": 4
+   }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 0,
+    "rows": 10,
+    "value": 536,
+    "page": 8,
+    "quote": "TOTAL CULTURAL COSTS 1.44 20 21 9 461 26 536"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 10,
+    "rows": 2,
+    "value": 36,
+    "page": 8,
+    "quote": "TOTAL HARVEST COSTS 0.00 0 0 0 4 32 36"
    }
   ]
  },
@@ -704,6 +727,105 @@
    "OCT"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "NOV",
+    "month": 10,
+    "operating": 175,
+    "cash": 181,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "DEC",
+    "month": 11,
+    "operating": 3,
+    "cash": 9,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 100,
+    "cash": 107,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 49,
+    "cash": 55,
+    "harvest": false,
+    "interest": 2
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 71,
+    "cash": 77,
+    "harvest": false,
+    "interest": 2
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 107,
+    "cash": 113,
+    "harvest": false,
+    "interest": 2
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 39,
+    "cash": 46,
+    "harvest": false,
+    "interest": 3
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 41,
+    "cash": 47,
+    "harvest": true,
+    "interest": 3
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 1,
+    "cash": 251,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 1,
+    "cash": 1,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 1,
+    "cash": 1,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 1,
+    "cash": 1,
+    "harvest": false,
+    "interest": 0
+   }
+  ],
+  "interestTotal": 14,
   "page": 10,
   "quote": "MONTHLY CASH COSTS PER ACRE TO PRODUCE WHEAT FOR GRAIN"
  },

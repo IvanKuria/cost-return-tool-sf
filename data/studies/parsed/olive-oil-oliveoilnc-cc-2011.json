@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/4f/b7/4fb7b757-8f92-436f-a1ae-0f0e0eb5e25f/oliveoilnc_cc_2011.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/archived/commodities/olive-oil",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-30",
   "archived": true,
   "indexYear": 2011,
   "priceYear": {
@@ -64,7 +64,12 @@
    "page": 8,
    "quote": "The interest rate of 4.75% is used to calculate capital recovery cost is the effective long-term interest rate in January 2011."
   },
-  "operatingInterestRatePct": null,
+  "operatingInterestRatePct": {
+   "value": 5.75,
+   "unit": "%",
+   "page": 8,
+   "quote": "Interest on operating capital is based on cash operating costs and is calculated monthly until harvest at a nominal rate of 5.75% per year."
+  },
   "laborMachineRate": {
    "value": 20.03,
    "unit": "$/hr",
@@ -430,6 +435,24 @@
     "materials": 0,
     "customRent": 3028,
     "totalCost": 3028
+   }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 0,
+    "rows": 13,
+    "value": 1280,
+    "page": 13,
+    "quote": "TOTAL CULTURAL COSTS 32.69 538 107 636 0 1,280"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 13,
+    "rows": 5,
+    "value": 8243,
+    "page": 13,
+    "quote": "TOTAL HARVEST COSTS 0.00 0 0 0 8,243 8,243"
    }
   ]
  },
@@ -809,6 +832,105 @@
    "DEC"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 18,
+    "cash": 236,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 18,
+    "cash": 39,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 68,
+    "cash": 168,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 323,
+    "cash": 344,
+    "harvest": false,
+    "interest": 2
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 107,
+    "cash": 128,
+    "harvest": false,
+    "interest": 3
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 108,
+    "cash": 129,
+    "harvest": false,
+    "interest": 3
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 153,
+    "cash": 371,
+    "harvest": false,
+    "interest": 4
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 106,
+    "cash": 127,
+    "harvest": false,
+    "interest": 4
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 106,
+    "cash": 127,
+    "harvest": false,
+    "interest": 5
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 8389,
+    "cash": 8411,
+    "harvest": true,
+    "interest": 45
+   },
+   {
+    "label": "NOV",
+    "month": 10,
+    "operating": 175,
+    "cash": 196,
+    "harvest": false,
+    "interest": -1
+   },
+   {
+    "label": "DEC",
+    "month": 11,
+    "operating": 17,
+    "cash": 38,
+    "harvest": false,
+    "interest": 0
+   }
+  ],
+  "interestTotal": 65,
   "page": 15,
   "quote": "MONTHLY PER ACRE CASH COSTS TO PRODUCE BOTTLED OLIVE OIL"
  },

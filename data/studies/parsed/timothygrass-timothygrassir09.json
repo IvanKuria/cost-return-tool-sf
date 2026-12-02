@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/42/9f/429f9234-f33f-43d0-8db6-9be7251aa7f4/timothygrassir09.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/archived/commodities/timothygrass",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-30",
   "archived": true,
   "indexYear": 2009,
   "priceYear": null
@@ -53,7 +53,12 @@
    "page": 7,
    "quote": "The interest rate of 4.75% used to calculate capital recovery cost is used to calculate capital recovery cost is the effective long-term interest rate in April 2009."
   },
-  "operatingInterestRatePct": null,
+  "operatingInterestRatePct": {
+   "value": 5.75,
+   "unit": "%",
+   "page": 6,
+   "quote": "Interest on operating capital is based on cash operating costs and is calculated monthly until harvest at a nominal rate of 5.75% per year."
+  },
   "laborMachineRate": {
    "value": 9.6,
    "unit": "$/hr",
@@ -350,6 +355,24 @@
     "materials": 0,
     "customRent": 0,
     "totalCost": 1
+   }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 0,
+    "rows": 10,
+    "value": 628,
+    "page": 13,
+    "quote": "TOTAL CULTURAL COSTS 1.78 24 8 541 55 628"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 10,
+    "rows": 2,
+    "value": 101,
+    "page": 13,
+    "quote": "TOTAL HARVEST COSTS 0.05 1 0 0 100 101"
    }
   ]
  },
@@ -688,6 +711,105 @@
    "DEC"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 0,
+    "cash": 7,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 0,
+    "cash": 1,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 0,
+    "cash": 1,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 100,
+    "cash": 113,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 154,
+    "cash": 168,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 230,
+    "cash": 243,
+    "harvest": true,
+    "interest": 2
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 55,
+    "cash": 224,
+    "harvest": false,
+    "interest": -1
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 27,
+    "cash": 40,
+    "harvest": false,
+    "interest": -1
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 159,
+    "cash": 172,
+    "harvest": true,
+    "interest": -1
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 6,
+    "cash": 19,
+    "harvest": true,
+    "interest": 0
+   },
+   {
+    "label": "NOV",
+    "month": 10,
+    "operating": 0,
+    "cash": 1,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "DEC",
+    "month": 11,
+    "operating": 0,
+    "cash": 1,
+    "harvest": false,
+    "interest": 0
+   }
+  ],
+  "interestTotal": 1,
   "page": 15,
   "quote": "MONTHLY CAST COSTS PER ACRE TO PRODUCE TIMOTHYGRASS HAY"
  },

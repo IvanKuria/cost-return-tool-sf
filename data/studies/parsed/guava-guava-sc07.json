@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/07/d6/07d6b068-6b6b-4f8d-9e49-91cd39b1dd39/guava_sc07.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/archived/commodities/guava",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-30",
   "archived": true,
   "indexYear": 2007,
   "priceYear": null
@@ -39,7 +39,12 @@
    "page": 10,
    "quote": "Interest Rate: For this study, interest on capital investments is calculated at 7.25% the ten year average long-run rate of return of agricultural assets to current income (USDA-ERS-Economic Research Services data)."
   },
-  "operatingInterestRatePct": null,
+  "operatingInterestRatePct": {
+   "value": 10,
+   "unit": "%",
+   "page": 16,
+   "quote": "Interes t on operating capital @ 10.00% 175"
+  },
   "laborMachineRate": {
    "value": 14.3,
    "unit": "$/hr",
@@ -312,6 +317,24 @@
     "materials": 0,
     "customRent": 466,
     "totalCost": 466
+   }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 0,
+    "rows": 7,
+    "value": 2849,
+    "page": 16,
+    "quote": "TOTAL CULTURAL COS TS 1071 88 1690 0 2849"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 7,
+    "rows": 3,
+    "value": 2386,
+    "page": 16,
+    "quote": "TOTAL HARVES T COS TS 0 0 0 2386 2386"
    }
   ]
  },
@@ -1353,6 +1376,7 @@
    "a later costs table had no totals or is a harvest-only table; used an earlier one",
    "several costs-per-acre tables (establishment and production); using the production one",
    "Table 1 prints one combined fuel, lube and repairs column; it is stored under fuel with lubeRepairs null",
+   "operating interest rate read from the costs table interest row; the text states none",
    "equipment row without a Total column: 2007 A TV 4WD",
    "equipment row without a Total column: 2007 Weed Wacker",
    "establishment table: Harves ted Guava (in Carton) (page 15) is a yield line, not a cost; left out of the table",

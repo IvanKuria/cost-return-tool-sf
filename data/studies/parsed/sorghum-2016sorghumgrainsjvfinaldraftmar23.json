@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/cb/2c/cb2c22b4-04b7-45fb-a29b-7a5babe95776/2016sorghumgrainsjvfinaldraftmar23.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/current/commodities/sorghum",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-14",
   "archived": false,
   "indexYear": 2016,
   "priceYear": null
@@ -390,6 +390,40 @@
     "materials": 0,
     "customRent": 132,
     "totalCost": 132
+   }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL PRE-PLANT COSTS",
+    "from": 0,
+    "rows": 4,
+    "value": 162,
+    "page": 8,
+    "quote": "TOTAL PRE-PLANT COSTS 0.38 13 9 7 133 0 162"
+   },
+   {
+    "label": "TOTAL PLANTING COSTS",
+    "from": 4,
+    "rows": 1,
+    "value": 44,
+    "page": 8,
+    "quote": "TOTAL PLANTING COSTS 0.00 0 0 0 25 19 44"
+   },
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 5,
+    "rows": 8,
+    "value": 538,
+    "page": 8,
+    "quote": "TOTAL CULTURAL COSTS 1.73 54 16 13 438 16 538"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 13,
+    "rows": 1,
+    "value": 132,
+    "page": 8,
+    "quote": "TOTAL HARVEST COSTS 0.00 0 0 0 0 132 132"
    }
   ]
  },
@@ -806,7 +840,93 @@
   },
   "machineLaborFactor": null
  },
- "monthly": null,
+ "monthly": {
+  "basis": "per acre",
+  "cashCostsPerAcre": null,
+  "operatingPerAcre": [
+   0,
+   0,
+   0,
+   0,
+   211,
+   298,
+   135,
+   101,
+   140,
+   0,
+   0,
+   0
+  ],
+  "harvestMonths": [
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   true,
+   false,
+   false,
+   false
+  ],
+  "totalCheck": 886,
+  "checkedRow": "TOTAL OPERATING COSTS (TOTAL CASH COSTS row: months sum to 1322 but the Total column says 1430)",
+  "columns": [
+   "MAY",
+   "JUN",
+   "JUL",
+   "AUG",
+   "SEP"
+  ],
+  "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 211,
+    "cash": 227,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 298,
+    "cash": 314,
+    "harvest": false,
+    "interest": 2
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 135,
+    "cash": 151,
+    "harvest": false,
+    "interest": 2
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 101,
+    "cash": 116,
+    "harvest": false,
+    "interest": 3
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 140,
+    "cash": 514,
+    "harvest": true,
+    "interest": 3
+   }
+  ],
+  "interestTotal": 11,
+  "page": 10,
+  "quote": "MONTHLY COSTS PER ACRE TO PRODUCE GRAIN SORGHUM"
+ },
  "establishment": null,
  "establishmentSummary": {
   "perennial": false,
@@ -844,17 +964,17 @@
    "businessOverhead",
    "capitalRecoveryFormula",
    "insuranceRatePct",
-   "propertyTaxRatePct"
+   "propertyTaxRatePct",
+   "monthly"
   ],
   "fieldsMissing": [
    "machineLaborFactor",
-   "monthly",
    "establishment",
    "establishmentAccumulated",
    "establishmentAnnual"
   ],
   "warnings": [
-   "monthly table not used: MONTHLY COSTS PER ACRE TO PRODUCE GRAIN SORGHUM: TOTAL CASH COSTS row: months sum to 1322 but the Total column says 1430"
+   "monthly table gives operating costs by month only; cash overhead is not spread by month in this study"
   ]
  }
 }

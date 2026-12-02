@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/24/b6/24b68b4a-4c04-4853-b127-d3461e1a248f/16alfalfasjv50ac_final_4192016.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/current/commodities/alfalfa",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-14",
   "archived": false,
   "indexYear": 2016,
   "priceYear": null
@@ -342,6 +342,24 @@
     "customRent": 463,
     "totalCost": 463
    }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 0,
+    "rows": 11,
+    "value": 966,
+    "page": 12,
+    "quote": "TOTAL CULTURAL COSTS 0.56 45 2 1 893 25 966"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 11,
+    "rows": 1,
+    "value": 463,
+    "page": 12,
+    "quote": "TOTAL HARVEST COSTS 0.00 0 0 0 0 463 463"
+   }
   ]
  },
  "equipment": [
@@ -557,15 +575,15 @@
   "harvestMonths": [
    false,
    false,
-   false,
-   false,
-   false,
-   false,
-   false,
-   false,
-   false,
-   false,
-   false,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
    false
   ],
   "totalCheck": 1687,
@@ -585,6 +603,105 @@
    "DEC"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 1,
+    "cash": 6,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 10,
+    "cash": 28,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 74,
+    "cash": 165,
+    "harvest": true,
+    "interest": 0
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 130,
+    "cash": 135,
+    "harvest": true,
+    "interest": 1
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 139,
+    "cash": 145,
+    "harvest": true,
+    "interest": 1
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 193,
+    "cash": 198,
+    "harvest": true,
+    "interest": 2
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 224,
+    "cash": 229,
+    "harvest": true,
+    "interest": 3
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 195,
+    "cash": 200,
+    "harvest": true,
+    "interest": 3
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 133,
+    "cash": 224,
+    "harvest": true,
+    "interest": 4
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 128,
+    "cash": 133,
+    "harvest": true,
+    "interest": -1
+   },
+   {
+    "label": "NOV",
+    "month": 10,
+    "operating": 137,
+    "cash": 142,
+    "harvest": true,
+    "interest": -1
+   },
+   {
+    "label": "DEC",
+    "month": 11,
+    "operating": 77,
+    "cash": 82,
+    "harvest": false,
+    "interest": 0
+   }
+  ],
+  "interestTotal": 12,
   "page": 14,
   "quote": "MONTHLY CASH COSTS PER ACRE to PRODUCE ALFALFA (50 Acres)"
  },
@@ -1005,6 +1122,8 @@
   "fieldsMissing": [
    "landRentPerAcre"
   ],
-  "warnings": []
+  "warnings": [
+   "operating interest rate: the text says 4.25% (page 6), the costs table 5.75% (page 12); the printed interest is at 4.25%, so the text's rate is used"
+  ]
  }
 }

@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/bb/94/bb94edc2-fbfb-4be0-8853-6565b486e032/20pasturesnfhproduction.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/current/commodities/pasture",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-14",
   "archived": false,
   "indexYear": 2020,
   "priceYear": {
@@ -244,6 +244,24 @@
     "customRent": 110,
     "totalCost": 110
    }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 0,
+    "rows": 5,
+    "value": 408,
+    "page": 10,
+    "quote": "TOTAL CULTURAL COSTS 0.00 0 0 0 294 115 408"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 5,
+    "rows": 2,
+    "value": 230,
+    "page": 10,
+    "quote": "TOTAL HARVEST COSTS 0.00 0 0 0 0 230 230"
+   }
   ]
  },
  "equipment": [],
@@ -358,6 +376,73 @@
    "OCT"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 90,
+    "cash": 90,
+    "harvest": false,
+    "interest": null
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 65,
+    "cash": 65,
+    "harvest": false,
+    "interest": null
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 154,
+    "cash": 154,
+    "harvest": true,
+    "interest": null
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 56,
+    "cash": 56,
+    "harvest": true,
+    "interest": null
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 73,
+    "cash": 73,
+    "harvest": true,
+    "interest": null
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 90,
+    "cash": 90,
+    "harvest": true,
+    "interest": null
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 49,
+    "cash": 90,
+    "harvest": true,
+    "interest": null
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 62,
+    "cash": 262,
+    "harvest": true,
+    "interest": null
+   }
+  ],
+  "interestTotal": null,
   "page": 12,
   "quote": "MONTHLY CASH COSTS PER ACRE TO PRODUCE PASTURE 40 AC"
  },

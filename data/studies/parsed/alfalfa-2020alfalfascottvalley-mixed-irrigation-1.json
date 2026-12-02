@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/c4/36/c436fc40-8c6b-4ebb-97f6-e407160608bc/2020alfalfascottvalley-mixed_irrigation-1.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/current/commodities/alfalfa",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-14",
   "archived": false,
   "indexYear": 2020,
   "priceYear": {
@@ -426,6 +426,24 @@
     "materials": 0,
     "customRent": 0,
     "totalCost": 9
+   }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 0,
+    "rows": 11,
+    "value": 526,
+    "page": 13,
+    "quote": "TOTAL CULTURAL COSTS 2.17 141 11 5 323 46 526"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 11,
+    "rows": 6,
+    "value": 112,
+    "page": 13,
+    "quote": "TOTAL HARVEST COSTS 1.78 57 30 26 0 0 112"
    }
   ]
  },
@@ -960,6 +978,73 @@
    "SEP"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 58,
+    "cash": 60,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 186,
+    "cash": 187,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 70,
+    "cash": 72,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 37,
+    "cash": 38,
+    "harvest": false,
+    "interest": 2
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 74,
+    "cash": 76,
+    "harvest": true,
+    "interest": 2
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 109,
+    "cash": 116,
+    "harvest": true,
+    "interest": 2
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 42,
+    "cash": 44,
+    "harvest": false,
+    "interest": 2
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 75,
+    "cash": 153,
+    "harvest": true,
+    "interest": 3
+   }
+  ],
+  "interestTotal": 14,
   "page": 15,
   "quote": "MONTHLY CASH COSTS PER ACRE TO PRODUCE ALFALFA"
  },

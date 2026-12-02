@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/20/e3/20e339eb-2ea7-41f0-8823-26939ff07c06/bpraspberry-cc-finaldraft.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/archived/commodities/raspberries",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-30",
   "archived": true,
   "indexYear": 2017,
   "priceYear": {
@@ -578,6 +578,24 @@
     "materials": 0,
     "customRent": 5700,
     "totalCost": 5700
+   }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 0,
+    "rows": 21,
+    "value": 6506,
+    "page": 28,
+    "quote": "TOTAL CULTURAL COSTS 280.52 4,617 38 19 1,391 442 6,506"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 21,
+    "rows": 4,
+    "value": 51362,
+    "page": 28,
+    "quote": "TOTAL HARVEST COSTS 23.45 2,221 229 83 8,218 40,613 51,362"
    }
   ]
  },
@@ -1375,31 +1393,18 @@
  },
  "monthly": {
   "basis": "per acre",
-  "cashCostsPerAcre": [
-   391,
-   498,
-   2662,
-   983,
-   963,
-   420,
-   3203,
-   16145,
-   19030,
-   21481,
-   0,
-   0
-  ],
+  "cashCostsPerAcre": null,
   "operatingPerAcre": [
-   122,
-   133,
-   2393,
-   714,
-   694,
-   152,
-   2839,
-   15877,
-   15660,
-   21212,
+   1208,
+   164,
+   1540,
+   15901,
+   15732,
+   21362,
+   2381,
+   0,
+   0,
+   0,
    0,
    0
   ],
@@ -1407,18 +1412,18 @@
    false,
    false,
    false,
-   false,
-   false,
-   false,
-   false,
    true,
    true,
    true,
+   false,
+   false,
+   false,
+   false,
    false,
    false
   ],
-  "totalCheck": 65773,
-  "checkedRow": "TOTAL CASH COSTS",
+  "totalCheck": 58287,
+  "checkedRow": "TOTAL OPERATING COSTS (TOTAL CASH COSTS row: months sum to 60233 but the Total column says 61702)",
   "columns": [
    "JAN",
    "FEB",
@@ -1426,14 +1431,70 @@
    "APR",
    "MAY",
    "JUN",
-   "JUL",
-   "AUG",
-   "SEP",
-   "OCT"
+   "JUL"
   ],
   "spansTwoYears": false,
-  "page": 20,
-  "quote": "MONTHLY CASH COSTS PER ACRE TO PRODUCE AND HARVEST RASBBERRIES: PRODUCTION YEAR"
+  "byColumn": [
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 1208,
+    "cash": 1445,
+    "harvest": false,
+    "interest": 5
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 164,
+    "cash": 497,
+    "harvest": false,
+    "interest": 5
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 1540,
+    "cash": 1778,
+    "harvest": false,
+    "interest": 11
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 15901,
+    "cash": 16139,
+    "harvest": true,
+    "interest": 70
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 15732,
+    "cash": 15970,
+    "harvest": true,
+    "interest": 129
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 21362,
+    "cash": 21600,
+    "harvest": true,
+    "interest": 208
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 2381,
+    "cash": 2804,
+    "harvest": false,
+    "interest": -9
+   }
+  ],
+  "interestTotal": 419,
+  "page": 32,
+  "quote": "MONTHLY CASH COSTS PER ACRE TO PRODUCE AND HARVEST RASPBERRIES: PRODUCTION YEAR"
  },
  "establishment": {
   "table": {
@@ -1956,7 +2017,7 @@
   "warnings": [
    "several costs-per-acre tables (establishment and production); using the production one",
    "3 annual equipment blocks (establishment and production); using the last",
-   "used an earlier monthly table; the last one did not reconcile"
+   "monthly table gives operating costs by month only; cash overhead is not spread by month in this study"
   ]
  }
 }

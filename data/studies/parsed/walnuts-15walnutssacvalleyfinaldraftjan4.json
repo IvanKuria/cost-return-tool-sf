@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/78/a7/78a775e3-6488-49d4-b234-b3eaf9171a55/15walnutssacvalleyfinaldraftjan4.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/archived/commodities/walnuts",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-30",
   "archived": true,
   "indexYear": 2015,
   "priceYear": {
@@ -478,6 +478,24 @@
     "customRent": 0,
     "totalCost": 261
    }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 0,
+    "rows": 18,
+    "value": 1151,
+    "page": 14,
+    "quote": "TOTAL CULTURAL COSTS 2.51 123 23 13 782 210 1,151"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 18,
+    "rows": 4,
+    "value": 1059,
+    "page": 14,
+    "quote": "TOTAL HARVEST COSTS 0.00 0 0 0 277 783 1,059"
+   }
   ]
  },
  "equipment": [
@@ -860,7 +878,129 @@
   },
   "machineLaborFactor": null
  },
- "monthly": null,
+ "monthly": {
+  "basis": "per acre",
+  "cashCostsPerAcre": null,
+  "operatingPerAcre": [
+   0,
+   0,
+   92,
+   117,
+   261,
+   134,
+   309,
+   113,
+   127,
+   1056,
+   33,
+   0
+  ],
+  "harvestMonths": [
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   true,
+   true,
+   false,
+   false
+  ],
+  "totalCheck": 2241,
+  "checkedRow": "TOTAL OPERATING COSTS (TOTAL CASH COSTS row: months sum to 2607 but the Total column says 2767)",
+  "columns": [
+   "MAR",
+   "APR",
+   "MAY",
+   "JUN",
+   "JUL",
+   "AUG",
+   "SEP",
+   "OCT",
+   "NOV"
+  ],
+  "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 92,
+    "cash": 122,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 117,
+    "cash": 139,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 261,
+    "cash": 283,
+    "harvest": false,
+    "interest": 2
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 134,
+    "cash": 156,
+    "harvest": false,
+    "interest": 3
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 309,
+    "cash": 491,
+    "harvest": false,
+    "interest": 4
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 113,
+    "cash": 135,
+    "harvest": false,
+    "interest": 5
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 127,
+    "cash": 148,
+    "harvest": true,
+    "interest": 5
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 1056,
+    "cash": 1078,
+    "harvest": true,
+    "interest": 10
+   },
+   {
+    "label": "NOV",
+    "month": 10,
+    "operating": 33,
+    "cash": 55,
+    "harvest": false,
+    "interest": 0
+   }
+  ],
+  "interestTotal": 31,
+  "page": 17,
+  "quote": "MONTHLY COSTS PER ACRE TO PRODUCE WALNUTS"
+ },
  "establishment": {
   "table": {
    "title": "COSTS PER ACRE TO ESTABLISH AN ENGLISH WALNUT ORCHARD, OVER YEARS",
@@ -2305,6 +2445,7 @@
    "capitalRecoveryFormula",
    "insuranceRatePct",
    "propertyTaxRatePct",
+   "monthly",
    "establishment",
    "establishmentAccumulated",
    "establishmentAnnual"
@@ -2314,11 +2455,10 @@
    "pricePerUnit",
    "laborOverheadPct",
    "landRentPerAcre",
-   "machineLaborFactor",
-   "monthly"
+   "machineLaborFactor"
   ],
   "warnings": [
-   "monthly table not used: MONTHLY COSTS PER ACRE TO PRODUCE WALNUTS: TOTAL CASH COSTS row: months sum to 2607 but the Total column says 2767",
+   "monthly table gives operating costs by month only; cash overhead is not spread by month in this study",
    "establishment table: TOTAL CULTURAL COSTS column Est/1st prints 525 but its rows sum to 467",
    "establishment table: TOTAL CULTURAL COSTS column 2nd prints 634 but its rows sum to 573",
    "establishment table: TOTAL CASH COSTS/ACRE column 6th prints 2.099 with a period for the thousands comma; read as 2099 (page 13)"

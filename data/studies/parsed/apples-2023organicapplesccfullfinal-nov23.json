@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/pub/2023/11/13/2023organicapplesccfullfinal-nov23.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/current/commodities/apples",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-14",
   "archived": false,
   "indexYear": 2023,
   "priceYear": {
@@ -591,6 +591,32 @@
     "customRent": 0,
     "totalCost": 64
    }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 0,
+    "rows": 21,
+    "value": 3425,
+    "page": 11,
+    "quote": "TOTAL CULTURAL COSTS 91.06 2,234 85 44 894 167 3,425"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 21,
+    "rows": 3,
+    "value": 1583,
+    "page": 11,
+    "quote": "TOTAL HARVEST COSTS 1.32 47 26 10 0 1,500 1,583"
+   },
+   {
+    "label": "TOTAL POST-HARVEST COSTS",
+    "from": 24,
+    "rows": 3,
+    "value": 119,
+    "page": 11,
+    "quote": "TOTAL POST-HARVEST COSTS 3.51 86 3 2 28 0 119"
+   }
   ]
  },
  "equipment": [
@@ -1135,6 +1161,97 @@
    "OCT"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "DEC",
+    "month": 11,
+    "operating": 1442,
+    "cash": 1444,
+    "harvest": false,
+    "interest": 8
+   },
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 94,
+    "cash": 96,
+    "harvest": false,
+    "interest": 9
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 110,
+    "cash": 276,
+    "harvest": false,
+    "interest": 9
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 226,
+    "cash": 228,
+    "harvest": false,
+    "interest": 11
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 278,
+    "cash": 280,
+    "harvest": false,
+    "interest": 12
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 49,
+    "cash": 51,
+    "harvest": false,
+    "interest": 12
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 621,
+    "cash": 623,
+    "harvest": false,
+    "interest": 16
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 434,
+    "cash": 601,
+    "harvest": false,
+    "interest": 18
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 219,
+    "cash": 221,
+    "harvest": false,
+    "interest": 20
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 1678,
+    "cash": 2527,
+    "harvest": true,
+    "interest": 29
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 121,
+    "cash": 123,
+    "harvest": false,
+    "interest": -1
+   }
+  ],
+  "interestTotal": 145,
   "page": 15,
   "quote": "MONTHLY CASH COSTS PER ACRE TO PRODUCE AND HARVEST ORGANIC APPLES FOR PROCESSING"
  },

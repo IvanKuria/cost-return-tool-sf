@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/e0/33/e033f051-c4b5-4907-bb08-eed0a1a40026/grapesrivcty02.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/archived/commodities/grapes",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-30",
   "archived": true,
   "indexYear": 2002,
   "priceYear": null
@@ -29,7 +29,12 @@
    "page": 8,
    "quote": "The various parts of the capital recovery calculation include a10% salvage value and a capital recovery factor calculated at 6.5% interest rate-- (California’s long-term rate of return of agricultural production assets from current income) and the number of years service of equipments and investments."
   },
-  "operatingInterestRatePct": null,
+  "operatingInterestRatePct": {
+   "value": 9,
+   "unit": "%",
+   "page": 6,
+   "quote": "We calculated interest on operating capital at a nominal rate of 9% per year."
+  },
   "laborMachineRate": null,
   "laborNonMachineRate": null,
   "laborOverheadPct": null,
@@ -139,6 +144,105 @@
    "Oct"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "Nov",
+    "month": 10,
+    "operating": 31,
+    "cash": 50,
+    "harvest": false,
+    "interest": null
+   },
+   {
+    "label": "Dec",
+    "month": 11,
+    "operating": 6,
+    "cash": 23,
+    "harvest": false,
+    "interest": null
+   },
+   {
+    "label": "Jan",
+    "month": 0,
+    "operating": 6,
+    "cash": 306,
+    "harvest": false,
+    "interest": null
+   },
+   {
+    "label": "Feb",
+    "month": 1,
+    "operating": 502,
+    "cash": 552,
+    "harvest": false,
+    "interest": null
+   },
+   {
+    "label": "Mar",
+    "month": 2,
+    "operating": 152,
+    "cash": 177,
+    "harvest": false,
+    "interest": null
+   },
+   {
+    "label": "Apr",
+    "month": 3,
+    "operating": 358,
+    "cash": 414,
+    "harvest": false,
+    "interest": null
+   },
+   {
+    "label": "May",
+    "month": 4,
+    "operating": 679,
+    "cash": 726,
+    "harvest": false,
+    "interest": null
+   },
+   {
+    "label": "Jun",
+    "month": 5,
+    "operating": 143,
+    "cash": 438,
+    "harvest": false,
+    "interest": null
+   },
+   {
+    "label": "Jul",
+    "month": 6,
+    "operating": 207,
+    "cash": 229,
+    "harvest": false,
+    "interest": null
+   },
+   {
+    "label": "Aug",
+    "month": 7,
+    "operating": 352,
+    "cash": 375,
+    "harvest": false,
+    "interest": null
+   },
+   {
+    "label": "Sep",
+    "month": 8,
+    "operating": 548,
+    "cash": 571,
+    "harvest": false,
+    "interest": null
+   },
+   {
+    "label": "Oct",
+    "month": 9,
+    "operating": 596,
+    "cash": 615,
+    "harvest": false,
+    "interest": null
+   }
+  ],
+  "interestTotal": null,
   "page": 13,
   "quote": "Monthly cash costs per acre to produce wine grapes in Temecula, 2002"
  },

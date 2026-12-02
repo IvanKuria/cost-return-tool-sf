@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/99/f7/99f71d07-ce98-4048-a0cb-357f69d65606/onionsir2011.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/archived/commodities/onions",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-30",
   "archived": true,
   "indexYear": 2011,
   "priceYear": {
@@ -68,7 +68,12 @@
    "page": 7,
    "quote": "The interest rate of 4.75% is used to calculate capital recovery cost is the effective long term interest rate in January 2011."
   },
-  "operatingInterestRatePct": null,
+  "operatingInterestRatePct": {
+   "value": 5.75,
+   "unit": "%",
+   "page": 6,
+   "quote": "Interest on operating capital is based on cash operating costs calculated monthly until harvest at a nominal rate of 5.75% per year."
+  },
   "laborMachineRate": {
    "value": 20.55,
    "unit": "$/hr",
@@ -704,6 +709,32 @@
     "materials": 8,
     "customRent": 0,
     "totalCost": 8
+   }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL PREPLANT COSTS",
+    "from": 0,
+    "rows": 9,
+    "value": 391,
+    "page": 9,
+    "quote": "TOTAL PREPLANT COSTS 2.16 52 99 240 0 391"
+   },
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 9,
+    "rows": 17,
+    "value": 1465,
+    "page": 9,
+    "quote": "TOTAL CULTURAL COSTS 31.66 469 41 899 56 1,465"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 26,
+    "rows": 6,
+    "value": 440,
+    "page": 9,
+    "quote": "TOTAL HARVEST COSTS 3.06 158 143 0 140 440"
    }
   ]
  },
@@ -1889,6 +1920,105 @@
    "OCT"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "NOV",
+    "month": 10,
+    "operating": 35,
+    "cash": 412,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "DEC",
+    "month": 11,
+    "operating": 4,
+    "cash": 26,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 5,
+    "cash": 27,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 5,
+    "cash": 50,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 5,
+    "cash": 26,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 651,
+    "cash": 755,
+    "harvest": false,
+    "interest": 3
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 104,
+    "cash": 125,
+    "harvest": false,
+    "interest": 4
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 307,
+    "cash": 328,
+    "harvest": false,
+    "interest": 5
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 402,
+    "cash": 448,
+    "harvest": false,
+    "interest": 7
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 108,
+    "cash": 129,
+    "harvest": false,
+    "interest": 8
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 265,
+    "cash": 286,
+    "harvest": false,
+    "interest": 9
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 468,
+    "cash": 490,
+    "harvest": true,
+    "interest": 11
+   }
+  ],
+  "interestTotal": 48,
   "page": 13,
   "quote": "MONTHLY CASH COSTS PER ACRE TO PRODUCE ONIONS FOR DEHYDRATING"
  },

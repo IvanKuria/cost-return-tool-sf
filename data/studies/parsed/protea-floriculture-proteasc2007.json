@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/f3/08/f308b1f6-83b1-4a64-b2a2-c9c6615a395e/proteasc2007.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/archived/commodities/protea–floriculture",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-30",
   "archived": true,
   "indexYear": 2007,
   "priceYear": {
@@ -59,7 +59,12 @@
    "page": 8,
    "quote": "An interest rate of 7.25% is used to calculate capital recovery."
   },
-  "operatingInterestRatePct": null,
+  "operatingInterestRatePct": {
+   "value": 10,
+   "unit": "%",
+   "page": 6,
+   "quote": "Interest on operating capital is based on cash operating costs and is calculated monthly until harvest at a nominal rate of 10% per year."
+  },
   "laborMachineRate": {
    "value": 16.22,
    "unit": "$/hr",
@@ -436,6 +441,24 @@
     "customRent": 0,
     "totalCost": 1063
    }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL CULTURAL COSTS/ACRE",
+    "from": 0,
+    "rows": 16,
+    "value": 5549,
+    "page": 13,
+    "quote": "TOTAL CULTURAL COSTS/ACRE 275.84 3,313 15 2,220 0 5,549"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS/ACRE",
+    "from": 16,
+    "rows": 2,
+    "value": 4061,
+    "page": 13,
+    "quote": "TOTAL HARVEST COSTS/ACRE 309.40 3,852 208 0 0 4,061"
+   }
   ]
  },
  "equipment": [
@@ -758,6 +781,105 @@
    "DEC"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 729,
+    "cash": 856,
+    "harvest": true,
+    "interest": 6
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 2037,
+    "cash": 2127,
+    "harvest": true,
+    "interest": 23
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 519,
+    "cash": 585,
+    "harvest": true,
+    "interest": 27
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 839,
+    "cash": 1103,
+    "harvest": true,
+    "interest": 34
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 689,
+    "cash": 755,
+    "harvest": true,
+    "interest": 39
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 657,
+    "cash": 723,
+    "harvest": true,
+    "interest": 44
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 398,
+    "cash": 524,
+    "harvest": true,
+    "interest": 47
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 533,
+    "cash": 599,
+    "harvest": true,
+    "interest": 51
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 509,
+    "cash": 575,
+    "harvest": true,
+    "interest": 55
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 1859,
+    "cash": 1925,
+    "harvest": true,
+    "interest": 70
+   },
+   {
+    "label": "NOV",
+    "month": 10,
+    "operating": 602,
+    "cash": 668,
+    "harvest": true,
+    "interest": 74
+   },
+   {
+    "label": "DEC",
+    "month": 11,
+    "operating": 788,
+    "cash": 1051,
+    "harvest": true,
+    "interest": 80
+   }
+  ],
+  "interestTotal": 550,
   "page": 15,
   "quote": "MONTHLY CASH PER ACRE to PRODUCE PROTEA"
  },

@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/65/6c/656ce5fa-f4f9-4e95-99fe-a01c1ea8a7a4/2017peachsvsjv-ecling-final_draft2.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/current/commodities/peaches",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-14",
   "archived": false,
   "indexYear": 2017,
   "priceYear": {
@@ -569,6 +569,24 @@
     "customRent": 0,
     "totalCost": 49
    }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 0,
+    "rows": 23,
+    "value": 3867,
+    "page": 10,
+    "quote": "TOTAL CULTURAL COSTS 14.19 2,879 107 76 802 2 3,867"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 23,
+    "rows": 4,
+    "value": 1627,
+    "page": 10,
+    "quote": "TOTAL HARVEST COSTS 0.80 21 12 2 49 1,543 1,627"
+   }
   ]
  },
  "equipment": [
@@ -993,7 +1011,147 @@
    "quote": "Labor for operations involving machinery are 20 percent higher than the operation time given in Table 2 to account for the extra labor involved in equipment set up, moving, maintenance, work breaks, and field repair."
   }
  },
- "monthly": null,
+ "monthly": {
+  "basis": "per acre",
+  "cashCostsPerAcre": null,
+  "operatingPerAcre": [
+   445,
+   606,
+   182,
+   108,
+   1625,
+   454,
+   1746,
+   64,
+   16,
+   16,
+   150,
+   0
+  ],
+  "harvestMonths": [
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   true,
+   false,
+   false,
+   false,
+   false,
+   false
+  ],
+  "totalCheck": 5500,
+  "checkedRow": "TOTAL OPERATING COSTS (TOTAL CASH COSTS row: months sum to 6430 but the Total column says 6633)",
+  "columns": [
+   "JAN",
+   "FEB",
+   "MAR",
+   "APR",
+   "MAY",
+   "JUN",
+   "JUL",
+   "AUG",
+   "SEP",
+   "OCT",
+   "NOV"
+  ],
+  "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 445,
+    "cash": 510,
+    "harvest": false,
+    "interest": 2
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 606,
+    "cash": 969,
+    "harvest": false,
+    "interest": 4
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 182,
+    "cash": 248,
+    "harvest": false,
+    "interest": 5
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 108,
+    "cash": 174,
+    "harvest": false,
+    "interest": 5
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 1625,
+    "cash": 1690,
+    "harvest": false,
+    "interest": 11
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 454,
+    "cash": 520,
+    "harvest": false,
+    "interest": 13
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 1746,
+    "cash": 1811,
+    "harvest": true,
+    "interest": 19
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 64,
+    "cash": 129,
+    "harvest": false,
+    "interest": -1
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 16,
+    "cash": 81,
+    "harvest": false,
+    "interest": -1
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 16,
+    "cash": 82,
+    "harvest": false,
+    "interest": -1
+   },
+   {
+    "label": "NOV",
+    "month": 10,
+    "operating": 150,
+    "cash": 216,
+    "harvest": false,
+    "interest": -1
+   }
+  ],
+  "interestTotal": 56,
+  "page": 14,
+  "quote": "MONTHLY PER ACRE CASH COSTS TO PRODUCE CLING PEACHES"
+ },
  "establishment": {
   "table": null,
   "years": [],
@@ -1094,17 +1252,17 @@
    "insuranceRatePct",
    "propertyTaxRatePct",
    "machineLaborFactor",
+   "monthly",
    "establishment",
    "establishmentAccumulated",
    "establishmentAnnual"
   ],
   "fieldsMissing": [
    "laborOverheadPct",
-   "landRentPerAcre",
-   "monthly"
+   "landRentPerAcre"
   ],
   "warnings": [
-   "monthly table not used: MONTHLY PER ACRE CASH COSTS TO PRODUCE CLING PEACHES: TOTAL CASH COSTS row: months sum to 6430 but the Total column says 6633"
+   "monthly table gives operating costs by month only; cash overhead is not spread by month in this study"
   ]
  }
 }

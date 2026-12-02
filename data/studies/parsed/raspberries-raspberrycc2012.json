@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/9e/28/9e286208-f8d8-4a6c-bbcc-d6d04d0f61d3/raspberrycc2012.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/archived/commodities/raspberries",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-30",
   "archived": true,
   "indexYear": 2012,
   "priceYear": {
@@ -64,7 +64,12 @@
    "page": 8,
    "quote": "The interest rate of 4.75% is used to calculate capital recovery."
   },
-  "operatingInterestRatePct": null,
+  "operatingInterestRatePct": {
+   "value": 5.75,
+   "unit": "%",
+   "page": 7,
+   "quote": "Interest on operating capital is based on cash operating costs and is calculated monthly until harvest at a nominal rate of 5.75% per year as of January 1, 2012."
+  },
   "laborMachineRate": null,
   "laborNonMachineRate": null,
   "laborOverheadPct": {
@@ -558,6 +563,24 @@
     "customRent": 6000,
     "totalCost": 6000
    }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL Cultural COSTS",
+    "from": 0,
+    "rows": 21,
+    "value": 4847,
+    "page": 19,
+    "quote": "TOTAL Cultural COSTS 249.61 3,117 81 32 1,288 330 4,847"
+   },
+   {
+    "label": "TOTAL Harvest COSTS",
+    "from": 21,
+    "rows": 4,
+    "value": 39447,
+    "page": 19,
+    "quote": "TOTAL Harvest COSTS 128.13 1,851 322 124 8,650 28,500 39,447"
+   }
   ]
  },
  "equipment": [
@@ -1023,6 +1046,65 @@
    "JUL"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 515,
+    "cash": 802,
+    "harvest": false,
+    "interest": 2
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 155,
+    "cash": 417,
+    "harvest": false,
+    "interest": 3
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 715,
+    "cash": 953,
+    "harvest": false,
+    "interest": 7
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 615,
+    "cash": 853,
+    "harvest": false,
+    "interest": 9
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 11720,
+    "cash": 11958,
+    "harvest": true,
+    "interest": 65
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 11619,
+    "cash": 11880,
+    "harvest": true,
+    "interest": 120
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 19375,
+    "cash": 19613,
+    "harvest": true,
+    "interest": 212
+   }
+  ],
+  "interestTotal": 420,
   "page": 22,
   "quote": "MONTHLY CASH COSTS PER ACRE TO PRODUCE RASPBERRIES: Production Yr"
  },

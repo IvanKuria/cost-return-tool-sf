@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/46/60/4660dc98-ea9e-4946-a96c-9b073321194e/costs-and-profitability-analysis-for-bell-pepper-processing-production-in-the-oxnard-plains-ventura-county-2012-13.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/archived/commodities/peppers",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-30",
   "archived": true,
   "indexYear": 2013,
   "priceYear": {
@@ -59,7 +59,12 @@
    "page": 8,
    "quote": "The interest we used to calculate ownership cost is 4.75%, which is California’s long-term rate of return on agricultural production assets from current income."
   },
-  "operatingInterestRatePct": null,
+  "operatingInterestRatePct": {
+   "value": 5.75,
+   "unit": "%",
+   "page": 11,
+   "quote": "Interest on Operating Capital @ 5.75% 75.90"
+  },
   "laborMachineRate": null,
   "laborNonMachineRate": null,
   "laborOverheadPct": null,
@@ -573,6 +578,48 @@
     "customRent": 0,
     "totalCost": 25.9
    }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL Land Prep COSTS",
+    "from": 0,
+    "rows": 8,
+    "value": 443,
+    "page": 11,
+    "quote": "TOTAL Land Prep COSTS 2.23 41 181 58 163 0 443"
+   },
+   {
+    "label": "TOTAL Transplant COSTS",
+    "from": 8,
+    "rows": 3,
+    "value": 1516,
+    "page": 11,
+    "quote": "TOTAL Transplant COSTS 0.42 6 3 1 1,206 300 1,516"
+   },
+   {
+    "label": "TOTAL Growing COSTS",
+    "from": 11,
+    "rows": 11,
+    "value": 1335,
+    "page": 11,
+    "quote": "TOTAL Growing COSTS 11 145 12 8 563 608 1,335"
+   },
+   {
+    "label": "TOTAL Harvest and Marketing COSTS",
+    "from": 22,
+    "rows": 2,
+    "value": 1301,
+    "page": 11,
+    "quote": "TOTAL Harvest and Marketing COSTS 0 0 0 0 0 1,301 1,301"
+   },
+   {
+    "label": "TOTAL Disposal of Crop Residues COSTS",
+    "from": 24,
+    "rows": 4,
+    "value": 56,
+    "page": 11,
+    "quote": "TOTAL Disposal of Crop Residues COSTS 1.09 19 27 11 0 0 56"
+   }
   ]
  },
  "equipment": [],
@@ -651,6 +698,57 @@
    "AUG"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 460,
+    "cash": 735,
+    "harvest": false,
+    "interest": 7.38
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 1762,
+    "cash": 2197,
+    "harvest": false,
+    "interest": 28.29
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 337,
+    "cash": 612,
+    "harvest": false,
+    "interest": 5.41
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 309,
+    "cash": 584,
+    "harvest": false,
+    "interest": 4.96
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 366,
+    "cash": 653,
+    "harvest": false,
+    "interest": 5.87
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 1494,
+    "cash": 1769,
+    "harvest": true,
+    "interest": 23.99
+   }
+  ],
+  "interestTotal": 75.9,
   "page": 13,
   "quote": "Monthly Cash Costs per Acre to Produce Bell Pepper for Processing in Ventura County, 2012/2013"
  },
@@ -701,6 +799,7 @@
    "establishmentAnnual"
   ],
   "warnings": [
+   "operating interest rate read from the costs table interest row; the text states none",
    "no whole-farm equipment table"
   ]
  }

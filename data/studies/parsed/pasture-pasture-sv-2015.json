@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/0e/23/0e230982-8610-42a4-8a26-32a0b10a4c5c/pasture_sv_2015.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/current/commodities/pasture",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-14",
   "archived": false,
   "indexYear": 2015,
   "priceYear": {
@@ -53,7 +53,12 @@
    "page": 6,
    "quote": "The interest rate of 4.75% used to calculate capital recovery cost is the effective long-term interest rate in January 2014."
   },
-  "operatingInterestRatePct": null,
+  "operatingInterestRatePct": {
+   "value": 5.75,
+   "unit": "%",
+   "page": 9,
+   "quote": "Interest on Operating Capital at 5.75% 0"
+  },
   "laborMachineRate": null,
   "laborNonMachineRate": null,
   "laborOverheadPct": null,
@@ -273,6 +278,24 @@
     "customRent": 14,
     "totalCost": 14
    }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 0,
+    "rows": 6,
+    "value": 206,
+    "page": 9,
+    "quote": "TOTAL CULTURAL COSTS 0.00 0 0 0 149 58 206"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 6,
+    "rows": 2,
+    "value": 134,
+    "page": 9,
+    "quote": "TOTAL HARVEST COSTS 0.00 0 0 0 0 134 134"
+   }
   ]
  },
  "equipment": [],
@@ -410,6 +433,73 @@
    "OCT"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 9,
+    "cash": 9,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 24,
+    "cash": 24,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 132,
+    "cash": 132,
+    "harvest": true,
+    "interest": 0
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 101,
+    "cash": 102,
+    "harvest": true,
+    "interest": 0
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 16,
+    "cash": 17,
+    "harvest": true,
+    "interest": 0
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 31,
+    "cash": 31,
+    "harvest": true,
+    "interest": 0
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 13,
+    "cash": 229,
+    "harvest": true,
+    "interest": 0
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 12,
+    "cash": 12,
+    "harvest": true,
+    "interest": 0
+   }
+  ],
+  "interestTotal": 0,
   "page": 11,
   "quote": "MONTHLY COSTS PER ACRE TO PRODUCE PASTURE 40 AC"
  },
@@ -461,6 +551,7 @@
   ],
   "warnings": [
    "Table 2 lists 2 return lines with different prices; pricePerUnit left null, see returns[]",
+   "operating interest rate read from the costs table interest row; the text states none",
    "equipment table present but no equipment rows parsed"
   ]
  }

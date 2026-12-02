@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/e0/15/e0152943-7158-4e13-8ca9-f95260582a2d/cotton2012acala.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/archived/commodities/cotton",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-30",
   "archived": true,
   "indexYear": 2012,
   "priceYear": {
@@ -58,7 +58,12 @@
    "page": 9,
    "quote": "An interest rate of 4.75% is used to calculate capital recovery."
   },
-  "operatingInterestRatePct": null,
+  "operatingInterestRatePct": {
+   "value": 5.75,
+   "unit": "%",
+   "page": 8,
+   "quote": "Interest on operating capital is based on cash operating costs and is calculated monthly until harvest at a nominal rate of 5.75% per year."
+  },
   "laborMachineRate": {
    "value": 10.5,
    "unit": "$/hr",
@@ -653,6 +658,32 @@
     "materials": 25,
     "customRent": 0,
     "totalCost": 25
+   }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 0,
+    "rows": 28,
+    "value": 1000,
+    "page": 12,
+    "quote": "TOTAL CULTURAL COSTS 9.46 127 115 682 76 1,000"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 28,
+    "rows": 5,
+    "value": 96,
+    "page": 12,
+    "quote": "TOTAL HARVEST COSTS 0.98 20 76 0 0 96"
+   },
+   {
+    "label": "TOTAL ASSESSMENT COSTS",
+    "from": 33,
+    "rows": 1,
+    "value": 25,
+    "page": 12,
+    "quote": "TOTAL ASSESSMENT COSTS 0.00 0 0 25 0 25"
    }
   ]
  },
@@ -1523,6 +1554,113 @@
    "NOV"
   ],
   "spansTwoYears": true,
+  "byColumn": [
+   {
+    "label": "NOV",
+    "month": 10,
+    "operating": 32,
+    "cash": 36,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "DEC",
+    "month": 11,
+    "operating": 2,
+    "cash": 50,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 2,
+    "cash": 9,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 20,
+    "cash": 24,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 131,
+    "cash": 135,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 65,
+    "cash": 114,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 189,
+    "cash": 195,
+    "harvest": false,
+    "interest": 2
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 213,
+    "cash": 217,
+    "harvest": false,
+    "interest": 3
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 141,
+    "cash": 145,
+    "harvest": false,
+    "interest": 4
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 96,
+    "cash": 100,
+    "harvest": false,
+    "interest": 4
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 7,
+    "cash": 11,
+    "harvest": false,
+    "interest": 4
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 95,
+    "cash": 99,
+    "harvest": false,
+    "interest": 5
+   },
+   {
+    "label": "NOV",
+    "month": 10,
+    "operating": 157,
+    "cash": 161,
+    "harvest": true,
+    "interest": 5
+   }
+  ],
+  "interestTotal": 30,
   "page": 16,
   "quote": "MONTHLY CASH COSTS PER ACRE TO PRODUCE ACALA COTTON"
  },

@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/6f/9b/6f9b0a93-163b-4060-ba94-8a3fc689e97d/cherryvn2011.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/archived/commodities/cherries",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-30",
   "archived": true,
   "indexYear": 2011,
   "priceYear": {
@@ -72,7 +72,12 @@
    "page": 9,
    "quote": "The interest rate of 4.75% is used to calculate capital recovery costs."
   },
-  "operatingInterestRatePct": null,
+  "operatingInterestRatePct": {
+   "value": 5.75,
+   "unit": "%",
+   "page": 14,
+   "quote": "Interest on operating capital @ 5.75% 60 (the text says 7.75% on page 8: \"Interest on operating capital is based on cash operating costs and is calculated monthly until harvest at a nominal rate of 7.75% per year.\")"
+  },
   "laborMachineRate": null,
   "laborNonMachineRate": null,
   "laborOverheadPct": {
@@ -644,6 +649,24 @@
     "customRent": 0,
     "totalCost": 81
    }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 0,
+    "rows": 28,
+    "value": 2750,
+    "page": 14,
+    "quote": "TOTAL CULTURAL COSTS 67.05 839 150 1,421 339 2,750"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 28,
+    "rows": 4,
+    "value": 9403,
+    "page": 14,
+    "quote": "TOTAL HARVEST COSTS 0.00 0 0 8,613 790 9,403"
+   }
   ]
  },
  "equipment": [
@@ -1101,6 +1124,105 @@
    "DEC"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 560,
+    "cash": 699,
+    "harvest": false,
+    "interest": 3
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 103,
+    "cash": 298,
+    "harvest": false,
+    "interest": 3
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 443,
+    "cash": 462,
+    "harvest": false,
+    "interest": 5
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 402,
+    "cash": 422,
+    "harvest": false,
+    "interest": 7
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 9903,
+    "cash": 9945,
+    "harvest": true,
+    "interest": 54
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 260,
+    "cash": 280,
+    "harvest": false,
+    "interest": -4
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 145,
+    "cash": 284,
+    "harvest": false,
+    "interest": -2
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 90,
+    "cash": 110,
+    "harvest": false,
+    "interest": -2
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 61,
+    "cash": 81,
+    "harvest": false,
+    "interest": -2
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 12,
+    "cash": 32,
+    "harvest": false,
+    "interest": -1
+   },
+   {
+    "label": "NOV",
+    "month": 10,
+    "operating": 234,
+    "cash": 253,
+    "harvest": false,
+    "interest": -1
+   },
+   {
+    "label": "DEC",
+    "month": 11,
+    "operating": 0,
+    "cash": 19,
+    "harvest": false,
+    "interest": 0
+   }
+  ],
+  "interestTotal": 60,
   "page": 18,
   "quote": "MONTHLY CASH COSTS PER ACRE to PRODUCE SWEET CHERRIES"
  },
@@ -2380,6 +2502,7 @@
   "warnings": [
    "Table 2 lists 3 return lines with different prices; pricePerUnit left null, see returns[]",
    "Table 1 prints one combined fuel, lube and repairs column; it is stored under fuel with lubeRepairs null",
+   "operating interest rate: the text says 7.75% (page 8), the costs table 5.75% (page 14); the printed interest is at 5.75%, so the table's rate is used",
    "establishment table: Total Tons Per Acre: (page 12) is a yield line, not a cost; left out of the table",
    "establishment table: Total Tons Per Acre: (page 13) is a yield line, not a cost; left out of the table"
   ]

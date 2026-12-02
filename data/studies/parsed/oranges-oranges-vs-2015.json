@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/19/d4/19d4f1bb-408a-443e-a759-36fd53a2948f/oranges_vs_2015.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/archived/commodities/oranges",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-30",
   "archived": true,
   "indexYear": 2015,
   "priceYear": {
@@ -59,7 +59,12 @@
    "page": 11,
    "quote": "An interest rate of 4.75% is used to calculate capital recovery."
   },
-  "operatingInterestRatePct": null,
+  "operatingInterestRatePct": {
+   "value": 5.75,
+   "unit": "%",
+   "page": 10,
+   "quote": "Interest on operating capital is based on cash operating costs and is calculated monthly until harvest at a nominal rate of 5.75% per year."
+  },
   "laborMachineRate": {
    "value": 16.92,
    "unit": "$/hr",
@@ -509,6 +514,24 @@
     "customRent": 0,
     "totalCost": 76
    }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 0,
+    "rows": 20,
+    "value": 2140,
+    "page": 18,
+    "quote": "TOTAL CULTURAL COSTS 7.92 392 35 17 1,172 524 2,140"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 20,
+    "rows": 3,
+    "value": 3670,
+    "page": 18,
+    "quote": "TOTAL HARVEST COSTS 0.00 0 0 0 76 3,594 3,670"
+   }
   ]
  },
  "equipment": [
@@ -770,7 +793,156 @@
    "quote": "Labor for operations involving machinery are 20% higher than the operation time given in Table 3 to account for the extra labor involved in equipment set up, moving, maintenance, work breaks, and field repair."
   }
  },
- "monthly": null,
+ "monthly": {
+  "basis": "per acre",
+  "cashCostsPerAcre": null,
+  "operatingPerAcre": [
+   140,
+   1268,
+   150,
+   1502,
+   207,
+   220,
+   334,
+   149,
+   134,
+   263,
+   1468,
+   139
+  ],
+  "harvestMonths": [
+   false,
+   true,
+   false,
+   true,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   true,
+   false
+  ],
+  "totalCheck": 5973,
+  "checkedRow": "TOTAL OPERATING COSTS (TOTAL CASH COSTS row: months sum to 6114 but the Total column says 6791)",
+  "columns": [
+   "JAN",
+   "FEB",
+   "MAR",
+   "APR",
+   "MAY",
+   "JUN",
+   "JUL",
+   "AUG",
+   "SEP",
+   "OCT",
+   "NOV",
+   "DEC"
+  ],
+  "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 140,
+    "cash": 160,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 1268,
+    "cash": 1278,
+    "harvest": true,
+    "interest": 7
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 150,
+    "cash": 160,
+    "harvest": false,
+    "interest": 7
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 1502,
+    "cash": 1512,
+    "harvest": true,
+    "interest": 15
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 207,
+    "cash": 217,
+    "harvest": false,
+    "interest": 15
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 220,
+    "cash": 230,
+    "harvest": false,
+    "interest": 16
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 334,
+    "cash": 354,
+    "harvest": false,
+    "interest": 18
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 149,
+    "cash": 159,
+    "harvest": false,
+    "interest": 19
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 134,
+    "cash": 144,
+    "harvest": false,
+    "interest": 19
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 263,
+    "cash": 273,
+    "harvest": false,
+    "interest": 20
+   },
+   {
+    "label": "NOV",
+    "month": 10,
+    "operating": 1468,
+    "cash": 1478,
+    "harvest": true,
+    "interest": 27
+   },
+   {
+    "label": "DEC",
+    "month": 11,
+    "operating": 139,
+    "cash": 149,
+    "harvest": false,
+    "interest": -1
+   }
+  ],
+  "interestTotal": 163,
+  "page": 21,
+  "quote": "MONTHLY PER ACRE CASH COSTS - ORANGES"
+ },
  "establishment": {
   "table": {
    "title": "COSTS PER ACRE TO ESTABLISH AN ORANGE ORCHARD",
@@ -1818,17 +1990,17 @@
    "insuranceRatePct",
    "propertyTaxRatePct",
    "machineLaborFactor",
+   "monthly",
    "establishment",
    "establishmentAccumulated",
    "establishmentAnnual"
   ],
   "fieldsMissing": [
    "counties",
-   "landRentPerAcre",
-   "monthly"
+   "landRentPerAcre"
   ],
   "warnings": [
-   "monthly table not used: MONTHLY PER ACRE CASH COSTS - ORANGES: TOTAL CASH COSTS row: months sum to 6114 but the Total column says 6791"
+   "monthly table gives operating costs by month only; cash overhead is not spread by month in this study"
   ]
  }
 }

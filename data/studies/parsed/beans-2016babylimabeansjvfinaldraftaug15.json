@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/06/67/0667b37a-6045-49ae-96b0-bc8700451f13/2016babylimabeansjvfinaldraftaug15.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/archived/commodities/beans",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-30",
   "archived": true,
   "indexYear": 2016,
   "priceYear": {
@@ -525,6 +525,32 @@
     "materials": 10,
     "customRent": 0,
     "totalCost": 10
+   }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL PRE-PLANT COSTS",
+    "from": 0,
+    "rows": 11,
+    "value": 193,
+    "page": 10,
+    "quote": "TOTAL PRE-PLANT COSTS 1.31 45 38 18 75 16 193"
+   },
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 11,
+    "rows": 9,
+    "value": 480,
+    "page": 10,
+    "quote": "TOTAL CULTURAL COSTS 0.91 69 12 8 358 32 480"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 20,
+    "rows": 4,
+    "value": 333,
+    "page": 10,
+    "quote": "TOTAL HARVEST COSTS 0.00 0 0 0 10 323 333"
    }
   ]
  },
@@ -1184,6 +1210,105 @@
    "SEP"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 92,
+    "cash": 98,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "NOV",
+    "month": 10,
+    "operating": 1,
+    "cash": 8,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "DEC",
+    "month": 11,
+    "operating": 1,
+    "cash": 8,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 1,
+    "cash": 8,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 15,
+    "cash": 21,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 1,
+    "cash": 8,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 1,
+    "cash": 8,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 205,
+    "cash": 211,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 159,
+    "cash": 165,
+    "harvest": false,
+    "interest": 2
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 129,
+    "cash": 136,
+    "harvest": false,
+    "interest": 2
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 75,
+    "cash": 81,
+    "harvest": false,
+    "interest": 2
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 337,
+    "cash": 647,
+    "harvest": true,
+    "interest": 4
+   }
+  ],
+  "interestTotal": 13,
   "page": 14,
   "quote": "MONTHLY COSTS PER ACRE TO PRODUCE BABY LIMA BEANS"
  },

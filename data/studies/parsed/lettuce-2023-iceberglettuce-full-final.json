@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/pub/2023/08/04/2023-iceberglettuce-full-final.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/current/commodities/lettuce",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-14",
   "archived": false,
   "indexYear": 2023,
   "priceYear": {
@@ -562,6 +562,24 @@
     "materials": 0,
     "customRent": 1215,
     "totalCost": 1215
+   }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 0,
+    "rows": 22,
+    "value": 4495,
+    "page": 11,
+    "quote": "TOTAL CULTURAL COSTS 26.33 929 470 241 2,209 646 4,495"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 22,
+    "rows": 3,
+    "value": 9945,
+    "page": 11,
+    "quote": "TOTAL HARVEST COSTS 0.00 0 0 0 0 9,945 9,945"
    }
   ]
  },
@@ -1326,6 +1344,57 @@
    "APR"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "NOV",
+    "month": 10,
+    "operating": 457,
+    "cash": 528,
+    "harvest": false,
+    "interest": 3
+   },
+   {
+    "label": "DEC",
+    "month": 11,
+    "operating": 332,
+    "cash": 403,
+    "harvest": false,
+    "interest": 5
+   },
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 1006,
+    "cash": 1076,
+    "harvest": false,
+    "interest": 10
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 1620,
+    "cash": 1697,
+    "harvest": false,
+    "interest": 20
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 526,
+    "cash": 597,
+    "harvest": false,
+    "interest": 23
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 10642,
+    "cash": 12446,
+    "harvest": true,
+    "interest": 84
+   }
+  ],
+  "interestTotal": 144,
   "page": 14,
   "quote": "MONTHLY COSTS PER ACRE TO PRODUCE AND HARVEST WRAPPED ICEBERG LETTUCE"
  },

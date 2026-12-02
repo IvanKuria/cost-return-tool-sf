@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/de/d6/ded6333c-02e2-4a1c-9efb-b0b96a1fc713/beans_singlecropped_sv_2014.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/current/commodities/beans",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-14",
   "archived": false,
   "indexYear": 2014,
   "priceYear": {
@@ -54,7 +54,12 @@
    "page": 6,
    "quote": "The interest rate of 4.75% is used to calculate capital recovery."
   },
-  "operatingInterestRatePct": null,
+  "operatingInterestRatePct": {
+   "value": 5.75,
+   "unit": "%",
+   "page": 5,
+   "quote": "Interest on operating capital is based on cash operating costs and is calculated monthly until harvest at a nominal rate of 5.75% per year."
+  },
   "laborMachineRate": {
    "value": 17,
    "unit": "$/hr",
@@ -507,6 +512,48 @@
     "materials": 9,
     "customRent": 0,
     "totalCost": 9
+   }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL PRE-PLANT COSTS",
+    "from": 0,
+    "rows": 8,
+    "value": 180,
+    "page": 9,
+    "quote": "TOTAL PRE-PLANT COSTS 0.90 25 31 13 91 20 180"
+   },
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 8,
+    "rows": 9,
+    "value": 465,
+    "page": 9,
+    "quote": "TOTAL CULTURAL COSTS 1.40 71 32 12 338 12 465"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 17,
+    "rows": 4,
+    "value": 380,
+    "page": 9,
+    "quote": "TOTAL HARVEST COSTS 0.00 0 0 0 250 130 380"
+   },
+   {
+    "label": "TOTAL POST-HARVEST COSTS",
+    "from": 21,
+    "rows": 1,
+    "value": 145,
+    "page": 9,
+    "quote": "TOTAL POST-HARVEST COSTS 0.00 0 0 0 0 145 145"
+   },
+   {
+    "label": "TOTAL ASSESSMENT COSTS",
+    "from": 22,
+    "rows": 1,
+    "value": 9,
+    "page": 9,
+    "quote": "TOTAL ASSESSMENT COSTS 0.00 0 0 0 9 0 9"
    }
   ]
  },
@@ -1240,7 +1287,156 @@
    "quote": "The labor for operations involving machinery are 20% higher than the operation time to account for the additional time involved in equipment set up, moving, maintenance and repair."
   }
  },
- "monthly": null,
+ "monthly": {
+  "basis": "per acre",
+  "cashCostsPerAcre": null,
+  "operatingPerAcre": [
+   0,
+   19,
+   0,
+   116,
+   142,
+   154,
+   42,
+   96,
+   579,
+   46,
+   0,
+   0
+  ],
+  "harvestMonths": [
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   true,
+   false,
+   false,
+   false
+  ],
+  "totalCheck": 1195,
+  "checkedRow": "TOTAL OPERATING COSTS (TOTAL CASH COSTS row: months sum to 1240 but the Total column says 1312)",
+  "columns": [
+   "OCT",
+   "NOV",
+   "DEC",
+   "JAN",
+   "FEB",
+   "MAR",
+   "APR",
+   "MAY",
+   "JUN",
+   "JUL",
+   "AUG",
+   "SEP"
+  ],
+  "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 46,
+    "cash": 50,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "NOV",
+    "month": 10,
+    "operating": 0,
+    "cash": 4,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "DEC",
+    "month": 11,
+    "operating": 0,
+    "cash": 4,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 0,
+    "cash": 5,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 19,
+    "cash": 23,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 0,
+    "cash": 4,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 116,
+    "cash": 120,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 142,
+    "cash": 145,
+    "harvest": false,
+    "interest": 2
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 154,
+    "cash": 157,
+    "harvest": false,
+    "interest": 2
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 42,
+    "cash": 46,
+    "harvest": false,
+    "interest": 2
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 96,
+    "cash": 100,
+    "harvest": false,
+    "interest": 3
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 579,
+    "cash": 582,
+    "harvest": true,
+    "interest": 6
+   }
+  ],
+  "interestTotal": 17,
+  "page": 13,
+  "quote": "MONTHLY COSTS PER ACRE TO PRODUCE BEANS (SINGLE CROP)"
+ },
  "establishment": null,
  "establishmentSummary": {
   "perennial": false,
@@ -1276,19 +1472,19 @@
    "capitalRecoveryFormula",
    "insuranceRatePct",
    "propertyTaxRatePct",
-   "machineLaborFactor"
+   "machineLaborFactor",
+   "monthly"
   ],
   "fieldsMissing": [
    "laborOverheadPct",
    "landRentPerAcre",
    "acresFarmed",
-   "monthly",
    "establishment",
    "establishmentAccumulated",
    "establishmentAnnual"
   ],
   "warnings": [
-   "monthly table not used: MONTHLY COSTS PER ACRE TO PRODUCE BEANS (SINGLE CROP): TOTAL CASH COSTS row: months sum to 1240 but the Total column says 1312"
+   "monthly table gives operating costs by month only; cash overhead is not spread by month in this study"
   ]
  }
 }

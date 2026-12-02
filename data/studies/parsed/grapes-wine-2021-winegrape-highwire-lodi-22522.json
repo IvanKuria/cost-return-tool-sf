@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/pub/2022/02/28/2021_winegrape_highwire_lodi_22522.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/current/commodities/grapes–wine",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-14",
   "archived": false,
   "indexYear": 2021,
   "priceYear": {
@@ -558,6 +558,32 @@
     "materials": 45,
     "customRent": 0,
     "totalCost": 45
+   }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 0,
+    "rows": 22,
+    "value": 1878,
+    "page": 17,
+    "quote": "TOTAL CULTURAL COSTS 7.24 574 97 40 950 216 1,878"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 22,
+    "rows": 2,
+    "value": 645,
+    "page": 17,
+    "quote": "TOTAL HARVEST COSTS 0.00 0 0 0 0 645 645"
+   },
+   {
+    "label": "TOTAL ASSESSMENT COSTS",
+    "from": 24,
+    "rows": 1,
+    "value": 45,
+    "page": 17,
+    "quote": "TOTAL ASSESSMENT COSTS 0.00 0 0 0 45 0 45"
    }
   ]
  },
@@ -1126,6 +1152,97 @@
    "DEC"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 256,
+    "cash": 699,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 98,
+    "cash": 164,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 313,
+    "cash": 391,
+    "harvest": false,
+    "interest": 2
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 261,
+    "cash": 327,
+    "harvest": false,
+    "interest": 3
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 353,
+    "cash": 420,
+    "harvest": false,
+    "interest": 4
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 203,
+    "cash": 270,
+    "harvest": false,
+    "interest": 5
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 80,
+    "cash": 147,
+    "harvest": false,
+    "interest": 5
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 762,
+    "cash": 828,
+    "harvest": true,
+    "interest": 8
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 167,
+    "cash": 233,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "NOV",
+    "month": 10,
+    "operating": 6,
+    "cash": 72,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "DEC",
+    "month": 11,
+    "operating": 97,
+    "cash": 163,
+    "harvest": false,
+    "interest": 0
+   }
+  ],
+  "interestTotal": 28,
   "page": 21,
   "quote": "MONTHLY COSTS PER ACRE TO PRODUCE WINE GRAPE"
  },

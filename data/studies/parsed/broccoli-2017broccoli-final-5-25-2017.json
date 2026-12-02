@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/e4/13/e413c195-5ddb-433b-9be8-a48c40b4063b/2017broccoli-final_5-25-2017.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/archived/commodities/broccoli",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-30",
   "archived": true,
   "indexYear": 2017,
   "priceYear": {
@@ -548,6 +548,24 @@
     "materials": 0,
     "customRent": 525,
     "totalCost": 525
+   }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 0,
+    "rows": 21,
+    "value": 2531,
+    "page": 11,
+    "quote": "TOTAL CULTURAL COSTS 23.97 480 198 158 1,452 244 2,531"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 21,
+    "rows": 3,
+    "value": 5425,
+    "page": 11,
+    "quote": "TOTAL HARVEST COSTS 0.00 0 0 0 0 5,425 5,425"
    }
   ]
  },
@@ -1215,6 +1233,65 @@
    "NOV"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 14,
+    "cash": 70,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 549,
+    "cash": 605,
+    "harvest": false,
+    "interest": 2
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 893,
+    "cash": 949,
+    "harvest": false,
+    "interest": 5
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 489,
+    "cash": 2010,
+    "harvest": false,
+    "interest": 7
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 475,
+    "cash": 531,
+    "harvest": false,
+    "interest": 9
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 141,
+    "cash": 197,
+    "harvest": false,
+    "interest": 9
+   },
+   {
+    "label": "NOV",
+    "month": 10,
+    "operating": 5460,
+    "cash": 5517,
+    "harvest": true,
+    "interest": 30
+   }
+  ],
+  "interestTotal": 63,
   "page": 14,
   "quote": "MONTHLY CASH COSTS PER ACRE TO PRODUCE AND HARVEST BROCCOLI"
  },

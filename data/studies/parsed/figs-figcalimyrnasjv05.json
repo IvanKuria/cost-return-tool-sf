@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/8c/05/8c05587a-9954-46bd-b980-b3919ba8df97/figcalimyrnasjv05.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/archived/commodities/figs",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-30",
   "archived": true,
   "indexYear": 2005,
   "priceYear": {
@@ -68,7 +68,12 @@
    "page": 8,
    "quote": "The interest rate of 6.01% used to calculate capital recovery cost is the USDA-ERS’s ten-year average of California’s agricultural sector long-run rate of return to production assets from current income."
   },
-  "operatingInterestRatePct": null,
+  "operatingInterestRatePct": {
+   "value": 7.65,
+   "unit": "%",
+   "page": 7,
+   "quote": "Interest On Operating Capital: Interest on operating capital is based on cash operating costs and is calculated monthly until harvest at a nominal rate of 7.65% per year."
+  },
   "laborMachineRate": {
    "value": 16.59,
    "unit": "$/hr",
@@ -451,6 +456,32 @@
     "materials": 5,
     "customRent": 0,
     "totalCost": 5
+   }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 0,
+    "rows": 12,
+    "value": 904,
+    "page": 12,
+    "quote": "TOTAL CULTURAL COSTS 28.46 415 31 333 125 904"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 12,
+    "rows": 5,
+    "value": 384,
+    "page": 12,
+    "quote": "TOTAL HARVEST COSTS 2.78 99 66 0 219 384"
+   },
+   {
+    "label": "TOTAL ASSESSMENT COSTS",
+    "from": 17,
+    "rows": 2,
+    "value": 25,
+    "page": 12,
+    "quote": "TOTAL ASSESSMENT COSTS 0.00 0 0 25 0 25"
    }
   ]
  },
@@ -1304,6 +1335,105 @@
    "DEC"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": null,
+    "cash": 214,
+    "harvest": false,
+    "interest": null
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": null,
+    "cash": 146,
+    "harvest": false,
+    "interest": null
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": null,
+    "cash": 163,
+    "harvest": false,
+    "interest": null
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": null,
+    "cash": 65,
+    "harvest": false,
+    "interest": null
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": null,
+    "cash": 229,
+    "harvest": false,
+    "interest": null
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": null,
+    "cash": 91,
+    "harvest": false,
+    "interest": null
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": null,
+    "cash": 117,
+    "harvest": false,
+    "interest": null
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": null,
+    "cash": 162,
+    "harvest": true,
+    "interest": null
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": null,
+    "cash": 151,
+    "harvest": true,
+    "interest": null
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": null,
+    "cash": 224,
+    "harvest": true,
+    "interest": null
+   },
+   {
+    "label": "NOV",
+    "month": 10,
+    "operating": null,
+    "cash": 3,
+    "harvest": false,
+    "interest": null
+   },
+   {
+    "label": "DEC",
+    "month": 11,
+    "operating": null,
+    "cash": 3,
+    "harvest": false,
+    "interest": null
+   }
+  ],
+  "interestTotal": null,
   "page": 14,
   "quote": "MONTHLY CASH COSTS PER ACRE TO PRODUCE FIGS"
  },

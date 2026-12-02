@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/bf/2a/bf2a6a2f-10da-4e01-97fc-7ed8e9bade2f/20pasturesnfhestabtillnotill.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/current/commodities/pasture",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-14",
   "archived": false,
   "indexYear": 2020,
   "priceYear": {
@@ -214,6 +214,24 @@
     "customRent": 168,
     "totalCost": 168
    }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 0,
+    "rows": 3,
+    "value": 347,
+    "page": 14,
+    "quote": "TOTAL CULTURAL COSTS 0.00 0 0 0 286 61 347"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 3,
+    "rows": 1,
+    "value": 168,
+    "page": 14,
+    "quote": "TOTAL HARVEST COSTS 0.00 0 0 0 0 168 168"
+   }
   ]
  },
  "equipment": [],
@@ -286,7 +304,120 @@
   },
   "machineLaborFactor": null
  },
- "monthly": null,
+ "monthly": {
+  "basis": "per acre",
+  "cashCostsPerAcre": null,
+  "operatingPerAcre": [
+   0,
+   0,
+   3,
+   30,
+   34,
+   214,
+   51,
+   51,
+   99,
+   33,
+   0,
+   0
+  ],
+  "harvestMonths": [
+   false,
+   false,
+   false,
+   false,
+   false,
+   true,
+   false,
+   false,
+   true,
+   false,
+   false,
+   false
+  ],
+  "totalCheck": 515,
+  "checkedRow": "TOTAL OPERATING COSTS (TOTAL CASH COSTS row: months sum to 870 but the Total column says 800)",
+  "columns": [
+   "MAR",
+   "APR",
+   "MAY",
+   "JUN",
+   "JUL",
+   "AUG",
+   "SEP",
+   "OCT"
+  ],
+  "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 3,
+    "cash": 3,
+    "harvest": false,
+    "interest": null
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 30,
+    "cash": 30,
+    "harvest": false,
+    "interest": null
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 34,
+    "cash": 34,
+    "harvest": false,
+    "interest": null
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 214,
+    "cash": 286,
+    "harvest": true,
+    "interest": null
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 51,
+    "cash": 53,
+    "harvest": false,
+    "interest": null
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 51,
+    "cash": 51,
+    "harvest": false,
+    "interest": null
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 99,
+    "cash": 140,
+    "harvest": true,
+    "interest": null
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 33,
+    "cash": 273,
+    "harvest": false,
+    "interest": null
+   }
+  ],
+  "interestTotal": null,
+  "page": 16,
+  "quote": "MONTHLY CASH COSTS PER ACRE TO PRODUCE PASTURE"
+ },
  "establishment": {
   "table": {
    "title": "COSTS PER ACRE TO ESTABLISH PASTURE",
@@ -636,6 +767,7 @@
    "capitalRecoveryFormula",
    "insuranceRatePct",
    "propertyTaxRatePct",
+   "monthly",
    "establishment",
    "establishmentAccumulated",
    "establishmentAnnual"
@@ -646,12 +778,11 @@
    "laborOverheadPct",
    "equipment",
    "hourlyEquipment",
-   "machineLaborFactor",
-   "monthly"
+   "machineLaborFactor"
   ],
   "warnings": [
    "equipment table present but no equipment rows parsed",
-   "monthly table not used: MONTHLY CASH COSTS PER ACRE TO PRODUCE PASTURE: TOTAL CASH COSTS row: months sum to 870 but the Total column says 800"
+   "monthly table gives operating costs by month only; cash overhead is not spread by month in this study"
   ]
  }
 }

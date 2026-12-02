@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/ae/dd/aedd57c9-f980-4bfb-810a-afdffe760a36/oathay_sv2012.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/archived/commodities/oat-hay",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-30",
   "archived": true,
   "indexYear": 2012,
   "priceYear": {
@@ -59,7 +59,12 @@
    "page": 7,
    "quote": "The interest rate of 4.75% is used to calculate capital recovery cost is the effective long term interest rate in January 2012."
   },
-  "operatingInterestRatePct": null,
+  "operatingInterestRatePct": {
+   "value": 5.75,
+   "unit": "%",
+   "page": 5,
+   "quote": "Interest on operating capital is based on cash operating costs and is calculated monthly until harvest at a nominal rate of 5.75% per year."
+  },
   "laborMachineRate": {
    "value": 14.28,
    "unit": "$/hr",
@@ -310,6 +315,24 @@
     "materials": 0,
     "customRent": 113,
     "totalCost": 113
+   }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL Cultural COSTS",
+    "from": 0,
+    "rows": 7,
+    "value": 148,
+    "page": 9,
+    "quote": "TOTAL Cultural COSTS 0.76 13 17 6 108 3 148"
+   },
+   {
+    "label": "TOTAL Harvest COSTS",
+    "from": 7,
+    "rows": 1,
+    "value": 113,
+    "page": 9,
+    "quote": "TOTAL Harvest COSTS 0.00 0 0 0 0 113 113"
    }
   ]
  },
@@ -755,7 +778,120 @@
    "quote": "Labor for operations involving machinery are 20% higher than the operation time given in Table 1 to account for the extra labor involved in equipment set up, moving, maintenance, work breaks, and field repair."
   }
  },
- "monthly": null,
+ "monthly": {
+  "basis": "per acre",
+  "cashCostsPerAcre": null,
+  "operatingPerAcre": [
+   1,
+   11,
+   1,
+   114,
+   0,
+   0,
+   0,
+   0,
+   11,
+   124,
+   1,
+   1
+  ],
+  "harvestMonths": [
+   false,
+   false,
+   false,
+   true,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false
+  ],
+  "totalCheck": 265,
+  "checkedRow": "TOTAL OPERATING COSTS (TOTAL CASH COSTS row: months sum to 368 but the Total column says 381)",
+  "columns": [
+   "SEP",
+   "OCT",
+   "NOV",
+   "DEC",
+   "JAN",
+   "FEB",
+   "MAR",
+   "APR"
+  ],
+  "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 11,
+    "cash": 14,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 124,
+    "cash": 127,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "NOV",
+    "month": 10,
+    "operating": 1,
+    "cash": 5,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "DEC",
+    "month": 11,
+    "operating": 1,
+    "cash": 5,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 1,
+    "cash": 5,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 11,
+    "cash": 14,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 1,
+    "cash": 5,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 114,
+    "cash": 193,
+    "harvest": true,
+    "interest": 1
+   }
+  ],
+  "interestTotal": 5,
+  "page": 11,
+  "quote": "MONTHLY CASH COSTS PER ACRE TO PRODUCE OAT HAY"
+ },
  "establishment": null,
  "establishmentSummary": {
   "perennial": false,
@@ -793,17 +929,17 @@
    "capitalRecoveryFormula",
    "insuranceRatePct",
    "propertyTaxRatePct",
-   "machineLaborFactor"
+   "machineLaborFactor",
+   "monthly"
   ],
   "fieldsMissing": [
    "landRentPerAcre",
-   "monthly",
    "establishment",
    "establishmentAccumulated",
    "establishmentAnnual"
   ],
   "warnings": [
-   "monthly table not used: MONTHLY CASH COSTS PER ACRE TO PRODUCE OAT HAY: TOTAL CASH COSTS row: months sum to 368 but the Total column says 381"
+   "monthly table gives operating costs by month only; cash overhead is not spread by month in this study"
   ]
  }
 }

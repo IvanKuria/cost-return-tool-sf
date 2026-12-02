@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/44/14/44144fb6-1165-4aa5-a856-fc1ffac5d2ec/blackeyebeansdc_vs2013.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/archived/commodities/beans",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-30",
   "archived": true,
   "indexYear": 2013,
   "priceYear": {
@@ -59,7 +59,12 @@
    "page": 6,
    "quote": "The interest rate of 4.75% used to calculate capital recovery cost is the effective long term interest rate effective January 2013."
   },
-  "operatingInterestRatePct": null,
+  "operatingInterestRatePct": {
+   "value": 4.75,
+   "unit": "%",
+   "page": 5,
+   "quote": "Interest on operating capital is based on cash operating costs and is calculated monthly until harvest at a nominal rate of 4.75% per year."
+  },
   "laborMachineRate": {
    "value": 13,
    "unit": "$/hr",
@@ -424,6 +429,24 @@
     "materials": 7,
     "customRent": 0,
     "totalCost": 7
+   }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL Cultural COSTS",
+    "from": 0,
+    "rows": 14,
+    "value": 437,
+    "page": 9,
+    "quote": "TOTAL Cultural COSTS 3.71 70 59 21 264 24 437"
+   },
+   {
+    "label": "TOTAL Harvest COSTS",
+    "from": 14,
+    "rows": 6,
+    "value": 371,
+    "page": 9,
+    "quote": "TOTAL Harvest COSTS 0.00 0 0 0 7 365 371"
    }
   ]
  },
@@ -957,7 +980,93 @@
    "quote": "Labor for operations involving machinery are 20% higher than the operation time given in Table 1 to account for the extra labor involved in equipment set up, moving, maintenance, work breaks, and field repair."
   }
  },
- "monthly": null,
+ "monthly": {
+  "basis": "per acre",
+  "cashCostsPerAcre": null,
+  "operatingPerAcre": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   175,
+   105,
+   86,
+   68,
+   379,
+   0,
+   0
+  ],
+  "harvestMonths": [
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   true,
+   false,
+   false
+  ],
+  "totalCheck": 813,
+  "checkedRow": "TOTAL OPERATING COSTS (TOTAL CASH COSTS row: months sum to 878 but the Total column says 911)",
+  "columns": [
+   "JUN",
+   "JUL",
+   "AUG",
+   "SEP",
+   "OCT"
+  ],
+  "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 175,
+    "cash": 206,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 105,
+    "cash": 138,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 86,
+    "cash": 87,
+    "harvest": false,
+    "interest": 2
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 68,
+    "cash": 68,
+    "harvest": false,
+    "interest": 2
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 379,
+    "cash": 379,
+    "harvest": true,
+    "interest": -2
+   }
+  ],
+  "interestTotal": 4,
+  "page": 12,
+  "quote": "MONTHLY CASH COSTS PER ACRE TO PRODUCE BLACKEYE BEANS (double cropped)"
+ },
  "establishment": null,
  "establishmentSummary": {
   "perennial": false,
@@ -994,18 +1103,19 @@
    "capitalRecoveryFormula",
    "insuranceRatePct",
    "propertyTaxRatePct",
-   "machineLaborFactor"
+   "machineLaborFactor",
+   "monthly"
   ],
   "fieldsMissing": [
    "laborOverheadPct",
    "landRentPerAcre",
-   "monthly",
    "establishment",
    "establishmentAccumulated",
    "establishmentAnnual"
   ],
   "warnings": [
-   "monthly table not used: MONTHLY CASH COSTS PER ACRE TO PRODUCE BLACKEYE BEANS (double cropped): TOTAL CASH COSTS row: months sum to 878 but the Total column says 911"
+   "monthly table gives operating costs by month only; cash overhead is not spread by month in this study",
+   "operating interest rate: the text says 4.75% (page 5), the costs table 5.75% (page 9); the printed interest is at 4.75%, so the text's rate is used"
   ]
  }
 }

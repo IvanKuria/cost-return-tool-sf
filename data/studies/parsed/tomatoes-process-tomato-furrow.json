@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/46/9d/469d2b35-4c6f-4c19-b3d1-633ef72043c3/process-tomato-furrow.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/archived/commodities/tomatoes",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-30",
   "archived": true,
   "indexYear": 2014,
   "priceYear": {
@@ -49,7 +49,12 @@
    "page": 7,
    "quote": "The interest rate of 4.75% used to calculate capital recovery cost is the effective long-term interest rate in January 2014."
   },
-  "operatingInterestRatePct": null,
+  "operatingInterestRatePct": {
+   "value": 5.75,
+   "unit": "%",
+   "page": 6,
+   "quote": "Interest on operating capital is based on cash operating costs and is calculated monthly until harvest at a nominal rate of 5.75% per year."
+  },
   "laborMachineRate": {
    "value": 17,
    "unit": "$/hr",
@@ -822,6 +827,40 @@
     "materials": 15,
     "customRent": 0,
     "totalCost": 15
+   }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL PREPLANT COSTS",
+    "from": 0,
+    "rows": 10,
+    "value": 324,
+    "page": 10,
+    "quote": "TOTAL PREPLANT COSTS 1.33 27 82 31 71 112 324"
+   },
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 10,
+    "rows": 29,
+    "value": 1687,
+    "page": 10,
+    "quote": "TOTAL CULTURAL COSTS 6.54 269 117 49 921 331 1,687"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 39,
+    "rows": 5,
+    "value": 771,
+    "page": 10,
+    "quote": "TOTAL HARVEST COSTS 1.20 45 67 76 365 219 771"
+   },
+   {
+    "label": "TOTAL ASSESSMENT COSTS",
+    "from": 44,
+    "rows": 1,
+    "value": 15,
+    "page": 10,
+    "quote": "TOTAL ASSESSMENT COSTS 0.00 0 0 0 15 0 15"
    }
   ]
  },
@@ -2488,6 +2527,105 @@
    "SEP"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 228,
+    "cash": 241,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "NOV",
+    "month": 10,
+    "operating": 79,
+    "cash": 92,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "DEC",
+    "month": 11,
+    "operating": 11,
+    "cash": 25,
+    "harvest": false,
+    "interest": 2
+   },
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 35,
+    "cash": 50,
+    "harvest": false,
+    "interest": 2
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 12,
+    "cash": 26,
+    "harvest": false,
+    "interest": 2
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 36,
+    "cash": 49,
+    "harvest": false,
+    "interest": 2
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 971,
+    "cash": 984,
+    "harvest": false,
+    "interest": 6
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 85,
+    "cash": 99,
+    "harvest": false,
+    "interest": 7
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 192,
+    "cash": 205,
+    "harvest": false,
+    "interest": 8
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 153,
+    "cash": 168,
+    "harvest": false,
+    "interest": 8
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 440,
+    "cash": 453,
+    "harvest": true,
+    "interest": 11
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 616,
+    "cash": 650,
+    "harvest": true,
+    "interest": 13
+   }
+  ],
+  "interestTotal": 63,
   "page": 14,
   "quote": "MONTHLY COSTS PER ACRE TO PRODUCE TOMATOES (FURROW)"
  },

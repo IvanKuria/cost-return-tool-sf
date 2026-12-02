@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/pub/2023/12/15/23raspberry-fullfinal-dec2023.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/current/commodities/raspberries",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-14",
   "archived": false,
   "indexYear": 2023,
   "priceYear": {
@@ -564,6 +564,32 @@
     "materials": 0,
     "customRent": 0,
     "totalCost": 442
+   }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 0,
+    "rows": 18,
+    "value": 5686,
+    "page": 28,
+    "quote": "TOTAL CULTURAL COSTS 138.85 3,352 53 27 1,704 551 5,686"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 18,
+    "rows": 4,
+    "value": 62010,
+    "page": 28,
+    "quote": "TOTAL HARVEST COSTS 123.45 3,201 317 115 9,215 49,163 62,010"
+   },
+   {
+    "label": "TOTAL POSTHARVEST COSTS",
+    "from": 22,
+    "rows": 2,
+    "value": 3402,
+    "page": 28,
+    "quote": "TOTAL POSTHARVEST COSTS 143.15 3,392 7 2 0 0 3,402"
    }
   ]
  },
@@ -1401,6 +1427,65 @@
    "JUL"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 1758,
+    "cash": 2006,
+    "harvest": false,
+    "interest": 10
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 234,
+    "cash": 575,
+    "harvest": false,
+    "interest": 11
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 1899,
+    "cash": 2147,
+    "harvest": false,
+    "interest": 22
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 19688,
+    "cash": 19936,
+    "harvest": true,
+    "interest": 136
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 19322,
+    "cash": 19570,
+    "harvest": true,
+    "interest": 248
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 25585,
+    "cash": 25833,
+    "harvest": true,
+    "interest": 395
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 3415,
+    "cash": 5472,
+    "harvest": false,
+    "interest": -20
+   }
+  ],
+  "interestTotal": 803,
   "page": 32,
   "quote": "MONTHLY CASH COSTS PER ACRE TO PRODUCE AND HARVEST RASPBERRIES – PRODUCTION YEAR"
  },

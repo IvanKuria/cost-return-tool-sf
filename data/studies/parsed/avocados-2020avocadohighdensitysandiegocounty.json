@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/b4/3d/b43d58d9-1e91-4a3e-80f9-a2edb14958b0/2020avocadohighdensitysandiegocounty.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/current/commodities/avocados",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-14",
   "archived": false,
   "indexYear": 2020,
   "priceYear": {
@@ -54,7 +54,12 @@
    "page": 10,
    "quote": "Interest on Establishment or long-term interest rate: Capital recovery are calculated using 5.50%, California’s long-term rate of return on agricultural production assets from current income."
   },
-  "operatingInterestRatePct": null,
+  "operatingInterestRatePct": {
+   "value": 5.25,
+   "unit": "%",
+   "page": 18,
+   "quote": "Interest on Operating Capital at 5.25% 152"
+  },
   "laborMachineRate": {
    "value": 18,
    "unit": "$/hr",
@@ -477,6 +482,16 @@
     "customRent": 0,
     "totalCost": 225
    }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 0,
+    "rows": 18,
+    "value": 10018,
+    "page": 18,
+    "quote": "TOTAL CULTURAL COSTS 3.67 1,863 18 9 7,706 421 10,018"
+   }
   ]
  },
  "equipment": [
@@ -740,6 +755,97 @@
    "OCT"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "DEC",
+    "month": 11,
+    "operating": 150,
+    "cash": 157,
+    "harvest": false,
+    "interest": 0.65
+   },
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 342,
+    "cash": 349,
+    "harvest": false,
+    "interest": 2.14
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 271,
+    "cash": 503,
+    "harvest": false,
+    "interest": 3.31
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 2044,
+    "cash": 2051,
+    "harvest": false,
+    "interest": 12.21
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 1141,
+    "cash": 1148,
+    "harvest": false,
+    "interest": 17.12
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 1068,
+    "cash": 1075,
+    "harvest": false,
+    "interest": 21.7
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 1542,
+    "cash": 1548,
+    "harvest": false,
+    "interest": 28.32
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 1693,
+    "cash": 1925,
+    "harvest": false,
+    "interest": 35.58
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 1812,
+    "cash": 1818,
+    "harvest": false,
+    "interest": 43.31
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 991,
+    "cash": 1190,
+    "harvest": false,
+    "interest": -8.17
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 865,
+    "cash": 871,
+    "harvest": false,
+    "interest": -3.8
+   }
+  ],
+  "interestTotal": 152.38,
   "page": 21,
   "quote": "MONTHLY CASH COSTS PER ACRE TO PRODUCE AVOCADOS"
  },
@@ -1982,6 +2088,7 @@
    "machineLaborFactor"
   ],
   "warnings": [
+   "operating interest rate read from the costs table interest row; the text states none",
    "establishment cost: the yearly charge is amortized from 28409 (the establishment table's ACCUMULATED NET CASH COSTS/ACRE, 3rd column); the text's 17597 is a different measure of the establishment period",
    "establishment total: using the table figure 28409 (ACCUMULATED NET CASH COSTS/ACRE 28,070 36,269 28,409 14,254 15,742 1,880); the prose prints 17597 (Summary of Costs and Returns: The total establishment cost estimate (cumulati...), which measures the establishment period differently",
    "establishment years: the text says 34 (\"The establishment cost is then amortized at the long-term average rate of return on agricultural...\") but the printed charge 1955 uses the investment row's 30 years"

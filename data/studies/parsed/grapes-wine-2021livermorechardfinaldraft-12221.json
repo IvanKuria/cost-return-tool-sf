@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/pub/2021/12/07/2021livermorechardfinaldraft_12221.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/current/commodities/grapes–wine",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-14",
   "archived": false,
   "indexYear": 2021,
   "priceYear": {
@@ -565,6 +565,32 @@
     "customRent": 0,
     "totalCost": 33
    }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 0,
+    "rows": 24,
+    "value": 3382,
+    "page": 16,
+    "quote": "TOTAL CULTURAL COSTS 0.00 1,430 0 0 1,942 10 3,382"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 24,
+    "rows": 2,
+    "value": 394,
+    "page": 16,
+    "quote": "TOTAL HARVEST COSTS 0.00 0 0 0 0 394 394"
+   },
+   {
+    "label": "TOTAL ASSESSMENT COSTS",
+    "from": 26,
+    "rows": 1,
+    "value": 33,
+    "page": 16,
+    "quote": "TOTAL ASSESSMENT COSTS 0.00 0 0 0 33 0 33"
+   }
   ]
  },
  "equipment": [],
@@ -777,6 +803,105 @@
    "DEC"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 133,
+    "cash": 168,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 407,
+    "cash": 902,
+    "harvest": false,
+    "interest": 2
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 282,
+    "cash": 318,
+    "harvest": false,
+    "interest": 4
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 579,
+    "cash": 615,
+    "harvest": false,
+    "interest": 6
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 441,
+    "cash": 477,
+    "harvest": false,
+    "interest": 8
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 621,
+    "cash": 657,
+    "harvest": false,
+    "interest": 11
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 518,
+    "cash": 553,
+    "harvest": false,
+    "interest": 13
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 129,
+    "cash": 165,
+    "harvest": false,
+    "interest": 13
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 507,
+    "cash": 543,
+    "harvest": true,
+    "interest": 16
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 136,
+    "cash": 172,
+    "harvest": false,
+    "interest": -1
+   },
+   {
+    "label": "NOV",
+    "month": 10,
+    "operating": 64,
+    "cash": 93,
+    "harvest": false,
+    "interest": -1
+   },
+   {
+    "label": "DEC",
+    "month": 11,
+    "operating": 64,
+    "cash": 93,
+    "harvest": false,
+    "interest": 0
+   }
+  ],
+  "interestTotal": 71,
   "page": 20,
   "quote": "MONTHLY COSTS PER ACRE TO PRODUCE WINEGRAPE- CHARDONNAY"
  },

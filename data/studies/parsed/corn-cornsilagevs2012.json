@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/27/d3/27d35016-08b4-435c-9d0c-1c66c63d5ea8/cornsilagevs2012.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/archived/commodities/corn",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-30",
   "archived": true,
   "indexYear": 2012,
   "priceYear": {
@@ -64,7 +64,12 @@
    "page": 6,
    "quote": "The interest rate of 4.75% is used to calculate capital recovery."
   },
-  "operatingInterestRatePct": null,
+  "operatingInterestRatePct": {
+   "value": 5.75,
+   "unit": "%",
+   "page": 5,
+   "quote": "Interest on operating capital is based on cash operating costs and is calculated monthly until harvest at a nominal rate of 5.75% per year."
+  },
   "laborMachineRate": {
    "value": 17.5,
    "unit": "$/hr",
@@ -372,6 +377,24 @@
     "materials": 0,
     "customRent": 296,
     "totalCost": 296
+   }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL Cultural COSTS",
+    "from": 0,
+    "rows": 14,
+    "value": 769,
+    "page": 9,
+    "quote": "TOTAL Cultural COSTS 2.57 48 43 18 632 28 769"
+   },
+   {
+    "label": "TOTAL Harvest COSTS",
+    "from": 14,
+    "rows": 1,
+    "value": 296,
+    "page": 9,
+    "quote": "TOTAL Harvest COSTS 0.00 0 0 0 0 296 296"
    }
   ]
  },
@@ -884,6 +907,49 @@
    "SEP"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 295,
+    "cash": 302,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 187,
+    "cash": 192,
+    "harvest": false,
+    "interest": 2
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 181,
+    "cash": 189,
+    "harvest": false,
+    "interest": 3
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 85,
+    "cash": 91,
+    "harvest": false,
+    "interest": 4
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 332,
+    "cash": 485,
+    "harvest": true,
+    "interest": 5
+   }
+  ],
+  "interestTotal": 15,
   "page": 11,
   "quote": "MONTHLY CASH COSTS PER ACRE TO PRODUCE CORN SILAGE"
  },

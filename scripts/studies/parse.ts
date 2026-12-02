@@ -2,9 +2,10 @@
 // Rule: a value is either backed by the exact line it came from, or it is null.
 import fs from 'node:fs';
 import path from 'node:path';
-import { loadManifest, slugOf, TEXT_DIR, PARSED_DIR, type ManifestEntry } from './manifest';
+import { loadManifest, slugOf, PDF_DIR, TEXT_DIR, PARSED_DIR, type ManifestEntry } from './manifest';
+import { seasonInterest, studySeason } from '../../src/lib/seasonInterest';
 import type {
-  Assumptions, BusinessOverheadRow, Cited, CostsPerAcre, EquipmentRow, Establishment, EstablishmentSource, EstablishmentSummary, EstablishmentTable, EstablishmentTableRow, EstablishmentYear, HourlyEquipmentRow, Method, MonthlyCosts,
+  Assumptions, BusinessOverheadRow, Cited, CostsPerAcre, EquipmentRow, Establishment, EstablishmentSource, EstablishmentSummary, EstablishmentTable, EstablishmentTableRow, EstablishmentYear, HourlyEquipmentRow, Method, MonthlyColumn, MonthlyCosts,
   OperationCategory, OperationRow, ParsedStudy, Quote, StudySource,
 } from './types';
 
@@ -174,6 +175,13 @@ const WORD_NUM: Record<string, number> = { one: 1, two: 2, three: 3, four: 4, fi
 
 // ---------------------------------------------------------------- source
 
+/** The day the study's PDF was downloaded (its file time), not the day it was parsed. */
+function fetchedOn(e: ManifestEntry): string {
+  const pdf = path.join(PDF_DIR, `${slugOf(e)}.pdf`);
+  const when = fs.existsSync(pdf) ? fs.statSync(pdf).mtime : new Date();
+  return when.toISOString().slice(0, 10);
+}
+
 function parseSource(e: ManifestEntry, lines: Line[], language: 'en' | 'es'): StudySource {
   // index row: "TitleTitle Region YEAR Description"
   let ctx = e.context;
@@ -198,7 +206,7 @@ function parseSource(e: ManifestEntry, lines: Line[], language: 'en' | 'es'): St
   const counties = cm ? clean(cm[1]).replace(/^(?:the|in|for|of)\s+/i, '') : null;
   return {
     id: slugOf(e), commodity: e.commodity, title, year, region, counties: counties && counties.length < 120 ? counties : null,
-    description, language, url: e.url, indexPage: e.indexPage, publisher: PUBLISHER, fetchedAt: new Date().toISOString().slice(0, 10),
+    description, language, url: e.url, indexPage: e.indexPage, publisher: PUBLISHER, fetchedAt: fetchedOn(e),
     archived: Boolean(e.archived), indexYear: e.year ?? (ym ? Number(ym[0]) : null),
     priceYear: parsePriceYear(lines, year),
   };
@@ -310,12 +318,14 @@ function parseAssumptions(lines: Line[], warn: (s: string) => void): Assumptions
   };
 
   // capital recovery interest rate
-  let h = sentenceMatch(S, /(?:An|The) interest rate of (\d+(?:\.\d+)?)\s*percent (?:is )?used to calculate capital recovery/i)
-    || sentenceMatch(S, /interest rate of (\d+(?:\.\d+)?)\s*percent.{0,40}capital recovery/i);
+  // Rates are written "4.25 percent", "5.75%" (studies before 2015) or "4.25 por ciento".
+  const PCT = String.raw`(\d+(?:\.\d+)?)\s*(?:percent|%|por\s*ciento)`;
+  let h = sentenceMatch(S, new RegExp(String.raw`(?:An|The) interest rate of ${PCT} (?:is )?used to calculate capital recovery`, 'i'))
+    || sentenceMatch(S, new RegExp(String.raw`interest rate of ${PCT}.{0,40}capital recovery`, 'i'));
   if (h) a.interestRatePct = citeS(h, 1, '%');
   if (!a.interestRatePct) a.interestRatePct = capitalRecoveryRate(lines);
-  h = sentenceMatch(S, /(?:calculated monthly|interest on operating capital).{0,80}?nominal rate of (\d+(?:\.\d+)?)\s*percent/i)
-    || sentenceMatch(S, /nominal rate of (\d+(?:\.\d+)?)\s*percent per year/i);
+  h = sentenceMatch(S, new RegExp(String.raw`(?:calculated monthly|interest on operating capital|calculan mensualmente).{0,80}?(?:nominal rate of|tasa nominal del?) ${PCT}`, 'i'))
+    || sentenceMatch(S, new RegExp(String.raw`nominal rate of ${PCT} per year`, 'i'));
   if (h) a.operatingInterestRatePct = citeS(h, 1, '%');
 
   // labor rates
@@ -750,12 +760,16 @@ function parseCosts(lines: Line[], a: Assumptions, warn: (s: string) => void): C
       }
       const head = t.match(/^\s*([A-Z][A-Za-zÀ-ÿ ,&/()-]{1,40}?)\s*:\s*$/);
       if (head && !/OVERHEAD/i.test(head[1])) { cat = catOf(head[1]); section = clean(t).replace(/:\s*$/, ''); continue; }
-      // a section total: "TOTAL CULTURAL COSTS", "COSTOS AGRONÓMICOS TOTALES", "COSTOS TOTALES DE LA COSECHA"
-      const tot = t.match(/^\s*TOTAL\s*([A-Z][A-Z -]+?)\s*COSTS?\b/i) ?? t.match(/^\s*COSTOS\s+(?:TOTALES\s+DE\s+(?:LA\s+)?([A-ZÀ-Ü ]+?)|([A-ZÀ-Ü]+)\s+TOTALES)\s{2,}/i);
+      // a section total: "TOTAL CULTURAL COSTS", "COSTOS AGRONÓMICOS TOTALES", "COSTOS TOTALES DE LA COSECHA", "COSTOS TOTALES
+      // AGRONOMICOS" (the 2016 and 2024 Spanish strawberry studies; the 2016 text layer drops the C: "OSTOS TOTALES AGRONOMICOS")
+      const tot = t.match(/^\s*TOTAL\s*([A-Z][A-Z -]+?)\s*COSTS?\b/i) ?? t.match(/^\s*C?OSTOS\s+(?:TOTALES\s+DE\s+(?:LA\s+)?([A-ZÀ-Ü ]+?)|([A-ZÀ-Ü]+)\s+TOTALES|TOTALES\s+(?!DE\b)([A-ZÀ-Ü]+))\s{2,}/i);
       if (tot) {
-        const k = catOf(tot[1] ?? tot[2]);
+        const k = catOf(tot[1] ?? tot[2] ?? tot[3]);
         for (const r of pending) if (cat == null) r.category = k;
         checkSubtotal(pending, lines[i]);
+        const subNums = t.match(new RegExp(NUM, 'g'));
+        const sub = subNums ? toNum(subNums[subNums.length - 1]) : null;
+        if (sub != null && pending.length) (c.sectionTotals ??= []).push({ label: clean(t.replace(new RegExp(String.raw`(?:\s+${NUM})+\s*$`), '')), from: c.operations.length - pending.length, rows: pending.length, value: sub, page: lines[i].page, quote: clean(lines[i].text) });
         pending = []; continue;
       }
       if (/^\s*(TOTAL|C?OSTOS(?:\s+\S+)?\s+TOTALES|GASTOS\s+TOTALES)/i.test(t) || INTEREST_RE.test(t)) continue;
@@ -1010,8 +1024,11 @@ export function rowNumbers(text: string, firstColEnd: number): { value: number; 
 }
 
 /** Assign each number on a row to the nearest column by right edge. Tolerance scales with the column spacing. */
-export function mapRow(text: string, cols: MonthColumn[]): { months: number[]; total: number | null; assigned: number } {
+export function mapRow(text: string, cols: MonthColumn[]): { months: number[]; cells: number[]; total: number | null; assigned: number } {
   const months = Array.from({ length: 12 }, () => 0);
+  // The same numbers in printed column order (month columns only): a crop year can start in any month and run past twelve.
+  const monthCols = cols.filter(c => c.month !== 'total');
+  const cells = monthCols.map(() => 0);
   let total: number | null = null; let assigned = 0;
   const gaps = cols.slice(1).map((c, i) => c.end - cols[i].end).sort((a, b) => a - b);
   const gap = gaps.length ? gaps[Math.floor(gaps.length / 2)] : 10;
@@ -1020,16 +1037,16 @@ export function mapRow(text: string, cols: MonthColumn[]): { months: number[]; t
   // A dense row (one number per column, as the TOTAL rows always are) reads left to right; pdftotext's
   // column positions drift when the header is centered, so positions are only used for sparse rows.
   if (nums.length === cols.length) {
-    cols.forEach((c, i) => { if (c.month === 'total') total = nums[i].value; else { months[c.month] += nums[i].value; assigned++; } });
-    return { months, total, assigned };
+    cols.forEach((c, i) => { if (c.month === 'total') total = nums[i].value; else { months[c.month] += nums[i].value; cells[monthCols.indexOf(c)] += nums[i].value; assigned++; } });
+    return { months, cells, total, assigned };
   }
   for (const n of nums) {
     let best = cols[0]; let bestD = Infinity;
     for (const c of cols) { const d = Math.abs(c.end - n.end); if (d < bestD) { bestD = d; best = c; } }
     if (bestD > tol) continue;
-    if (best.month === 'total') total = n.value; else { months[best.month] += n.value; assigned++; }
+    if (best.month === 'total') total = n.value; else { months[best.month] += n.value; cells[monthCols.indexOf(best)] += n.value; assigned++; }
   }
-  return { months, total, assigned };
+  return { months, cells, total, assigned };
 }
 
 // Row labels. Some older PDFs lose the spaces ("TOTALCASH COSTS/ACRE"), so spaces are optional.
@@ -1038,29 +1055,60 @@ const OPER_ROW = /^\s*(?:TOTAL\s*OPERATING\s*COSTS?(?:\s*\/\s*ACRE)?|COSTOS TOTA
 const OVH_ROW = /^\s*(?:TOTAL\s*CASH\s*OVERHEAD\s*COSTS?(?:\s*\/\s*ACRE)?|COSTOS TOTALES GENERALES EN\b|GASTOS TOTALES GENERALES EN EFECTIVO(?:\s*\/\s*ACRE)?)\s/i;
 const HARV_ROW = /^\s*(?:TOTAL\s*HARVEST(?:ING)?\s*COSTS?|COSTOS TOTALES DE (?:LA )?COSECHA)\s/i;
 const HARV_HEAD = /^\s*(?:Harvest|Cosecha)[^:]*:\s*$/i;
+const HARV_ITEM = /^\s*(?:Harvest|Cosecha)\s*[:\-–]\s*\S.*\d\s*$/i;
+// "Interest on Operating Capital @ 7.00%", "Intereses sobre Capital Operacional @ 4.25%"; not the "- cash overhead" variant.
+const INTEREST_ROW = /^\s*(?:Interest\s+on\s+Operating\s+Capital|Inter[eé]s(?:es)?\s+(?:sobre|en)\s+(?:el\s+)?Capital)(?!\s*-\s*cash)/i;
 // The ranging analysis sometimes follows the monthly table without its own TABLE heading; stop there.
 const RANGING_MARK = /^\s*(?:OPERATING COSTS\s*\/\s*ACRE\s*:|COSTS PER ACRE AT VARYING|YIELD\s*\(|RANGING ANALYSIS|AN[ÁA]LISIS DE RANGO)/i;
+
+/** pdftotext often prints the month header centered or shifted away from the numbers under it, so a sparse row (a cost in
+ *  three months) lands in the wrong months when mapped by the header's positions. The dense rows under the header (one number
+ *  per column, as the TOTAL rows are) show where the columns really end: use the median right edge of each column over them. */
+function anchorColumns(lines: Line[], from: number, to: number, cols: MonthColumn[]): MonthColumn[] {
+  const ends: number[][] = cols.map(() => []);
+  for (let i = from; i < to; i++) {
+    const t = lines[i].text;
+    if (monthHeader(t) || RANGING_MARK.test(t)) break;
+    const nums = rowNumbers(t, cols[0].end);
+    if (nums.length !== cols.length) continue;
+    nums.forEach((n, k) => ends[k].push(n.end));
+  }
+  if (!ends[0].length) return cols;
+  const median = (v: number[]) => [...v].sort((a, b) => a - b)[Math.floor(v.length / 2)];
+  const anchored = cols.map((c, k) => ({ ...c, end: median(ends[k]) }));
+  // Keep the header's positions unless the anchored ones run strictly left to right and most dense rows sit on them, within
+  // half the narrowest column gap (rows printed in different layouts, as in the 2002 Riverside grapes table, give no single
+  // set of columns).
+  const gaps = anchored.slice(1).map((c, k) => c.end - anchored[k].end);
+  const minGap = Math.min(...gaps);
+  const tol = Math.max(3, minGap * 0.5);
+  const agree = ends.every((v, k) => v.filter(x => Math.abs(x - anchored[k].end) <= tol).length > v.length * 0.5);
+  return minGap > 0 && agree ? anchored : cols;
+}
 
 function parseMonthlySpan(lines: Line[], span: [number, number], title: TableHeading): { monthly: MonthlyCosts | null; reason: string | null } {
   const [s, e] = span;
   let cols: MonthColumn[] | null = null; let columns: string[] = [];
-  const rows: { kind: 'cash' | 'oper' | 'ovh' | 'harv' | 'harvItem'; months: number[]; total: number | null; assigned: number }[] = [];
+  const rows: { kind: 'cash' | 'oper' | 'ovh' | 'harv' | 'harvItem' | 'interest'; months: number[]; cells: number[]; cols: MonthColumn[]; total: number | null; assigned: number }[] = [];
   let inHarvest = false;
   for (let i = s; i < e; i++) {
     const t = lines[i].text;
     if (cols && RANGING_MARK.test(t)) break;
     const h = monthHeader(t);
-    if (h) { cols = h; if (!columns.length) columns = h.filter(c => c.month !== 'total').map(c => c.token); continue; }
+    if (h) { cols = anchorColumns(lines, i + 1, e, h); if (!columns.length) columns = h.filter(c => c.month !== 'total').map(c => c.token); continue; }
     if (!cols) continue;
     if (HARV_HEAD.test(t)) { inHarvest = true; continue; }
     if (/^\s*[A-Za-z][^:\d]*:\s*$/.test(t)) { inHarvest = false; continue; } // another category header
+    // The interest row is never a harvest item, even in a table without a TOTAL HARVEST row to close the harvest section.
+    // A row labeled "Harvest: 9x" or "Harvest – Hay" with its months is a harvest item wherever it sits.
     const kind = CASH_ROW.test(t) ? 'cash' : OPER_ROW.test(t) ? 'oper' : OVH_ROW.test(t) ? 'ovh' : HARV_ROW.test(t) ? 'harv'
-      : inHarvest && !/^\s*(TOTAL|COSTOS TOTALES|GASTOS TOTALES)/i.test(t) ? 'harvItem' : null;
-    if (kind === 'harv') inHarvest = false;
+      : INTEREST_ROW.test(t) ? 'interest'
+      : (inHarvest || HARV_ITEM.test(t)) && !/^\s*(TOTAL|COSTOS TOTALES|GASTOS TOTALES)/i.test(t) ? 'harvItem' : null;
+    if (kind === 'harv' || kind === 'interest') inHarvest = false;
     if (!kind) { if (/^\s*(TOTAL|COSTOS TOTALES|GASTOS TOTALES)/i.test(t)) inHarvest = false; continue; }
     const r = mapRow(t, cols);
     if (kind !== 'harvItem' && r.assigned === 0) continue;
-    rows.push({ kind, ...r });
+    rows.push({ kind, ...r, cols });
   }
   if (!cols) return { monthly: null, reason: 'no month header line found' };
   if (!cols.some(c => c.month === 'total')) return { monthly: null, reason: 'month header has no Total column, so rows cannot be checked' };
@@ -1073,10 +1121,16 @@ function parseMonthlySpan(lines: Line[], span: [number, number], title: TableHea
     return Math.abs(sum - total) > tol ? `${how}: months sum to ${Math.round(sum)} but the Total column says ${total}` : null;
   };
   let cashMonths: number[] | null = null; let totalCheck: number; let checkedRow: string;
-  if (cash) {
-    const bad = check(cash.months, cash.total, 'TOTAL CASH COSTS row');
-    if (bad) return { monthly: null, reason: bad };
+  const cashBad = cash ? check(cash.months, cash.total, 'TOTAL CASH COSTS row') : null;
+  const operBad = oper ? check(oper.months, oper.total, 'TOTAL OPERATING COSTS row') : 'no operating row';
+  if (cash && !cashBad) {
     cashMonths = cash.months; totalCheck = cash.total!; checkedRow = 'TOTAL CASH COSTS';
+  } else if (cash && cashBad && !operBad) {
+    // The study's own cash row does not add up (e.g. land rent printed only in the Total column), but its operating row
+    // does: keep this table, the one that belongs to the costs table, with its operating months only.
+    totalCheck = oper!.total!; checkedRow = `TOTAL OPERATING COSTS (${cashBad})`;
+  } else if (cash) {
+    return { monthly: null, reason: cashBad };
   } else if (oper && ovh) {
     const months = oper.months.map((v, i) => v + ovh.months[i]);
     const total = oper.total != null && ovh.total != null ? oper.total + ovh.total : null;
@@ -1093,6 +1147,27 @@ function parseMonthlySpan(lines: Line[], span: [number, number], title: TableHea
   const harvestMonths = Array.from({ length: 12 }, (_, i) => harvRow ? harvRow.months[i] !== 0 : rows.filter(r => r.kind === 'harvItem').some(r => r.months[i] !== 0));
   const seen = new Set<number>(); let spansTwoYears = false;
   for (const c of cols) if (c.month !== 'total') { if (seen.has(c.month)) spansTwoYears = true; seen.add(c.month); }
+  // The columns in printed order. Only when every row read sits under the same header (a table continued under a second
+  // header with other months cannot be lined up column by column).
+  const firstCols = cols.filter(c => c.month !== 'total');
+  const sameCols = (r: { cols: MonthColumn[] } | null) => !r || (r.cols.filter(c => c.month !== 'total').length === firstCols.length
+    && r.cols.filter(c => c.month !== 'total').every((c, i) => c.month === firstCols[i].month));
+  // The printed interest row is kept only when its months add up to its own Total (each month rounded, so half a dollar a
+  // month): some PDFs lose the decimal point ("0 29" for 0.29 in the 2019 almond studies) and then the row cannot be read.
+  const anyInterest = last('interest');
+  const interestRow = anyInterest && sameCols(anyInterest) && anyInterest.total != null
+    && Math.abs(anyInterest.cells.reduce((a, b) => a + b, 0) - anyInterest.total) <= Math.max(0.5 * firstCols.length, Math.abs(anyInterest.total) * 0.02)
+    ? anyInterest : null;
+  const harvItems = rows.filter(r => r.kind === 'harvItem');
+  const lined = [cash, oper, ovh, harvRow, ...harvItems].every(sameCols);
+  const r2c = (v: number) => Math.round(v * 100) / 100;
+  const byColumn: MonthlyColumn[] | null = lined ? firstCols.map((c, i) => ({
+    label: c.token, month: c.month as number,
+    operating: oper ? r2c(oper.cells[i]) : null,
+    cash: cash ? r2c(cash.cells[i]) : oper && ovh ? r2c(oper.cells[i] + ovh.cells[i]) : null,
+    harvest: harvRow ? harvRow.cells[i] !== 0 : harvItems.some(r => r.cells[i] !== 0),
+    interest: interestRow ? r2c(interestRow.cells[i]) : null,
+  })) : null;
   const basisM = title.title.match(/PER\s+([\d,]+\s*LF|ACRE|HEAD|COW|TREE|VINE)/i);
   const r2 = (v: number) => Math.round(v * 100) / 100;
   return {
@@ -1100,7 +1175,8 @@ function parseMonthlySpan(lines: Line[], span: [number, number], title: TableHea
       basis: basisM ? clean(basisM[0]).toLowerCase().replace(/\s+/g, ' ') : 'per acre',
       cashCostsPerAcre: cashMonths ? cashMonths.map(r2) : null,
       operatingPerAcre: oper ? oper.months.map(r2) : null,
-      harvestMonths, totalCheck, checkedRow, columns, spansTwoYears, page: title.page, quote: clean(title.title),
+      harvestMonths, totalCheck, checkedRow, columns, spansTwoYears, byColumn,
+      interestTotal: interestRow?.total ?? null, page: title.page, quote: clean(title.title),
     },
     reason: null,
   };
@@ -1119,9 +1195,15 @@ function parseMonthly(lines: Line[], warn: (s: string) => void): MonthlyCosts | 
   const prod = cands.filter(t => !/ESTABLISH|DEVELOP|ESTABLEC/i.test(t.title));
   const ordered = prod.length ? prod : cands;
   const reasons: string[] = [];
+  // A table continued on the next page repeats its heading ("Table 3. MONTHLY ... ORGANIC ALMONDS" on p.16 and p.17): read the
+  // pages as one table, so the operating and harvest rows on the first page and the cash rows on the second are both seen.
+  const continues = (a: TableHeading, b: TableHeading) => a.number === b.number && a.title === b.title && all.indexOf(b) === all.indexOf(a) + 1;
   for (let i = ordered.length - 1; i >= 0; i--) {
-    const t = ordered[i];
-    const span: [number, number] = all.length ? spanOf(lines, all, t) : [t.index, Math.min(lines.length, t.index + 150)];
+    if (i + 1 < ordered.length && continues(ordered[i], ordered[i + 1])) continue; // read together with the page after it
+    let first = i;
+    while (first > 0 && continues(ordered[first - 1], ordered[first])) first--;
+    const t = ordered[first];
+    const span: [number, number] = all.length ? [t.index, spanOf(lines, all, ordered[i])[1]] : [t.index, Math.min(lines.length, t.index + 150)];
     const r = parseMonthlySpan(lines, span, t);
     if (r.monthly) {
       if (i !== ordered.length - 1) warn('used an earlier monthly table; the last one did not reconcile');
@@ -2095,10 +2177,33 @@ export function parseStudy(e: ManifestEntry, text: string): ParsedStudy {
       warnings.push('the text layer splits words in the cost tables ("COS TS", "CA SH"); the tables are read with those splits joined', ...retry);
     }
   }
+  // No rate sentence: the costs table's own interest row names it ("Interest on operating capital @ 5.75%", "at 4.0 %",
+  // "al 4,25%"; one study prints "5.75'%").
+  const oi = costsPerAcre.operatingInterest;
+  const rowRate = oi?.quote.match(/(?:@|\bat\b|\bal\b)\s*(\d+(?:[.,]\d+)?)\s*'?\s*%/i);
+  const rowPct = rowRate ? Number(rowRate[1].replace(',', '.')) : null;
+  if (!assumptions.operatingInterestRatePct && oi && rowPct != null) {
+    assumptions.operatingInterestRatePct = { value: rowPct, unit: '%', page: oi.page, quote: oi.quote };
+    warn('operating interest rate read from the costs table interest row; the text states none');
+  }
   const { equipment, investments, businessOverhead } = parseEquipment(lines, warn);
   const hourlyEquipment = parseHourly(lines, warn);
   const method = parseMethod(lines);
   const monthly = parseMonthly(lines, warn);
+  // The text and the costs table's interest row name different rates. The figures were charged at one of them: the rate
+  // whose month-by-month charge on the study's monthly table comes closer to the printed interest. 2011 cherries say
+  // "7.75%" (page 6) and print "@ 5.75%" in Table 2, whose interest is at 5.75; 2016 SJV alfalfa says "4.25%" (page 7) and
+  // prints "@ 5.75%" (page 13), whose interest is at 4.25. Without a monthly table the text's rate stands.
+  const said = assumptions.operatingInterestRatePct;
+  if (said && oi && rowPct != null && Math.abs(rowPct - said.value) > 0.001) {
+    const ops = costsPerAcre.operations.reduce((t, o) => t + (o.totalCost ?? 0), 0);
+    const season = monthly ? studySeason(monthly as Parameters<typeof studySeason>[0]) : null;
+    const miss = (pct: number) => { const r = season && seasonInterest(season, ops, pct / 100, false); return r ? Math.abs(r.value - oi.value) : Infinity; };
+    if (miss(rowPct) < miss(said.value)) {
+      assumptions.operatingInterestRatePct = { value: rowPct, unit: '%', page: oi.page, quote: `${oi.quote} (the text says ${said.value}% on page ${said.page}: "${said.quote}")` };
+      warn(`operating interest rate: the text says ${said.value}% (page ${said.page}), the costs table ${rowPct}% (page ${oi.page}); the printed interest is at ${rowPct}%, so the table's rate is used`);
+    } else warn(`operating interest rate: the text says ${said.value}% (page ${said.page}), the costs table ${rowPct}% (page ${oi.page}); ${Number.isFinite(miss(said.value)) ? `the printed interest is at ${said.value}%` : 'no monthly table to tell them apart'}, so the text's rate is used`);
+  }
   const establishment = parseEstablishment(lines, investments, warn);
   const establishmentSummary = summarizeEstablishment(lines, establishment, investments, warn);
   establishmentChargeInputs(lines, establishmentSummary, establishment, assumptions, method, investments, warn);

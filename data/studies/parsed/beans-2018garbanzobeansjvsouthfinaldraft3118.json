@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/5b/00/5b001795-5a45-4340-a83f-76ca9d8ce6af/2018garbanzobeansjvsouthfinaldraft3118.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/current/commodities/beans",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-14",
   "archived": false,
   "indexYear": 2018,
   "priceYear": {
@@ -64,7 +64,12 @@
    "page": 9,
    "quote": "An interest rate of 5 percent is used to calculate capital recovery."
   },
-  "operatingInterestRatePct": null,
+  "operatingInterestRatePct": {
+   "value": 5,
+   "unit": "%",
+   "page": 12,
+   "quote": "Interest on Operating Capital at 5.00% 19"
+  },
   "laborMachineRate": {
    "value": 16,
    "unit": "$/hr",
@@ -448,6 +453,48 @@
     "materials": 6,
     "customRent": 0,
     "totalCost": 15
+   }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL PRE-PLANT COSTS",
+    "from": 0,
+    "rows": 4,
+    "value": 124,
+    "page": 12,
+    "quote": "TOTAL PRE-PLANT COSTS 0.32 62 26 10 27 0 124"
+   },
+   {
+    "label": "TOTAL PLANTING COSTS",
+    "from": 4,
+    "rows": 1,
+    "value": 99,
+    "page": 12,
+    "quote": "TOTAL PLANTING COSTS 0.20 6 8 5 81 0 99"
+   },
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 5,
+    "rows": 7,
+    "value": 458,
+    "page": 12,
+    "quote": "TOTAL CULTURAL COSTS 2.48 134 26 11 288 0 458"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 12,
+    "rows": 5,
+    "value": 228,
+    "page": 12,
+    "quote": "TOTAL HARVEST COSTS 0.28 8 11 10 11 188 228"
+   },
+   {
+    "label": "TOTAL POST-HARVEST COSTS",
+    "from": 17,
+    "rows": 1,
+    "value": 15,
+    "page": 12,
+    "quote": "TOTAL POST-HARVEST COSTS 0.00 9 0 0 6 0 15"
    }
   ]
  },
@@ -1063,6 +1110,89 @@
    "JUL"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 54,
+    "cash": 60,
+    "harvest": false,
+    "interest": 0.22
+   },
+   {
+    "label": "NOV",
+    "month": 10,
+    "operating": 8,
+    "cash": 14,
+    "harvest": false,
+    "interest": 0.25
+   },
+   {
+    "label": "DEC",
+    "month": 11,
+    "operating": 306,
+    "cash": 312,
+    "harvest": false,
+    "interest": 1.52
+   },
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 9,
+    "cash": 18,
+    "harvest": false,
+    "interest": 1.55
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 77,
+    "cash": 83,
+    "harvest": false,
+    "interest": 1.87
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 108,
+    "cash": 114,
+    "harvest": false,
+    "interest": 2.31
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 43,
+    "cash": 49,
+    "harvest": false,
+    "interest": 2.47
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 43,
+    "cash": 49,
+    "harvest": false,
+    "interest": 2.64
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 43,
+    "cash": 49,
+    "harvest": false,
+    "interest": 2.81
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 254,
+    "cash": 521,
+    "harvest": true,
+    "interest": 3.85
+   }
+  ],
+  "interestTotal": 19.5,
   "page": 16,
   "quote": "MONTHLY CASH COSTS PER ACRE TO PRODUCE GARBANZO BEANS (Chickpeas)"
  },
@@ -1112,6 +1242,8 @@
    "establishmentAccumulated",
    "establishmentAnnual"
   ],
-  "warnings": []
+  "warnings": [
+   "operating interest rate read from the costs table interest row; the text states none"
+  ]
  }
 }

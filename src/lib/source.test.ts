@@ -45,3 +45,20 @@ describe('source values', () => {
     expect(crop.unit).toBe('my custom box');
   });
 });
+
+// Property insurance: the studies' stated rate, never the tenth their tables charge (see insuranceSlip.ts in the repricer).
+describe('property insurance rate', () => {
+  it('defaults to the 0.710 percent the most recent studies state, cited from the 2024 Sacramento Valley almond study', async () => {
+    const { methodFromStudies } = await import('../data/studies');
+    const { STUDY_INSURANCE_RATE } = await import('./rates');
+    expect(DEFAULT_FARM.insuranceRate).toBe(0.0071);
+    expect(STUDY_INSURANCE_RATE).toBe(0.0071);
+    const ins = methodFromStudies().find(m => m.key === 'insurance')!;
+    expect(ins.citation).toMatchObject({ studyId: 'almonds-2024sacvalleyalmonds7-5-24-final-draft', page: 11, value: 0.71 });
+    expect(ins.quote).toMatch(/\.710 percent/);
+  });
+  it('the example farm, started from the 2024 strawberry study, charges that study\'s stated rate with its citation', () => {
+    expect(SAMPLE_PLAN.farm.insuranceRate).toBeCloseTo(0.0071, 10);
+    expect(SAMPLE_PLAN.farm.citations.insuranceRate).toMatchObject({ studyId: 'strawberries-2024strawberry-full-final-march2024', value: 0.71 });
+  });
+});

@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/61/f3/61f30970-b762-4de5-b84c-41fd03b761cd/sudanhayvs09.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/archived/commodities/sudangrass",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-30",
   "archived": true,
   "indexYear": 2009,
   "priceYear": {
@@ -64,7 +64,12 @@
    "page": 6,
    "quote": "The interest rate of 4.75% is used to calculate capital recovery."
   },
-  "operatingInterestRatePct": null,
+  "operatingInterestRatePct": {
+   "value": 5.75,
+   "unit": "%",
+   "page": 4,
+   "quote": "Interest on operating capital is based on cash operating costs and is calculated monthly until harvest at a nominal rate of 5.75% per year."
+  },
   "laborMachineRate": {
    "value": 13.94,
    "unit": "$/hr",
@@ -353,6 +358,24 @@
     "materials": 0,
     "customRent": 211,
     "totalCost": 211
+   }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 0,
+    "rows": 10,
+    "value": 537,
+    "page": 8,
+    "quote": "TOTAL CULTURAL COSTS 1.35 20 29 456 33 537"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 10,
+    "rows": 1,
+    "value": 211,
+    "page": 8,
+    "quote": "TOTAL HARVEST COSTS 0.00 0 0 0 211 211"
    }
   ]
  },
@@ -788,6 +811,105 @@
    "DEC"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 0,
+    "cash": 1,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 0,
+    "cash": 1,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 0,
+    "cash": 1,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 0,
+    "cash": 1,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 19,
+    "cash": 34,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 356,
+    "cash": 364,
+    "harvest": false,
+    "interest": 2
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 204,
+    "cash": 215,
+    "harvest": true,
+    "interest": 3
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 178,
+    "cash": 186,
+    "harvest": true,
+    "interest": 4
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 0,
+    "cash": 196,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 0,
+    "cash": 1,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "NOV",
+    "month": 10,
+    "operating": 0,
+    "cash": 1,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "DEC",
+    "month": 11,
+    "operating": 0,
+    "cash": 1,
+    "harvest": false,
+    "interest": 0
+   }
+  ],
+  "interestTotal": 8,
   "page": 10,
   "quote": "MONTHLY CASH COSTS PER ACRE to PRODUCE SUDAN HAY"
  },

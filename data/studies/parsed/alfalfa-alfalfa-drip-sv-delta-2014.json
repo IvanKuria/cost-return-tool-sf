@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/69/ed/69ed1c05-999e-4c06-b59f-ebe6dbcecc8a/alfalfa-drip-sv-delta-2014.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/current/commodities/alfalfa",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-14",
   "archived": false,
   "indexYear": 2014,
   "priceYear": {
@@ -59,7 +59,12 @@
    "page": 8,
    "quote": "An interest rate of 4.75% is used to calculate capital recovery."
   },
-  "operatingInterestRatePct": null,
+  "operatingInterestRatePct": {
+   "value": 5.75,
+   "unit": "%",
+   "page": 7,
+   "quote": "Interest on operating capital is based on cash operating costs and is calculated monthly until harvest at a nominal rate of 5.75% per year."
+  },
   "laborMachineRate": {
    "value": 17,
    "unit": "$/hr",
@@ -433,6 +438,32 @@
     "materials": 0,
     "customRent": 0,
     "totalCost": 41
+   }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTALCULTURALCOSTS",
+    "from": 0,
+    "rows": 11,
+    "value": 640,
+    "page": 13,
+    "quote": "TOTALCULTURALCOSTS 1.75 121 14 5 482 18 640"
+   },
+   {
+    "label": "TOTALHARVESTCOSTS",
+    "from": 11,
+    "rows": 4,
+    "value": 294,
+    "page": 13,
+    "quote": "TOTALHARVESTCOSTS 3.57 73 111 104 7 0 294"
+   },
+   {
+    "label": "TOTALPOSTHARVESTCOSTS",
+    "from": 15,
+    "rows": 2,
+    "value": 50,
+    "page": 13,
+    "quote": "TOTALPOSTHARVESTCOSTS 0.00 48 0 0 3 0 50"
    }
   ]
  },
@@ -1031,6 +1062,89 @@
    "OCT"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 57,
+    "cash": 152,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 69,
+    "cash": 76,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 26,
+    "cash": 33,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 104,
+    "cash": 111,
+    "harvest": true,
+    "interest": 1
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 104,
+    "cash": 112,
+    "harvest": true,
+    "interest": 2
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 126,
+    "cash": 133,
+    "harvest": true,
+    "interest": 2
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 186,
+    "cash": 281,
+    "harvest": true,
+    "interest": 3
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 158,
+    "cash": 165,
+    "harvest": true,
+    "interest": 4
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 119,
+    "cash": 197,
+    "harvest": true,
+    "interest": 4
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 54,
+    "cash": 61,
+    "harvest": false,
+    "interest": 0
+   }
+  ],
+  "interestTotal": 18,
   "page": 16,
   "quote": "MONTHLY COSTS PER ACRE TO PRODUCE ALFALFA"
  },

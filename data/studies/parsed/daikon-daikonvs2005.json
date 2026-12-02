@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/d8/a3/d8a3d951-3251-4142-9fad-55e505e04c07/daikonvs2005.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/archived/commodities/daikon",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-30",
   "archived": true,
   "indexYear": 2005,
   "priceYear": {
@@ -54,7 +54,12 @@
    "page": 6,
    "quote": "The interest rate of 6.01% used to calculate capital recovery cost is the USDA-ERS’s ten- year average of California’s agricultural sector long-run rate of return to production assets from current income."
   },
-  "operatingInterestRatePct": null,
+  "operatingInterestRatePct": {
+   "value": 7.65,
+   "unit": "%",
+   "page": 5,
+   "quote": "Interest on operating capital is based on cash operating costs and is calculated monthly until harvest at a nominal rate of 7.65% per year."
+  },
   "laborMachineRate": {
    "value": 12.42,
    "unit": "$/hr",
@@ -299,6 +304,24 @@
     "materials": 0,
     "customRent": 0,
     "totalCost": 165
+   }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 0,
+    "rows": 7,
+    "value": 644,
+    "page": 8,
+    "quote": "TOTAL CULTURAL COSTS 16.92 194 65 285 100 644"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 7,
+    "rows": 2,
+    "value": 1849,
+    "page": 8,
+    "quote": "TOTAL HARVEST COSTS 110.00 1,059 75 715 0 1,849"
    }
   ]
  },
@@ -622,6 +645,105 @@
    "DEC"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 22,
+    "cash": 75,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 191,
+    "cash": 193,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 210,
+    "cash": 212,
+    "harvest": false,
+    "interest": 3
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 112,
+    "cash": 113,
+    "harvest": false,
+    "interest": 3
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 1347,
+    "cash": 1648,
+    "harvest": true,
+    "interest": 12
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 647,
+    "cash": 648,
+    "harvest": true,
+    "interest": 16
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 0,
+    "cash": 0,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 0,
+    "cash": 0,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 0,
+    "cash": 0,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 0,
+    "cash": 0,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "NOV",
+    "month": 10,
+    "operating": 0,
+    "cash": 0,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "DEC",
+    "month": 11,
+    "operating": 0,
+    "cash": 0,
+    "harvest": false,
+    "interest": 0
+   }
+  ],
+  "interestTotal": 35,
   "page": 10,
   "quote": "monthly table without a heading"
  },

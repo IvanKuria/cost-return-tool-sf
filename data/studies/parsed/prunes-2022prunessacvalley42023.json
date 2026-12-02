@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/pub/2023/04/21/2022prunessacvalley42023.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/current/commodities/prunes",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-14",
   "archived": false,
   "indexYear": 2022,
   "priceYear": {
@@ -640,6 +640,24 @@
     "customRent": 0,
     "totalCost": 151
    }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 0,
+    "rows": 28,
+    "value": 2383,
+    "page": 15,
+    "quote": "TOTAL CULTURAL COSTS 8.23 375 128 55 1,320 505 2,383"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 28,
+    "rows": 4,
+    "value": 2584,
+    "page": 15,
+    "quote": "TOTAL HARVEST COSTS 0.00 13 5 1 151 2,414 2,584"
+   }
   ]
  },
  "equipment": [
@@ -1045,6 +1063,97 @@
    "NOV"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 562,
+    "cash": 576,
+    "harvest": false,
+    "interest": 3
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 17,
+    "cash": 194,
+    "harvest": false,
+    "interest": 3
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 226,
+    "cash": 246,
+    "harvest": false,
+    "interest": 5
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 225,
+    "cash": 239,
+    "harvest": false,
+    "interest": 6
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 391,
+    "cash": 405,
+    "harvest": false,
+    "interest": 8
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 350,
+    "cash": 527,
+    "harvest": false,
+    "interest": 10
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 165,
+    "cash": 179,
+    "harvest": false,
+    "interest": 11
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 2772,
+    "cash": 2805,
+    "harvest": true,
+    "interest": 27
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 144,
+    "cash": 166,
+    "harvest": false,
+    "interest": -2
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 19,
+    "cash": 33,
+    "harvest": false,
+    "interest": -1
+   },
+   {
+    "label": "NOV",
+    "month": 10,
+    "operating": 119,
+    "cash": 133,
+    "harvest": false,
+    "interest": -1
+   }
+  ],
+  "interestTotal": 70,
   "page": 19,
   "quote": "MONTHLY CASH COSTS PER ACRE TO PRODUCE PRUNES"
  },

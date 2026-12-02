@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/f1/bc/f1bc157e-feee-4f4e-9336-e2e8b4571c13/minneolovs02.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/archived/commodities/citrus–minneola",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-30",
   "archived": true,
   "indexYear": 2002,
   "priceYear": {
@@ -59,7 +59,12 @@
    "page": 10,
    "quote": "The interest rate of 6.41% used to calculate capital recovery cost is the USDA-ERS’s ten- year average of California’s agricultural sector long-run rate of return to production assets from current income."
   },
-  "operatingInterestRatePct": null,
+  "operatingInterestRatePct": {
+   "value": 7.4,
+   "unit": "%",
+   "page": 9,
+   "quote": "Interest on operating capital is based on cash operating costs and is calculated monthly until harvest at a nominal rate of 7.40% per year."
+  },
   "laborMachineRate": {
    "value": 8.4,
    "unit": "$/hr",
@@ -456,6 +461,24 @@
     "customRent": 0,
     "totalCost": 21
    }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 0,
+    "rows": 17,
+    "value": 1781,
+    "page": 15,
+    "quote": "TOTAL CULTURAL COSTS 16.72 205 26 826 726 1,781"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 17,
+    "rows": 3,
+    "value": 2925,
+    "page": 15,
+    "quote": "TOTAL HARVEST COSTS 0.00 0 0 21 2,904 2,925"
+   }
   ]
  },
  "equipment": [
@@ -769,6 +792,105 @@
    "DEC"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 238,
+    "cash": 332,
+    "harvest": false,
+    "interest": 9
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 1526,
+    "cash": 1542,
+    "harvest": true,
+    "interest": 18
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 98,
+    "cash": 114,
+    "harvest": false,
+    "interest": 19
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 1657,
+    "cash": 1673,
+    "harvest": true,
+    "interest": 29
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 589,
+    "cash": 605,
+    "harvest": false,
+    "interest": 4
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 76,
+    "cash": 92,
+    "harvest": false,
+    "interest": 4
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 229,
+    "cash": 315,
+    "harvest": false,
+    "interest": 5
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 75,
+    "cash": 91,
+    "harvest": false,
+    "interest": 6
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 108,
+    "cash": 124,
+    "harvest": false,
+    "interest": 7
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 143,
+    "cash": 159,
+    "harvest": false,
+    "interest": 7
+   },
+   {
+    "label": "NOV",
+    "month": 10,
+    "operating": 71,
+    "cash": 87,
+    "harvest": false,
+    "interest": 8
+   },
+   {
+    "label": "DEC",
+    "month": 11,
+    "operating": 17,
+    "cash": 33,
+    "harvest": false,
+    "interest": 8
+   }
+  ],
+  "interestTotal": 124,
   "page": 18,
   "quote": "MONTHLY CASH COSTS - MINNEOLA"
  },

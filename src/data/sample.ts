@@ -40,6 +40,9 @@ function sampleFarm(): Plan['farm'] {
     insuranceRate: STUDY_INSURANCE_RATE, propertyTaxRate: STUDY_PROPERTY_TAX_RATE, citations,
   };
   if (a.operatingInterestRatePct) { farm.operatingInterestRate = a.operatingInterestRatePct.value / 100; citations.operatingInterestRate = cite(s, a.operatingInterestRatePct.page, a.operatingInterestRatePct.quote, 'Interest rate on operating capital', a.operatingInterestRatePct.value); }
+  // Property insurance at the rate the study states (its tables charge a tenth of it; see insuranceSlip.ts).
+  const ins = s.method.insuranceRatePct;
+  if (ins && ins.value <= 2) { farm.insuranceRate = ins.value / 100; citations.insuranceRate = cite(s, ins.page, ins.quote, 'Property insurance rate', ins.value); }
   if (a.interestRatePct) { farm.interestRate = a.interestRatePct.value / 100; citations.interestRate = cite(s, a.interestRatePct.page, a.interestRatePct.quote, 'Interest rate for capital recovery', a.interestRatePct.value); }
   if (a.laborNonMachineRate) {
     // The farm's wage is before payroll overhead and the engine adds the overhead on top. When the study's wage already

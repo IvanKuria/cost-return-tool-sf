@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/2024/07/09/2024SacValleyAlmonds7.5.24.%20Final%20draft.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/current/commodities/almonds",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-14",
   "archived": false,
   "indexYear": 2024,
   "priceYear": {
@@ -585,6 +585,24 @@
     "customRent": 220,
     "totalCost": 220
    }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 0,
+    "rows": 25,
+    "value": 2972,
+    "page": 17,
+    "quote": "TOTAL CULTURAL COSTS 5.85 501 81 34 1,580 777 2,972"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 25,
+    "rows": 2,
+    "value": 685,
+    "page": 17,
+    "quote": "TOTAL HARVEST COSTS 0.00 0 0 0 0 685 685"
+   }
   ]
  },
  "equipment": [
@@ -1004,6 +1022,105 @@
    "DEC"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 99,
+    "cash": 119,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 532,
+    "cash": 707,
+    "harvest": false,
+    "interest": 5
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 219,
+    "cash": 281,
+    "harvest": false,
+    "interest": 6
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 303,
+    "cash": 323,
+    "harvest": false,
+    "interest": 8
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 238,
+    "cash": 258,
+    "harvest": false,
+    "interest": 10
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 243,
+    "cash": 263,
+    "harvest": false,
+    "interest": 12
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 427,
+    "cash": 446,
+    "harvest": false,
+    "interest": 15
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 881,
+    "cash": 901,
+    "harvest": true,
+    "interest": 22
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 119,
+    "cash": 365,
+    "harvest": false,
+    "interest": -6
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 99,
+    "cash": 119,
+    "harvest": false,
+    "interest": -5
+   },
+   {
+    "label": "NOV",
+    "month": 10,
+    "operating": 454,
+    "cash": 474,
+    "harvest": false,
+    "interest": -4
+   },
+   {
+    "label": "DEC",
+    "month": 11,
+    "operating": 106,
+    "cash": 126,
+    "harvest": false,
+    "interest": -1
+   }
+  ],
+  "interestTotal": 63,
   "page": 21,
   "quote": "MONTHLY CASH COSTS PER ACRE TO PRODUCE ALMONDS"
  },

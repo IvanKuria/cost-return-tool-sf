@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/79/02/79023ea8-80a8-4fba-b69e-5d60225dbf8b/2015_organicspinach-finaldraftjan29.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/current/commodities/spinach",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-14",
   "archived": false,
   "indexYear": 2015,
   "priceYear": {
@@ -483,6 +483,32 @@
     "materials": 15,
     "customRent": 0,
     "totalCost": 15
+   }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 0,
+    "rows": 19,
+    "value": 4336,
+    "page": 10,
+    "quote": "TOTAL CULTURAL COSTS 7.68 722 228 153 3,043 191 4,336"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 19,
+    "rows": 1,
+    "value": 1300,
+    "page": 10,
+    "quote": "TOTAL HARVEST COSTS 0.00 0 0 0 0 1,300 1,300"
+   },
+   {
+    "label": "TOTAL CERTIFICATION COSTS",
+    "from": 20,
+    "rows": 1,
+    "value": 15,
+    "page": 10,
+    "quote": "TOTAL CERTIFICATION COSTS 0.00 0 0 0 15 0 15"
    }
   ]
  },
@@ -1127,6 +1153,105 @@
    "FEB"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 696,
+    "cash": 1660,
+    "harvest": false,
+    "interest": 3
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 4974,
+    "cash": 5005,
+    "harvest": true,
+    "interest": 27
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 1,
+    "cash": 24,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 1,
+    "cash": 24,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 1,
+    "cash": 24,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 1,
+    "cash": 24,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 1,
+    "cash": 24,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 1,
+    "cash": 24,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "NOV",
+    "month": 10,
+    "operating": 1,
+    "cash": 24,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "DEC",
+    "month": 11,
+    "operating": 1,
+    "cash": 24,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 1,
+    "cash": 31,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 1,
+    "cash": 24,
+    "harvest": false,
+    "interest": 0
+   }
+  ],
+  "interestTotal": 31,
   "page": 13,
   "quote": "MONTHLY CASH COSTS PER ACRE TO PRODUCE AND HARVEST ORGANIC SPINACH"
  },

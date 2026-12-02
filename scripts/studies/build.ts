@@ -3,6 +3,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { PARSED_DIR, ROOT } from './manifest';
 import type { ParsedStudy } from './types';
+import type { ParsedStudy as AppStudy } from '../../src/data/studySchema';
+import { packPlan, studyInterestPlan, type PackedPlan } from '../../src/lib/studyInterest';
 
 const OUT = path.join(ROOT, 'src/data/studies.generated.json');
 const INDEX_OUT = path.join(ROOT, 'src/data/studies/index.json');
@@ -13,8 +15,9 @@ export interface SalvageObservation {
   studyId: string; year: number | null; page: number;
 }
 
-/** A study as the bundle carries it: the establishment charge inputs stay in data/studies/parsed. */
-export type BundledStudy = Omit<ParsedStudy, 'establishmentSummary'> & { establishmentSummary: Omit<ParsedStudy['establishmentSummary'], 'basisYear' | 'capitalRecovery' | 'investmentCharges'> };
+/** A study as the bundle carries it: the establishment charge inputs stay in data/studies/parsed (capital recovery kept where the planner needs it), and the monthly columns
+ *  give way to the interest plan worked out from them (src/lib/studyInterest.ts). */
+export type BundledStudy = Omit<ParsedStudy, 'establishmentSummary'> & { establishmentSummary: Omit<ParsedStudy['establishmentSummary'], 'basisYear' | 'investmentCharges'>; interestPlan: PackedPlan };
 
 export interface StudiesBundle {
   generatedAt: string;
@@ -43,9 +46,19 @@ function main() {
   // The parse report (found/missing lists and warnings) stays in data/studies/parsed; the app does not read it.
   // The row-by-row establishment table is for the lender tool, which reads the full parsed files; the farmer app bundle keeps only the year totals.
   // So are the establishment charge inputs (basis year, capital recovery, investment charges), which the repricer reads.
+  // The printed section subtotals are for the accuracy audit; the monthly columns keep only what interest on operating
+  // capital is charged from (month, operating cost, harvest, the printed interest).
+  // The capital recovery inputs stay only where the planner needs them: where the cost and years that reproduce the printed
+  // charge are not the establishment's accumulated cost and production years (src/data/studies.ts cropDefaultsFromStudy).
   const light = studies.map((s): BundledStudy => {
-    const { basisYear: _b, capitalRecovery: _c, investmentCharges: _i, ...summary } = s.establishmentSummary;
-    return { ...s, parse: { fieldsFound: [], fieldsMissing: [], warnings: [] }, establishment: s.establishment ? { ...s.establishment, table: null } : s.establishment, establishmentSummary: summary };
+    const { basisYear: _b, capitalRecovery: cr, investmentCharges: _i, ...rest } = s.establishmentSummary;
+    const e = s.establishment, t = rest.total;
+    const differs = cr?.reproduces && t && cr.years && e?.accumulatedNetCost && e.productionYears
+      && (Math.abs(t.value - e.accumulatedNetCost.value) > 0.5 || cr.years.value !== e.productionYears.value);
+    const summary = differs ? { ...rest, capitalRecovery: { ...cr, ratePct: { ...cr.ratePct, quote: '' }, years: { ...cr.years!, quote: cr.years!.quote.slice(0, 160) } } } : rest;
+    const { sectionTotals: _t, ...costsPerAcre } = s.costsPerAcre;
+    const monthly = s.monthly ? { ...s.monthly, byColumn: null } : s.monthly;
+    return { ...s, costsPerAcre, monthly, interestPlan: packPlan(studyInterestPlan(s as unknown as AppStudy), (s as unknown as AppStudy).monthly), parse: { fieldsFound: [], fieldsMissing: [], warnings: [] }, establishment: s.establishment ? { ...s.establishment, table: null } : s.establishment, establishmentSummary: summary };
   });
   const bundle: StudiesBundle = { generatedAt: new Date().toISOString().slice(0, 10), count: studies.length, byCommodity, studies: light, equipmentSalvage, operationsIncluded: true, operationsDroppedFor: [] };
   const strip = (s: BundledStudy): BundledStudy => ({ ...s, costsPerAcre: { ...s.costsPerAcre, operations: [] } });

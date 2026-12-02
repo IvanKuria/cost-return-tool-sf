@@ -4,6 +4,8 @@
 // Rule for every number in this app: it is either typed by the farmer or it carries a Citation
 // to a UC Davis cost study the farmer can open. Nothing is estimated from a made-up formula.
 
+import type { InterestPlan, Season } from './seasonInterest';
+
 export type NumericField<T> = { [K in Exclude<keyof T, 'missingFields'>]: T[K] extends number ? K : never }[Exclude<keyof T, 'missingFields'>];
 
 export type AreaUnit = 'acres' | 'beds' | 'rows100ft';
@@ -53,7 +55,7 @@ export interface Farm {
   overheadItems: OverheadItem[]; // other whole-farm costs, each with its own split basis
   overheadBasis: AllocationBasis;   // default basis for new overhead items
   equipmentBasis: EquipmentBasis;   // how machine ownership cost is split
-  insuranceRate: number;       // 0.00843 means 0.843 percent of a machine's average value per year
+  insuranceRate: number;       // 0.0071 means 0.710 percent of a machine's average value per year
   propertyTaxRate: number;     // 0.01 means 1 percent of a machine's average value per year
   citations: Partial<Record<FarmCitedField, Citation>>;
 }
@@ -128,6 +130,12 @@ export interface Crop {
   timingSource?: 'custom' | 'study';
   costMonths: number[] | null;    // 12 weights summing to 1, only when a study gives a monthly table
   revenueMonths: number[] | null; // 12 weights summing to 1, only when a study gives harvest months
+  // The study's monthly table in its own column order (a crop year can start in OCT and run past twelve months). While the
+  // timing is the study's, interest on operating capital is charged over this season, as the study charges it.
+  season?: Season | null;
+  // When charging month by month does not reproduce the study's printed interest: that interest, its rate and operating
+  // cost, scaled to the crop's (the Cost Study Repricer does the same).
+  studyInterest?: InterestPlan['scaled'];
   citations: Partial<Record<CropCitedField, Citation>>;
 }
 

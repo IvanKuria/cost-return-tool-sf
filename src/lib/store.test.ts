@@ -15,7 +15,7 @@ describe('migratePlan (v3 to v4)', () => {
     expect(plan.farm.overheadItems[0].citation?.value).toBe(6000);
     expect(plan.farm.overheadBasis).toBe('acres');
     expect(plan.farm.equipmentBasis).toBe('hours');
-    expect(plan.farm.insuranceRate).toBeCloseTo(0.00843);
+    expect(plan.farm.insuranceRate).toBeCloseTo(0.0071); // the rate the 2024 studies state (rates.ts)
     expect(plan.farm.propertyTaxRate).toBeCloseTo(0.01);
   });
 

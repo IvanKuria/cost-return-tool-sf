@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/04/d2/04d230cb-c06d-4aff-b4ca-f081dce59356/grainhay_ir2007.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/archived/commodities/hay",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-30",
   "archived": true,
   "indexYear": 2007,
   "priceYear": {
@@ -59,7 +59,12 @@
    "page": 6,
    "quote": "The interest rate of 7.25% used to calculate capital recovery cost and will vary depending upon size of loan and other lending agency conditions, but is a suggested rate by a farm lending agency in January 2006."
   },
-  "operatingInterestRatePct": null,
+  "operatingInterestRatePct": {
+   "value": 10,
+   "unit": "%",
+   "page": 5,
+   "quote": "Interest on operating capital is based on cash operating costs and is calculated monthly until harvest at a nominal rate of 10.00% per year."
+  },
   "laborMachineRate": {
    "value": 9,
    "unit": "$/hr",
@@ -333,6 +338,24 @@
     "materials": 0,
     "customRent": 0,
     "totalCost": 3
+   }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 0,
+    "rows": 7,
+    "value": 137,
+    "page": 8,
+    "quote": "TOTAL CULTURAL COSTS 1.97 28 25 73 11 137"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 7,
+    "rows": 5,
+    "value": 25,
+    "page": 8,
+    "quote": "TOTAL HARVEST COSTS 0.62 10 11 4 0 25"
    }
   ]
  },
@@ -840,6 +863,105 @@
    "SEP"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 17,
+    "cash": 18,
+    "harvest": false,
+    "interest": null
+   },
+   {
+    "label": "NOV",
+    "month": 10,
+    "operating": 1,
+    "cash": 3,
+    "harvest": false,
+    "interest": null
+   },
+   {
+    "label": "DEC",
+    "month": 11,
+    "operating": 1,
+    "cash": 3,
+    "harvest": false,
+    "interest": null
+   },
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 1,
+    "cash": 23,
+    "harvest": false,
+    "interest": null
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 51,
+    "cash": 54,
+    "harvest": false,
+    "interest": null
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 31,
+    "cash": 33,
+    "harvest": false,
+    "interest": null
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 8,
+    "cash": 9,
+    "harvest": false,
+    "interest": null
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 20,
+    "cash": 21,
+    "harvest": false,
+    "interest": null
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 11,
+    "cash": 12,
+    "harvest": false,
+    "interest": null
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 28,
+    "cash": 49,
+    "harvest": true,
+    "interest": null
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 0,
+    "cash": 1,
+    "harvest": false,
+    "interest": null
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 0,
+    "cash": 1,
+    "harvest": false,
+    "interest": null
+   }
+  ],
+  "interestTotal": null,
   "page": 10,
   "quote": "MONTHLY CAST COSTS PER ACRE TO PRODUCE GRAIN HAY"
  },

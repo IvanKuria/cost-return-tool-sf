@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/20/a3/20a3613f-2ae8-4f0d-9e71-89cd099af990/apricotcc2003.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/archived/commodities/apricots",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-30",
   "archived": true,
   "indexYear": 2003,
   "priceYear": {
@@ -54,7 +54,12 @@
    "page": 8,
    "quote": "The interest rate of 6.25% used to calculate capital recovery cost is the United States Department of Agriculture-Economic Reporting Service’s (USDA-ERS) ten-year average of California’s agricultural sector long run rate of return to production assets from current income."
   },
-  "operatingInterestRatePct": null,
+  "operatingInterestRatePct": {
+   "value": 7.14,
+   "unit": "%",
+   "page": 6,
+   "quote": "Interest on operating capital is based on cash operating costs and is calculated monthly until harvest at a nominal rate of 7.14% per year."
+  },
   "laborMachineRate": {
    "value": 10,
    "unit": "$/hr",
@@ -366,6 +371,24 @@
     "materials": 35,
     "customRent": 0,
     "totalCost": 35
+   }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 0,
+    "rows": 12,
+    "value": 784,
+    "page": 11,
+    "quote": "TOTAL CULTURAL COSTS 46.23 524 15 246 0 784"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 12,
+    "rows": 2,
+    "value": 410,
+    "page": 11,
+    "quote": "TOTAL HARVEST COSTS 1.12 19 5 385 0 410"
    }
   ]
  },
@@ -736,6 +759,105 @@
    "DEC"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 33,
+    "cash": 106,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 54,
+    "cash": 75,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 192,
+    "cash": 213,
+    "harvest": false,
+    "interest": 2
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 2,
+    "cash": 61,
+    "harvest": false,
+    "interest": 2
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 77,
+    "cash": 99,
+    "harvest": false,
+    "interest": 2
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 2,
+    "cash": 23,
+    "harvest": false,
+    "interest": 2
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 496,
+    "cash": 622,
+    "harvest": true,
+    "interest": 5
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 335,
+    "cash": 356,
+    "harvest": false,
+    "interest": -2
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 14,
+    "cash": 35,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 0,
+    "cash": 7,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "NOV",
+    "month": 10,
+    "operating": 0,
+    "cash": 7,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "DEC",
+    "month": 11,
+    "operating": 0,
+    "cash": 46,
+    "harvest": false,
+    "interest": 0
+   }
+  ],
+  "interestTotal": 11,
   "page": 13,
   "quote": "MONTHLY CASH COSTS PER ACRE TO PRODUCE APRICOTS"
  },

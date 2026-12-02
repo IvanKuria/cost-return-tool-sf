@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/7f/02/7f02fe7a-64c0-4991-b809-dfbbd3f01cfb/boysenberriesvn02.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/archived/commodities/boysenberries",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-30",
   "archived": true,
   "indexYear": 2002,
   "priceYear": {
@@ -68,7 +68,12 @@
    "page": 8,
    "quote": "The interest rate of 6.41% used to calculate capital recovery cost is the USDA-ERS’s ten- year average of California’s agricultural sector long-run rate of return to production assets from current income."
   },
-  "operatingInterestRatePct": null,
+  "operatingInterestRatePct": {
+   "value": 7.4,
+   "unit": "%",
+   "page": 6,
+   "quote": "Interest on operating capital is based on cash operating costs and is calculated monthly until harvest at a nominal rate of 7.40% per year."
+  },
   "laborMachineRate": {
    "value": 10.5,
    "unit": "$/hr",
@@ -459,6 +464,24 @@
     "materials": 3000,
     "customRent": 0,
     "totalCost": 3000
+   }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 0,
+    "rows": 15,
+    "value": 3556,
+    "page": 12,
+    "quote": "TOTAL CULTURAL COSTS 351.01 3,212 28 316 0 3,556"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 15,
+    "rows": 4,
+    "value": 8366,
+    "page": 12,
+    "quote": "TOTAL HARVEST COSTS 289.00 2,623 7 5,736 0 8,366"
    }
   ]
  },
@@ -880,6 +903,105 @@
    "JUN"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 2458,
+    "cash": 2517,
+    "harvest": false,
+    "interest": 15
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 44,
+    "cash": 91,
+    "harvest": false,
+    "interest": 15
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 35,
+    "cash": 82,
+    "harvest": false,
+    "interest": 15
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 27,
+    "cash": 82,
+    "harvest": false,
+    "interest": 15
+   },
+   {
+    "label": "NOV",
+    "month": 10,
+    "operating": 791,
+    "cash": 838,
+    "harvest": false,
+    "interest": 20
+   },
+   {
+    "label": "DEC",
+    "month": 11,
+    "operating": 42,
+    "cash": 89,
+    "harvest": false,
+    "interest": 20
+   },
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 62,
+    "cash": 134,
+    "harvest": false,
+    "interest": 21
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 32,
+    "cash": 79,
+    "harvest": false,
+    "interest": 21
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 56,
+    "cash": 103,
+    "harvest": false,
+    "interest": 21
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 144,
+    "cash": 199,
+    "harvest": false,
+    "interest": 22
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 42,
+    "cash": 89,
+    "harvest": false,
+    "interest": 22
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 8468,
+    "cash": 8515,
+    "harvest": true,
+    "interest": 74
+   }
+  ],
+  "interestTotal": 281,
   "page": 14,
   "quote": "MONTHLY CASH COSTS PER ACRE to PRODUCE BOYSENBERRY"
  },

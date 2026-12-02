@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/43/85/4385b69b-078a-43d9-8f39-6ac149688fb5/16dovraisinsogtsjvfinaldraft111716.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/current/commodities/grapes–raisins",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-14",
   "archived": false,
   "indexYear": 2016,
   "priceYear": {
@@ -508,6 +508,32 @@
     "materials": 0,
     "customRent": 0,
     "totalCost": 6
+   }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 0,
+    "rows": 17,
+    "value": 1823,
+    "page": 14,
+    "quote": "TOTAL CULTURAL COSTS 7.21 1,240 37 32 473 41 1,823"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 17,
+    "rows": 4,
+    "value": 493,
+    "page": 14,
+    "quote": "TOTAL HARVEST COSTS 3.42 275 43 21 0 155 493"
+   },
+   {
+    "label": "TOTAL POST-HARVEST COSTS",
+    "from": 21,
+    "rows": 2,
+    "value": 89,
+    "page": 14,
+    "quote": "TOTAL POST-HARVEST COSTS 0.15 87 1 1 0 0 89"
    }
   ]
  },
@@ -1081,6 +1107,89 @@
    "OCT"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 416,
+    "cash": 429,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 275,
+    "cash": 440,
+    "harvest": false,
+    "interest": 2
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 47,
+    "cash": 60,
+    "harvest": false,
+    "interest": 3
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 296,
+    "cash": 308,
+    "harvest": false,
+    "interest": 4
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 489,
+    "cash": 396,
+    "harvest": false,
+    "interest": 5
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 216,
+    "cash": 229,
+    "harvest": false,
+    "interest": 6
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 67,
+    "cash": 231,
+    "harvest": false,
+    "interest": 6
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 210,
+    "cash": 222,
+    "harvest": true,
+    "interest": 7
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 418,
+    "cash": 440,
+    "harvest": true,
+    "interest": 8
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 119,
+    "cash": 132,
+    "harvest": false,
+    "interest": 0
+   }
+  ],
+  "interestTotal": 43,
   "page": 18,
   "quote": "MONTHLY CASH COSTS to PRODUCE DOV RAISINS"
  },

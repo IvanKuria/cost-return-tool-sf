@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/a3/60/a360464e-9d4c-4948-ac28-82978d9e4be7/cotton2012pima.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/archived/commodities/cotton",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-30",
   "archived": true,
   "indexYear": 2012,
   "priceYear": {
@@ -58,7 +58,12 @@
    "page": 9,
    "quote": "An interest rate of 4.75% is used to calculate capital recovery."
   },
-  "operatingInterestRatePct": null,
+  "operatingInterestRatePct": {
+   "value": 5.75,
+   "unit": "%",
+   "page": 8,
+   "quote": "Interest on operating capital is based on cash operating costs and is calculated monthly until harvest at a nominal rate of 5.75% per year."
+  },
   "laborMachineRate": {
    "value": 10.5,
    "unit": "$/hr",
@@ -625,6 +630,32 @@
     "materials": 24,
     "customRent": 0,
     "totalCost": 24
+   }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 0,
+    "rows": 26,
+    "value": 988,
+    "page": 12,
+    "quote": "TOTAL CULTURAL COSTS 6.96 98 115 699 76 988"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 26,
+    "rows": 5,
+    "value": 122,
+    "page": 12,
+    "quote": "TOTAL HARVEST COSTS 1.20 24 98 0 0 122"
+   },
+   {
+    "label": "TOTAL ASSESSMENT COSTS",
+    "from": 31,
+    "rows": 1,
+    "value": 24,
+    "page": 12,
+    "quote": "TOTAL ASSESSMENT COSTS 0.00 0 0 24 0 24"
    }
   ]
  },
@@ -1495,6 +1526,113 @@
    "NOV"
   ],
   "spansTwoYears": true,
+  "byColumn": [
+   {
+    "label": "NOV",
+    "month": 10,
+    "operating": 32,
+    "cash": 36,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "DEC",
+    "month": 11,
+    "operating": 2,
+    "cash": 50,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 2,
+    "cash": 9,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 20,
+    "cash": 24,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 131,
+    "cash": 135,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 77,
+    "cash": 125,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 184,
+    "cash": 189,
+    "harvest": false,
+    "interest": 2
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 195,
+    "cash": 200,
+    "harvest": false,
+    "interest": 3
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 134,
+    "cash": 138,
+    "harvest": false,
+    "interest": 4
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 96,
+    "cash": 100,
+    "harvest": false,
+    "interest": 4
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 7,
+    "cash": 11,
+    "harvest": false,
+    "interest": 4
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 101,
+    "cash": 106,
+    "harvest": false,
+    "interest": 5
+   },
+   {
+    "label": "NOV",
+    "month": 10,
+    "operating": 182,
+    "cash": 186,
+    "harvest": true,
+    "interest": 5
+   }
+  ],
+  "interestTotal": 30,
   "page": 16,
   "quote": "MONTHLY CASH COSTS PER ACRE TO PRODUCE PIMA COTTON"
  },

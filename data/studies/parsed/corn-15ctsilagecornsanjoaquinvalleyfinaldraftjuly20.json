@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/a9/c5/a9c55e16-83cf-46f3-86b8-436ae2deb41f/15ctsilagecornsanjoaquinvalleyfinaldraftjuly20.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/current/commodities/corn",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-14",
   "archived": false,
   "indexYear": 2015,
   "priceYear": {
@@ -64,7 +64,12 @@
    "page": 5,
    "quote": "The interest rate of 4.25% is used to calculate capital recovery."
   },
-  "operatingInterestRatePct": null,
+  "operatingInterestRatePct": {
+   "value": 5.75,
+   "unit": "%",
+   "page": 5,
+   "quote": "Interest on operating capital is based on cash operating costs and is calculated monthly until harvest at a nominal rate of 5.75% per year."
+  },
   "laborMachineRate": {
    "value": 19.32,
    "unit": "$/hr",
@@ -431,6 +436,32 @@
     "customRent": 331,
     "totalCost": 331
    }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL PRE-PLANT COSTS",
+    "from": 0,
+    "rows": 6,
+    "value": 209,
+    "page": 9,
+    "quote": "TOTAL PRE-PLANT COSTS 0.00 0 0 0 29 180 209"
+   },
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 6,
+    "rows": 9,
+    "value": 673,
+    "page": 9,
+    "quote": "TOTAL CULTURAL COSTS 0.72 141 7 2 487 36 673"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 15,
+    "rows": 1,
+    "value": 331,
+    "page": 9,
+    "quote": "TOTAL HARVEST COSTS 0.00 0 0 0 0 331 331"
+   }
   ]
  },
  "equipment": [
@@ -768,6 +799,105 @@
    "SEP"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 34,
+    "cash": 35,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "NOV",
+    "month": 10,
+    "operating": 1,
+    "cash": 2,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "DEC",
+    "month": 11,
+    "operating": 1,
+    "cash": 2,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 1,
+    "cash": 3,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 1,
+    "cash": 2,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 1,
+    "cash": 2,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 160,
+    "cash": 160,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 235,
+    "cash": 236,
+    "harvest": false,
+    "interest": 2
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 154,
+    "cash": 155,
+    "harvest": false,
+    "interest": 3
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 132,
+    "cash": 133,
+    "harvest": false,
+    "interest": 3
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 33,
+    "cash": 34,
+    "harvest": false,
+    "interest": 4
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 477,
+    "cash": 731,
+    "harvest": true,
+    "interest": 6
+   }
+  ],
+  "interestTotal": 20,
   "page": 11,
   "quote": "MONTHLY COSTS PER ACRE TO PRODUCE SILAGE CORN CONSERVATION TILLAGE"
  },

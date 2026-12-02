@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/69/50/69503a65-9616-44bf-bcac-3c7ebb4c6002/bloodorangevs02.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/archived/commodities/citrus–blood-orange",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-30",
   "archived": true,
   "indexYear": 2002,
   "priceYear": {
@@ -59,7 +59,12 @@
    "page": 10,
    "quote": "The interest rate of 6.41% used to calculate capital recovery cost is the USDA-ERS’s ten- year average of California’s agricultural sector long-run rate of return to production assets from current income."
   },
-  "operatingInterestRatePct": null,
+  "operatingInterestRatePct": {
+   "value": 7.4,
+   "unit": "%",
+   "page": 9,
+   "quote": "Interest on operating capital is based on cash operating costs and is calculated monthly until harvest at a nominal rate of 7.40% per year."
+  },
   "laborMachineRate": {
    "value": 8.4,
    "unit": "$/hr",
@@ -512,6 +517,24 @@
     "customRent": 0,
     "totalCost": 21
    }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 0,
+    "rows": 21,
+    "value": 1473,
+    "page": 15,
+    "quote": "TOTAL CULTURAL COSTS 16.94 203 26 845 401 1,473"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 21,
+    "rows": 3,
+    "value": 2703,
+    "page": 15,
+    "quote": "TOTAL HARVEST COSTS 0.00 0 0 21 2,682 2,703"
+   }
   ]
  },
  "equipment": [
@@ -825,6 +848,105 @@
    "DEC"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 83,
+    "cash": 170,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 53,
+    "cash": 68,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 98,
+    "cash": 113,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 234,
+    "cash": 249,
+    "harvest": false,
+    "interest": 3
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 122,
+    "cash": 137,
+    "harvest": false,
+    "interest": 4
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 139,
+    "cash": 154,
+    "harvest": false,
+    "interest": 4
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 229,
+    "cash": 307,
+    "harvest": false,
+    "interest": 6
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 84,
+    "cash": 99,
+    "harvest": false,
+    "interest": 6
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 90,
+    "cash": 105,
+    "harvest": false,
+    "interest": 7
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 213,
+    "cash": 228,
+    "harvest": false,
+    "interest": 8
+   },
+   {
+    "label": "NOV",
+    "month": 10,
+    "operating": 93,
+    "cash": 108,
+    "harvest": false,
+    "interest": 9
+   },
+   {
+    "label": "DEC",
+    "month": 11,
+    "operating": 2811,
+    "cash": 2826,
+    "harvest": true,
+    "interest": 26
+   }
+  ],
+  "interestTotal": 75,
   "page": 18,
   "quote": "MONTHLY CASH COSTS – BLOOD ORANGES"
  },

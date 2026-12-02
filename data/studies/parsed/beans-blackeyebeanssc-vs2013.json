@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/ab/95/ab951ab2-9bfa-4b1d-9cb6-523f20438056/blackeyebeanssc_vs2013.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/archived/commodities/beans",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-30",
   "archived": true,
   "indexYear": 2013,
   "priceYear": {
@@ -59,7 +59,12 @@
    "page": 6,
    "quote": "The interest rate of 4.75% used to calculate capital recovery cost is the effective long term interest rate effective January 2013."
   },
-  "operatingInterestRatePct": null,
+  "operatingInterestRatePct": {
+   "value": 4.75,
+   "unit": "%",
+   "page": 5,
+   "quote": "Interest on operating capital is based on cash operating costs and is calculated monthly until harvest at a nominal rate of 4.75% per year."
+  },
   "laborMachineRate": {
    "value": 13,
    "unit": "$/hr",
@@ -469,6 +474,24 @@
     "materials": 9,
     "customRent": 0,
     "totalCost": 9
+   }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL Cultural COSTS",
+    "from": 0,
+    "rows": 15,
+    "value": 535,
+    "page": 9,
+    "quote": "TOTAL Cultural COSTS 4.12 76 59 21 344 36 535"
+   },
+   {
+    "label": "TOTAL Harvest COSTS",
+    "from": 15,
+    "rows": 6,
+    "value": 477,
+    "page": 9,
+    "quote": "TOTAL Harvest COSTS 0.00 0 0 0 9 468 477"
    }
   ]
  },
@@ -1002,7 +1025,111 @@
    "quote": "Labor for operations involving machinery are 20% higher than the operation time given in Table 1 to account for the extra labor involved in equipment set up, moving, maintenance, work breaks, and field repair."
   }
  },
- "monthly": null,
+ "monthly": {
+  "basis": "per acre",
+  "cashCostsPerAcre": null,
+  "operatingPerAcre": [
+   0,
+   0,
+   0,
+   106,
+   68,
+   108,
+   112,
+   134,
+   231,
+   262,
+   0,
+   0
+  ],
+  "harvestMonths": [
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   true,
+   true,
+   false,
+   false
+  ],
+  "totalCheck": 1021,
+  "checkedRow": "TOTAL OPERATING COSTS (TOTAL CASH COSTS row: months sum to 1151 but the Total column says 1214)",
+  "columns": [
+   "APR",
+   "MAY",
+   "JUN",
+   "JUL",
+   "AUG",
+   "SEP",
+   "OCT"
+  ],
+  "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 106,
+    "cash": 107,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 68,
+    "cash": 69,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 108,
+    "cash": 170,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 112,
+    "cash": 175,
+    "harvest": false,
+    "interest": 2
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 134,
+    "cash": 135,
+    "harvest": false,
+    "interest": 2
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 231,
+    "cash": 232,
+    "harvest": true,
+    "interest": 4
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 262,
+    "cash": 263,
+    "harvest": true,
+    "interest": -1
+   }
+  ],
+  "interestTotal": 9,
+  "page": 12,
+  "quote": "MONTHLY CASH COSTS PER ACRE TO PRODUCE BLACKEYE BEANS (single cropped)"
+ },
  "establishment": null,
  "establishmentSummary": {
   "perennial": false,
@@ -1039,18 +1166,19 @@
    "capitalRecoveryFormula",
    "insuranceRatePct",
    "propertyTaxRatePct",
-   "machineLaborFactor"
+   "machineLaborFactor",
+   "monthly"
   ],
   "fieldsMissing": [
    "laborOverheadPct",
    "landRentPerAcre",
-   "monthly",
    "establishment",
    "establishmentAccumulated",
    "establishmentAnnual"
   ],
   "warnings": [
-   "monthly table not used: MONTHLY CASH COSTS PER ACRE TO PRODUCE BLACKEYE BEANS (single cropped): TOTAL CASH COSTS row: months sum to 1151 but the Total column says 1214"
+   "monthly table gives operating costs by month only; cash overhead is not spread by month in this study",
+   "operating interest rate: the text says 4.75% (page 5), the costs table 5.75% (page 9); the printed interest is at 4.75%, so the text's rate is used"
   ]
  }
 }

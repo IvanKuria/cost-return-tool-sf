@@ -172,6 +172,22 @@ describe('3. capital recovery, insurance, taxes, establishment and labor match t
     expect(Math.abs(b.establishment!.capitalRecovery - 71913)).toBeLessThan(1);
   });
 
+  it('recovers the cost over the years the study charged with, where its text and investment table differ', () => {
+    // 2019 SJV South Chardonnay: the text's production years are 22, its investment table's "Vineyard Establishment" row
+    // 25 years (p.22); 20,645 per acre (p.15) at 6 percent over 25 years is the printed 1,615 per acre.
+    const id = 'grapes-wine-19winegrapessjvsouthchardonnay';
+    const crop = newCropFromStudy(study(id), 1, 'c');
+    expect(crop.establishment).toMatchObject({ accumulatedNetCostPerAcre: 20645, productionYears: 25 });
+    expect(crop.citations.establishment?.page).toBe(15);
+    const r = computePlan({ farm: { ...DEFAULT_FARM, interestRate: 0.06 }, crops: [crop], equipment: [], customWork: [] }).crops[0];
+    expect(Math.abs(r.establishment!.capitalRecovery - 1615)).toBeLessThan(1);
+    // 2009 Intermountain timothy: the 621 total cash costs of the establishment year (p.10) over 5 years at 4.75 percent: 142
+    const t = newCropFromStudy(study('timothygrass-timothygrassir09'), 1, 't');
+    expect(t.establishment).toMatchObject({ accumulatedNetCostPerAcre: 621, productionYears: 5 });
+    const rt = computePlan({ farm: { ...DEFAULT_FARM, interestRate: 0.0475 }, crops: [t], equipment: [], customWork: [] }).crops[0];
+    expect(Math.abs(rt.establishment!.capitalRecovery - 142)).toBeLessThan(1);
+  });
+
   it('turns machine labor into operator hours with the study\'s labor factor and wages, as the repricer reads them', () => {
     // Blackberries 2024 p.7: $29.60 per hour for machine operators and $24.42 general labor, "which includes overhead of
     // 48 percent"; labor time is 1.2 x machine time (p.7). Table 5 p.20: Disease Management 3X, 1.71 hours, labor $61.

@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/pub/2023/08/21/amended_82123_2023processtomatosacramentovalleysdifinal.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/current/commodities/tomatoes",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-14",
   "archived": false,
   "indexYear": 2023,
   "priceYear": null
@@ -59,7 +59,12 @@
    "page": 9,
    "quote": "The interest rate of 7.0% is used to calculate capital recovery."
   },
-  "operatingInterestRatePct": null,
+  "operatingInterestRatePct": {
+   "value": 8.5,
+   "unit": "%",
+   "page": 7,
+   "quote": "Interest on operating capital is based on cash operating costs and is calculated monthly until harvest at a nominal rate of 8.5% per year."
+  },
   "laborMachineRate": null,
   "laborNonMachineRate": null,
   "laborOverheadPct": null,
@@ -898,6 +903,40 @@
     "materials": 32,
     "customRent": 0,
     "totalCost": 32
+   }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL PRE-PLANT COSTS",
+    "from": 0,
+    "rows": 13,
+    "value": 353,
+    "page": 12,
+    "quote": "TOTAL PRE-PLANT COSTS 0.95 56.49 64 24 155 54 353"
+   },
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 13,
+    "rows": 31,
+    "value": 2639,
+    "page": 12,
+    "quote": "TOTAL CULTURAL COSTS 7.29 564.84 141 58 1,267 608 2,639"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 44,
+    "rows": 4,
+    "value": 1378,
+    "page": 12,
+    "quote": "TOTAL HARVEST COSTS 2.93 269.82 214 132 762 0 1,378"
+   },
+   {
+    "label": "TOTAL POST-HARVEST COSTS",
+    "from": 48,
+    "rows": 2,
+    "value": 48,
+    "page": 13,
+    "quote": "TOTAL POST-HARVEST COSTS 0.08 29.50 9 3 7 0 48"
    }
   ]
  },
@@ -2946,6 +2985,105 @@
    "SEP"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 160,
+    "cash": 179,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "NOV",
+    "month": 10,
+    "operating": 191,
+    "cash": 211,
+    "harvest": false,
+    "interest": 2
+   },
+   {
+    "label": "DEC",
+    "month": 11,
+    "operating": 24,
+    "cash": 43,
+    "harvest": false,
+    "interest": 3
+   },
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 58,
+    "cash": 82,
+    "harvest": false,
+    "interest": 3
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 24,
+    "cash": 44,
+    "harvest": false,
+    "interest": 3
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 113,
+    "cash": 132,
+    "harvest": false,
+    "interest": 4
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 796,
+    "cash": 815,
+    "harvest": false,
+    "interest": 9
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 986,
+    "cash": 1006,
+    "harvest": false,
+    "interest": 16
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 333,
+    "cash": 352,
+    "harvest": false,
+    "interest": 19
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 236,
+    "cash": 256,
+    "harvest": false,
+    "interest": 20
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 161,
+    "cash": 180,
+    "harvest": false,
+    "interest": 21
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 1502,
+    "cash": 1622,
+    "harvest": true,
+    "interest": 32
+   }
+  ],
+  "interestTotal": 133,
   "page": 16,
   "quote": "MONTHLY CASH COSTS PER ACRE TO PRODUCE PROCESSING TOMATOES (SDI)"
  },

@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/18/3e/183e3bfd-b50d-4c42-88f7-447c090513dc/strawberry_sc_vc_2011.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/archived/commodities/strawberries",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-30",
   "archived": true,
   "indexYear": 2011,
   "priceYear": {
@@ -63,7 +63,12 @@
    "page": 8,
    "quote": "The interest rate of 4.75% used to calculate capital recovery cost is the long term interest rate effective January 1, 2011."
   },
-  "operatingInterestRatePct": null,
+  "operatingInterestRatePct": {
+   "value": 5.75,
+   "unit": "%",
+   "page": 6,
+   "quote": "Interest on operating capital is based on cash operating costs and is calculated monthly until harvest at a nominal rate of 5.75% per year."
+  },
   "laborMachineRate": {
    "value": 15.84,
    "unit": "$/hr",
@@ -801,6 +806,32 @@
     "materials": 0,
     "customRent": 3101,
     "totalCost": 3101
+   }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL Cultural COSTS",
+    "from": 0,
+    "rows": 36,
+    "value": 12491,
+    "page": 10,
+    "quote": "TOTAL Cultural COSTS 149.85 2,291 139 35 7,627 2,400 12,491"
+   },
+   {
+    "label": "TOTAL Harvest COSTS",
+    "from": 36,
+    "rows": 3,
+    "value": 19066,
+    "page": 10,
+    "quote": "TOTAL Harvest COSTS 33.24 11,609 534 334 6,589 0 19,066"
+   },
+   {
+    "label": "TOTAL Other COSTS",
+    "from": 39,
+    "rows": 3,
+    "value": 5129,
+    "page": 10,
+    "quote": "TOTAL Other COSTS 0.00 0 0 0 91 5,039 5,129"
    }
   ]
  },
@@ -1627,6 +1658,105 @@
    "JUL"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 553,
+    "cash": 1019,
+    "harvest": false,
+    "interest": 3
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 3433,
+    "cash": 3899,
+    "harvest": false,
+    "interest": 19
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 4195,
+    "cash": 5071,
+    "harvest": false,
+    "interest": 39
+   },
+   {
+    "label": "NOV",
+    "month": 10,
+    "operating": 587,
+    "cash": 1054,
+    "harvest": false,
+    "interest": 42
+   },
+   {
+    "label": "DEC",
+    "month": 11,
+    "operating": 110,
+    "cash": 586,
+    "harvest": false,
+    "interest": 42
+   },
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 1799,
+    "cash": 2281,
+    "harvest": true,
+    "interest": 50
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 2437,
+    "cash": 2903,
+    "harvest": true,
+    "interest": 62
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 4536,
+    "cash": 5002,
+    "harvest": true,
+    "interest": 83
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 6126,
+    "cash": 6603,
+    "harvest": true,
+    "interest": 112
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 6642,
+    "cash": 7108,
+    "harvest": true,
+    "interest": 143
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 2336,
+    "cash": 2802,
+    "harvest": true,
+    "interest": 153
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 4854,
+    "cash": 5321,
+    "harvest": true,
+    "interest": 176
+   }
+  ],
+  "interestTotal": 923,
   "page": 14,
   "quote": "MONTHLY CASH COSTS PER ACRE TO PRODUCE STRAWBERRIES"
  },

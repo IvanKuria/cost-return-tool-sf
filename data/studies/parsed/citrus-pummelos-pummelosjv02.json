@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/85/55/85554f9d-dbbc-4310-868f-af6003b69dfe/pummelosjv02.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/archived/commodities/citrus–pummelos",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-30",
   "archived": true,
   "indexYear": 2002,
   "priceYear": {
@@ -59,7 +59,12 @@
    "page": 10,
    "quote": "The interest rate of 6.41% used to calculate capital recovery cost is the USDA-ERS’s ten- year average of California’s agricultural sector long-run rate of return to production assets from current income."
   },
-  "operatingInterestRatePct": null,
+  "operatingInterestRatePct": {
+   "value": 7.4,
+   "unit": "%",
+   "page": 8,
+   "quote": "Interest on operating capital is based on cash operating costs and is calculated monthly until harvest at a nominal rate of 7.40% per year."
+  },
   "laborMachineRate": {
    "value": 8.4,
    "unit": "$/hr",
@@ -498,6 +503,24 @@
     "customRent": 0,
     "totalCost": 19
    }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 0,
+    "rows": 20,
+    "value": 1436,
+    "page": 14,
+    "quote": "TOTAL CULTURAL COSTS 15.89 192 27 800 417 1,436"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 20,
+    "rows": 3,
+    "value": 2527,
+    "page": 14,
+    "quote": "TOTAL HARVEST COSTS 0.00 0 0 19 2,508 2,527"
+   }
   ]
  },
  "equipment": [
@@ -797,6 +820,105 @@
    "DEC"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 83,
+    "cash": 165,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 45,
+    "cash": 59,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 94,
+    "cash": 108,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 258,
+    "cash": 272,
+    "harvest": false,
+    "interest": 3
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 194,
+    "cash": 208,
+    "harvest": false,
+    "interest": 4
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 154,
+    "cash": 168,
+    "harvest": false,
+    "interest": 5
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 219,
+    "cash": 293,
+    "harvest": false,
+    "interest": 6
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 67,
+    "cash": 81,
+    "harvest": false,
+    "interest": 7
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 75,
+    "cash": 89,
+    "harvest": false,
+    "interest": 7
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 120,
+    "cash": 134,
+    "harvest": false,
+    "interest": 8
+   },
+   {
+    "label": "NOV",
+    "month": 10,
+    "operating": 92,
+    "cash": 106,
+    "harvest": false,
+    "interest": 8
+   },
+   {
+    "label": "DEC",
+    "month": 11,
+    "operating": 2633,
+    "cash": 2647,
+    "harvest": true,
+    "interest": 24
+   }
+  ],
+  "interestTotal": 75,
   "page": 17,
   "quote": "MONTHLY CASH COSTS - PUMMELOS"
  },

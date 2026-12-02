@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/84/2e/842e78c3-3f2c-4595-ab4b-230b89b24150/broccoli_cc2012.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/archived/commodities/broccoli",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-30",
   "archived": true,
   "indexYear": 2012,
   "priceYear": {
@@ -59,7 +59,12 @@
    "page": 7,
    "quote": "An interest rate of 4.75% is used to calculate capital recovery."
   },
-  "operatingInterestRatePct": null,
+  "operatingInterestRatePct": {
+   "value": 5.75,
+   "unit": "%",
+   "page": 5,
+   "quote": "Interest on operating capital is based on cash operating costs and is calculated monthly until harvest at a nominal rate of 5.75% per year."
+  },
   "laborMachineRate": {
    "value": 19.53,
    "unit": "$/hr",
@@ -496,6 +501,24 @@
     "materials": 0,
     "customRent": 884,
     "totalCost": 884
+   }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 0,
+    "rows": 19,
+    "value": 1834,
+    "page": 9,
+    "quote": "TOTAL CULTURAL COSTS 8.80 151 169 1,224 291 1,834"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 19,
+    "rows": 2,
+    "value": 3159,
+    "page": 9,
+    "quote": "TOTAL HARVEST COSTS 0.00 0 0 0 3,159 3,159"
    }
   ]
  },
@@ -1000,7 +1023,93 @@
    "quote": "Labor for operations involving machinery are 20% higher than the operation to account for the extra labor involved in equipment set up, moving, maintenance, work breaks, and field repair."
   }
  },
- "monthly": null,
+ "monthly": {
+  "basis": "per acre",
+  "cashCostsPerAcre": null,
+  "operatingPerAcre": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   214,
+   860,
+   258,
+   493,
+   3212,
+   0,
+   0
+  ],
+  "harvestMonths": [
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   true,
+   false,
+   false
+  ],
+  "totalCheck": 5038,
+  "checkedRow": "TOTAL OPERATING COSTS (TOTAL CASH COSTS row: months sum to 5058 but the Total column says 5901)",
+  "columns": [
+   "JUN",
+   "JUL",
+   "AUG",
+   "SEP",
+   "OCT"
+  ],
+  "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 214,
+    "cash": 217,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 860,
+    "cash": 863,
+    "harvest": false,
+    "interest": 5
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 258,
+    "cash": 265,
+    "harvest": false,
+    "interest": 6
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 493,
+    "cash": 497,
+    "harvest": false,
+    "interest": 9
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 3212,
+    "cash": 3216,
+    "harvest": true,
+    "interest": 24
+   }
+  ],
+  "interestTotal": 45,
+  "page": 12,
+  "quote": "MONTHLY CASH COSTS PER ACRE TO PRODUCE BROCCOLI"
+ },
  "establishment": null,
  "establishmentSummary": {
   "perennial": false,
@@ -1037,19 +1146,19 @@
    "businessOverhead",
    "capitalRecoveryFormula",
    "propertyTaxRatePct",
-   "machineLaborFactor"
+   "machineLaborFactor",
+   "monthly"
   ],
   "fieldsMissing": [
    "acresFarmed",
    "insuranceRatePct",
-   "monthly",
    "establishment",
    "establishmentAccumulated",
    "establishmentAnnual"
   ],
   "warnings": [
    "Table 1 prints one combined fuel, lube and repairs column; it is stored under fuel with lubeRepairs null",
-   "monthly table not used: MONTHLY CASH COSTS PER ACRE TO PRODUCE BROCCOLI: TOTAL CASH COSTS row: months sum to 5058 but the Total column says 5901"
+   "monthly table gives operating costs by month only; cash overhead is not spread by month in this study"
   ]
  }
 }

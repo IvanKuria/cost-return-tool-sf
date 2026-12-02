@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/68/8c/688c8061-ac3c-4661-b0f2-7e4d3e5e88db/alfalfa_im_butte_2012.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/archived/commodities/alfalfa",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-30",
   "archived": true,
   "indexYear": 2012,
   "priceYear": {
@@ -64,7 +64,12 @@
    "page": 7,
    "quote": "An interest rate of 4.75% is used to calculate capital recovery."
   },
-  "operatingInterestRatePct": null,
+  "operatingInterestRatePct": {
+   "value": 5.75,
+   "unit": "%",
+   "page": 6,
+   "quote": "Interest on operating capital is based on cash operating costs and is calculated monthly at a nominal rate of 5.75% per year until harvest, or until the hay is sold."
+  },
   "laborMachineRate": {
    "value": 17.81,
    "unit": "$/hr",
@@ -342,6 +347,24 @@
     "materials": 0,
     "customRent": 0,
     "totalCost": 8
+   }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 0,
+    "rows": 6,
+    "value": 247,
+    "page": 11,
+    "quote": "TOTAL CULTURAL COSTS 2.46 37 7 183 20 247"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 6,
+    "rows": 5,
+    "value": 91,
+    "page": 11,
+    "quote": "TOTAL HARVEST COSTS 1.42 30 60 0 0 91"
    }
   ]
  },
@@ -721,7 +744,111 @@
    "quote": "Machinery labor cost is approximately 20% higher than general labor prices, which accounts for the extra labor involved in equipment set up, moving, maintenance, work breaks, and field repair."
   }
  },
- "monthly": null,
+ "monthly": {
+  "basis": "per acre",
+  "cashCostsPerAcre": null,
+  "operatingPerAcre": [
+   0,
+   0,
+   102,
+   19,
+   23,
+   49,
+   66,
+   36,
+   50,
+   0,
+   0,
+   0
+  ],
+  "harvestMonths": [
+   false,
+   false,
+   false,
+   false,
+   false,
+   true,
+   true,
+   false,
+   true,
+   false,
+   false,
+   false
+  ],
+  "totalCheck": 345,
+  "checkedRow": "TOTAL OPERATING COSTS (TOTAL CASH COSTS row: months sum to 360 but the Total column says 422)",
+  "columns": [
+   "MAR",
+   "APR",
+   "MAY",
+   "JUN",
+   "JUL",
+   "AUG",
+   "SEP"
+  ],
+  "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 102,
+    "cash": 104,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 19,
+    "cash": 21,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 23,
+    "cash": 25,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 49,
+    "cash": 52,
+    "harvest": true,
+    "interest": 1
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 66,
+    "cash": 68,
+    "harvest": true,
+    "interest": 1
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 36,
+    "cash": 38,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 50,
+    "cash": 52,
+    "harvest": true,
+    "interest": 2
+   }
+  ],
+  "interestTotal": 7,
+  "page": 13,
+  "quote": "MONTHLY CASH COSTS PER ACRE TO PRODUCE ALFALFA"
+ },
  "establishment": {
   "table": {
    "title": "COSTS PER ACRE TO ESTABLISH ALFALFA",
@@ -1157,18 +1284,18 @@
    "insuranceRatePct",
    "propertyTaxRatePct",
    "machineLaborFactor",
+   "monthly",
    "establishment",
    "establishmentAccumulated",
    "establishmentAnnual"
   ],
   "fieldsMissing": [
-   "landRentPerAcre",
-   "monthly"
+   "landRentPerAcre"
   ],
   "warnings": [
    "Table 1 prints one combined fuel, lube and repairs column; it is stored under fuel with lubeRepairs null",
    "2 annual equipment blocks (establishment and production); using the last",
-   "monthly table not used: MONTHLY CASH COSTS PER ACRE TO PRODUCE ALFALFA: TOTAL CASH COSTS row: months sum to 360 but the Total column says 422"
+   "monthly table gives operating costs by month only; cash overhead is not spread by month in this study"
   ]
  }
 }

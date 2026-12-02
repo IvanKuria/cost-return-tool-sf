@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/86/b0/86b0c1a6-1e49-48f8-ae0b-6613c2716e87/span_bpraspberry-cc-final_v2-1.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/archived/commodities/raspberries",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-30",
   "archived": true,
   "indexYear": 2017,
   "priceYear": null
@@ -29,7 +29,12 @@
    "page": 11,
    "quote": "La tasa de interés de 5.00 por ciento se utiliza para calcular la recuperación de capital."
   },
-  "operatingInterestRatePct": null,
+  "operatingInterestRatePct": {
+   "value": 4.5,
+   "unit": "%",
+   "page": 29,
+   "quote": "Interés en capital de operaciones @ 4.50% 419"
+  },
   "laborMachineRate": null,
   "laborNonMachineRate": null,
   "laborOverheadPct": null,
@@ -488,6 +493,24 @@
     "customRent": 5700,
     "totalCost": 5700
    }
+  ],
+  "sectionTotals": [
+   {
+    "label": "COSTOS AGRONÓMICOS TOTALES",
+    "from": 0,
+    "rows": 21,
+    "value": 6506,
+    "page": 29,
+    "quote": "COSTOS AGRONÓMICOS TOTALES 280.52 4,617 38 19 1,391 442 6,506"
+   },
+   {
+    "label": "COSTOS TOTALES DE LA COSECHA",
+    "from": 21,
+    "rows": 4,
+    "value": 51362,
+    "page": 29,
+    "quote": "COSTOS TOTALES DE LA COSECHA 23.45 2,221 229 83 8,218 40,613 51,362"
+   }
   ]
  },
  "equipment": [],
@@ -552,6 +575,89 @@
    "OCT"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "ENERO",
+    "month": 0,
+    "operating": null,
+    "cash": 391,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "FEBRERO",
+    "month": 1,
+    "operating": null,
+    "cash": 498,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "MARZO",
+    "month": 2,
+    "operating": null,
+    "cash": 2662,
+    "harvest": false,
+    "interest": 11
+   },
+   {
+    "label": "ABRIL",
+    "month": 3,
+    "operating": null,
+    "cash": 983,
+    "harvest": false,
+    "interest": 13
+   },
+   {
+    "label": "MAYO",
+    "month": 4,
+    "operating": null,
+    "cash": 963,
+    "harvest": false,
+    "interest": 15
+   },
+   {
+    "label": "JUNIO",
+    "month": 5,
+    "operating": null,
+    "cash": 420,
+    "harvest": false,
+    "interest": 16
+   },
+   {
+    "label": "JULIO",
+    "month": 6,
+    "operating": null,
+    "cash": 3203,
+    "harvest": false,
+    "interest": 26
+   },
+   {
+    "label": "AGOSTO",
+    "month": 7,
+    "operating": null,
+    "cash": 16145,
+    "harvest": true,
+    "interest": 85
+   },
+   {
+    "label": "SEPT",
+    "month": 8,
+    "operating": null,
+    "cash": 19030,
+    "harvest": true,
+    "interest": 144
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": null,
+    "cash": 21481,
+    "harvest": true,
+    "interest": 222
+   }
+  ],
+  "interestTotal": 534,
   "page": 21,
   "quote": "GASTOS DE EFECTIVO MENSUALES POR ACRE PARA PRODUCIR Y COSECHAR FRAMBUESAS: PRODUCCIÓN AÑO"
  },
@@ -1027,6 +1133,7 @@
    "Spanish-language study; prose regexes are English only",
    "Table 2 found but no GROSS RETURNS block",
    "several costs-per-acre tables (establishment and production); using the production one",
+   "operating interest rate read from the costs table interest row; the text states none",
    "no whole-farm equipment table",
    "used an earlier monthly table; the last one did not reconcile"
   ]

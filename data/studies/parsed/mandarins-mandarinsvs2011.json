@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/05/9f/059f84bb-f096-4089-9053-a4cce02fb915/mandarinsvs2011.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/archived/commodities/mandarins",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-30",
   "archived": true,
   "indexYear": 2011,
   "priceYear": {
@@ -59,7 +59,12 @@
    "page": 11,
    "quote": "An interest rate of 4.75% is used to calculate capital recovery."
   },
-  "operatingInterestRatePct": null,
+  "operatingInterestRatePct": {
+   "value": 5.75,
+   "unit": "%",
+   "page": 9,
+   "quote": "Interest on operating capital is based on cash operating costs and is calculated monthly until harvest at a nominal rate of 5.75% per year."
+  },
   "laborMachineRate": {
    "value": 14.28,
    "unit": "$/hr",
@@ -492,6 +497,24 @@
     "customRent": 0,
     "totalCost": 146
    }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL Cultural COSTS",
+    "from": 0,
+    "rows": 19,
+    "value": 2487,
+    "page": 16,
+    "quote": "TOTAL Cultural COSTS 24.41 314 52 1,337 784 2,487"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 19,
+    "rows": 3,
+    "value": 9856,
+    "page": 16,
+    "quote": "TOTAL HARVEST COSTS 0.00 0 0 146 9,711 9,856"
+   }
   ]
  },
  "equipment": [
@@ -806,6 +829,113 @@
    "APR"
   ],
   "spansTwoYears": true,
+  "byColumn": [
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 563,
+    "cash": 581,
+    "harvest": false,
+    "interest": 3
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 215,
+    "cash": 233,
+    "harvest": false,
+    "interest": 4
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 223,
+    "cash": 241,
+    "harvest": false,
+    "interest": 5
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 309,
+    "cash": 383,
+    "harvest": false,
+    "interest": 6
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 133,
+    "cash": 151,
+    "harvest": false,
+    "interest": 7
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 118,
+    "cash": 136,
+    "harvest": false,
+    "interest": 7
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 252,
+    "cash": 270,
+    "harvest": false,
+    "interest": 8
+   },
+   {
+    "label": "NOV",
+    "month": 10,
+    "operating": 173,
+    "cash": 191,
+    "harvest": false,
+    "interest": 9
+   },
+   {
+    "label": "DEC",
+    "month": 11,
+    "operating": 170,
+    "cash": 188,
+    "harvest": false,
+    "interest": 10
+   },
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 3495,
+    "cash": 3570,
+    "harvest": true,
+    "interest": 27
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 42,
+    "cash": 60,
+    "harvest": false,
+    "interest": 27
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 3482,
+    "cash": 3500,
+    "harvest": true,
+    "interest": 43
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 3384,
+    "cash": 3402,
+    "harvest": true,
+    "interest": 59
+   }
+  ],
+  "interestTotal": 215,
   "page": 19,
   "quote": "MONTHLY CASH COSTS PER ACRE TO PRODUCE MANDARINS (TANGO)"
  },

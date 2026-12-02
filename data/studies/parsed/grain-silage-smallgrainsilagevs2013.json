@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/1a/d8/1ad8788d-8db4-4c43-9a84-19d48916311f/smallgrainsilagevs2013.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/archived/commodities/grain-silage",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-30",
   "archived": true,
   "indexYear": 2013,
   "priceYear": {
@@ -59,7 +59,12 @@
    "page": 6,
    "quote": "The interest rate of 4.75% is used to calculate capital recovery."
   },
-  "operatingInterestRatePct": null,
+  "operatingInterestRatePct": {
+   "value": 5.75,
+   "unit": "%",
+   "page": 4,
+   "quote": "Interest on operating capital is based on cash operating costs and is calculated monthly until harvest at a nominal rate of 5.75% per year."
+  },
   "laborMachineRate": {
    "value": 13.8,
    "unit": "$/hr",
@@ -306,6 +311,24 @@
     "materials": 0,
     "customRent": 0,
     "totalCost": 0
+   }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 0,
+    "rows": 10,
+    "value": 477,
+    "page": 8,
+    "quote": "TOTAL CULTURAL COSTS 1.36 19 23 9 360 66 477"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 10,
+    "rows": 1,
+    "value": 0,
+    "page": 8,
+    "quote": "TOTAL HARVEST COSTS 0.00 0 0 0 0 0 0"
    }
   ]
  },
@@ -654,6 +677,105 @@
    "OCT"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "NOV",
+    "month": 10,
+    "operating": 217,
+    "cash": 221,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "DEC",
+    "month": 11,
+    "operating": 3,
+    "cash": 8,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 101,
+    "cash": 105,
+    "harvest": false,
+    "interest": 2
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 50,
+    "cash": 54,
+    "harvest": false,
+    "interest": 2
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 39,
+    "cash": 43,
+    "harvest": false,
+    "interest": 2
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 75,
+    "cash": 79,
+    "harvest": false,
+    "interest": 2
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 5,
+    "cash": 134,
+    "harvest": false,
+    "interest": 2
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 0,
+    "cash": 0,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 0,
+    "cash": 0,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 0,
+    "cash": 0,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 0,
+    "cash": 0,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 0,
+    "cash": 0,
+    "harvest": false,
+    "interest": 0
+   }
+  ],
+  "interestTotal": 12,
   "page": 10,
   "quote": "MONTHLY CASH COSTS PER ACRE to PRODUCE SMALL GRAIN SILAGE"
  },

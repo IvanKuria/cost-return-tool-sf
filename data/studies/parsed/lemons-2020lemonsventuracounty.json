@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/38/fa/38fa8f9c-c93b-4c62-9740-a850bbc40df9/2020lemonsventuracounty.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/current/commodities/lemons",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-14",
   "archived": false,
   "indexYear": 2020,
   "priceYear": null
@@ -49,7 +49,12 @@
    "page": 9,
    "quote": "An interest rate of 5.5% is used to calculate capital recovery (based on 2020 rates)."
   },
-  "operatingInterestRatePct": null,
+  "operatingInterestRatePct": {
+   "value": 5.25,
+   "unit": "%",
+   "page": 17,
+   "quote": "Interest on Operating Capital at 5.25% 150"
+  },
   "laborMachineRate": null,
   "laborNonMachineRate": null,
   "laborOverheadPct": null,
@@ -411,6 +416,24 @@
     "customRent": 0,
     "totalCost": 112
    }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 0,
+    "rows": 14,
+    "value": 2909,
+    "page": 17,
+    "quote": "TOTAL CULTURAL COSTS 3.08 743 25 10 1,969 163 2,909"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 14,
+    "rows": 3,
+    "value": 7736,
+    "page": 17,
+    "quote": "TOTAL HARVEST COSTS 0.00 0 0 0 112 7,624 7,736"
+   }
   ]
  },
  "equipment": [
@@ -687,6 +710,105 @@
    "DEC"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 340,
+    "cash": 360,
+    "harvest": false,
+    "interest": 1.48
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 19,
+    "cash": 518,
+    "harvest": false,
+    "interest": 1.56
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 40,
+    "cash": 60,
+    "harvest": false,
+    "interest": 1.72
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 769,
+    "cash": 789,
+    "harvest": false,
+    "interest": 5.06
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 172,
+    "cash": 192,
+    "harvest": false,
+    "interest": 5.79
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 151,
+    "cash": 172,
+    "harvest": false,
+    "interest": 6.42
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 476,
+    "cash": 975,
+    "harvest": false,
+    "interest": 8.47
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 178,
+    "cash": 198,
+    "harvest": false,
+    "interest": 9.21
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 155,
+    "cash": 210,
+    "harvest": false,
+    "interest": 9.84
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 2784,
+    "cash": 2804,
+    "harvest": true,
+    "interest": 21.92
+   },
+   {
+    "label": "NOV",
+    "month": 10,
+    "operating": 2817,
+    "cash": 2837,
+    "harvest": true,
+    "interest": 34.1
+   },
+   {
+    "label": "DEC",
+    "month": 11,
+    "operating": 2897,
+    "cash": 2973,
+    "harvest": true,
+    "interest": 46.57
+   }
+  ],
+  "interestTotal": 152.14,
   "page": 20,
   "quote": "MONTHLY COSTS PER ACRE TO PRODUCE EUREKA LEMONS"
  },
@@ -1906,6 +2028,8 @@
    "machineLaborFactor",
    "establishmentAccumulated"
   ],
-  "warnings": []
+  "warnings": [
+   "operating interest rate read from the costs table interest row; the text states none"
+  ]
  }
 }

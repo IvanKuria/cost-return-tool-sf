@@ -55,6 +55,8 @@ export interface CostsPerAcre {
   title: string | null;       // the production costs table heading as printed, e.g. 'COSTS PER ACRE TO PRODUCE ALMONDS'
   operatingTotal: Cited | null;
   operatingInterest: Cited | null;  // the "Interest on operating capital" row of the production cost table; operations rows + this = operatingTotal
+  /** Each printed section subtotal ("TOTAL CULTURAL COSTS ... 3,189"): operations[from .. from + rows - 1] are the rows above it in its section. */
+  sectionTotals?: { label: string; from: number; rows: number; value: number; page: number; quote: string }[];
   cashOverheadTotal: Cited | null;
   nonCashOverheadTotal: Cited | null;
   totalCost: Cited | null;
@@ -99,8 +101,23 @@ export interface MonthlyCosts {
   checkedRow: string;               // which row(s) totalCheck and the reconciliation refer to
   columns: string[];                // the month header tokens as printed, in table order
   spansTwoYears: boolean;
+  /** The month columns in printed order: the crop year starts where the study starts it (OCT for lettuce, NOV for pears) and may
+   *  run past twelve months (AUG 23 .. OCT 24 for strawberries). Interest on operating capital accumulates in this order.
+   *  Null when the rows sit under different month headers and cannot be lined up. */
+  byColumn: MonthlyColumn[] | null;
+  interestTotal: number | null;     // the Total column of the table's interest on operating capital row, when it has one
   page: number;
   quote: string;                    // the table title line as printed
+}
+
+/** One month column of the monthly table, per acre. */
+export interface MonthlyColumn {
+  label: string;            // header token as printed ("OCT", "18ENE", "Sep")
+  month: number;            // calendar month 0..11
+  operating: number | null; // TOTAL OPERATING COSTS row
+  cash: number | null;      // TOTAL CASH COSTS row (or operating + cash overhead)
+  harvest: boolean;         // the harvest total row (or a harvest item) has a cost this month
+  interest: number | null;  // the interest on operating capital row as printed this month
 }
 
 /** How a perennial study turns its establishment years into a yearly charge during production. Only what the study prints. */

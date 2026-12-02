@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/f4/ba/f4bab2ce-ed5f-4103-a412-d472b9c7148d/avocadovsbsloorganicreport2011.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/archived/commodities/avocados",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-30",
   "archived": true,
   "indexYear": 2011,
   "priceYear": {
@@ -44,7 +44,12 @@
    "page": 12,
    "quote": "The interest we used to calculate ownership cost is 4.75%, which is California’s long-term rate of return on agricultural production assets from current income."
   },
-  "operatingInterestRatePct": null,
+  "operatingInterestRatePct": {
+   "value": 5.75,
+   "unit": "%",
+   "page": 22,
+   "quote": "Interest on Operating Capital @ 5.75% 112.57"
+  },
   "laborMachineRate": null,
   "laborNonMachineRate": null,
   "laborOverheadPct": null,
@@ -435,6 +440,16 @@
     "customRent": 132.75,
     "totalCost": 132.72
    }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL Cultural COSTS",
+    "from": 0,
+    "rows": 13,
+    "value": 3420,
+    "page": 22,
+    "quote": "TOTAL Cultural COSTS 78.06 1263.84 128.22 69.52 1623.96 334 3420"
+   }
   ]
  },
  "equipment": [
@@ -735,6 +750,105 @@
    "DEC"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 552.8,
+    "cash": 572.71,
+    "harvest": true,
+    "interest": null
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 103.33,
+    "cash": 666.52,
+    "harvest": false,
+    "interest": null
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 721.09,
+    "cash": 741,
+    "harvest": false,
+    "interest": null
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 174.6,
+    "cash": 194.51,
+    "harvest": true,
+    "interest": null
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 1156.22,
+    "cash": 1176.13,
+    "harvest": true,
+    "interest": null
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 186.91,
+    "cash": 254.52,
+    "harvest": false,
+    "interest": null
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 143.81,
+    "cash": 707,
+    "harvest": false,
+    "interest": null
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 714.48,
+    "cash": 734.39,
+    "harvest": false,
+    "interest": null
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 831.59,
+    "cash": 864,
+    "harvest": true,
+    "interest": null
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 143.81,
+    "cash": 163.72,
+    "harvest": false,
+    "interest": null
+   },
+   {
+    "label": "NOV",
+    "month": 10,
+    "operating": 60.24,
+    "cash": 80.15,
+    "harvest": false,
+    "interest": null
+   },
+   {
+    "label": "DEC",
+    "month": 11,
+    "operating": 14.06,
+    "cash": 33.97,
+    "harvest": true,
+    "interest": null
+   }
+  ],
+  "interestTotal": null,
   "page": 25,
   "quote": "Monthly Cash Costs per Acre to Produce Avocados in San Luis Obispo County using Organic Production Practices in 2011"
  },
@@ -1889,6 +2003,7 @@
   "warnings": [
    "Table 2 found but no GROSS RETURNS block",
    "several costs-per-acre tables (establishment and production); using the production one",
+   "operating interest rate read from the costs table interest row; the text states none",
    "2 establishment tables, one per region; using the last (Costs per Acre to Establish an Avocado Orchard in San Luis Obispo County using Organic Production Practices in 2011)"
   ]
  }

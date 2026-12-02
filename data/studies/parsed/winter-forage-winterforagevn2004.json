@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/93/41/93412254-f0f6-45e3-8ed9-4796bd1e404f/winterforagevn2004.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/archived/commodities/winter-forage",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-30",
   "archived": true,
   "indexYear": 2004,
   "priceYear": {
@@ -64,7 +64,12 @@
    "page": 6,
    "quote": "The interest rate of 6.23% used to calculate capital recovery cost is the USDA-ERS’s ten year average of California’s agricultural sector long-run rate of return to production assets from current income."
   },
-  "operatingInterestRatePct": null,
+  "operatingInterestRatePct": {
+   "value": 6.89,
+   "unit": "%",
+   "page": 5,
+   "quote": "Interest on operating capital is based on cash operating costs and is calculated monthly until harvest at a nominal rate of 6.89% per year."
+  },
   "laborMachineRate": {
    "value": 13.05,
    "unit": "$/hr",
@@ -297,6 +302,24 @@
     "materials": 0,
     "customRent": 157,
     "totalCost": 157
+   }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 0,
+    "rows": 9,
+    "value": 187,
+    "page": 8,
+    "quote": "TOTAL CULTURAL COSTS 0.80 11 9 142 25 187"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 9,
+    "rows": 1,
+    "value": 157,
+    "page": 8,
+    "quote": "TOTAL HARVEST COSTS 0.00 0 0 0 157 157"
    }
   ]
  },
@@ -576,8 +599,8 @@
    false,
    false,
    false,
-   false,
    true,
+   false,
    false,
    false,
    false,
@@ -603,6 +626,105 @@
    "SEP"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 105,
+    "cash": 107,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "NOV",
+    "month": 10,
+    "operating": 1,
+    "cash": 2,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "DEC",
+    "month": 11,
+    "operating": 1,
+    "cash": 2,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 31,
+    "cash": 32,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 30,
+    "cash": 33,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 20,
+    "cash": 22,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 160,
+    "cash": 162,
+    "harvest": true,
+    "interest": 2
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 0,
+    "cash": 54,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 0,
+    "cash": 1,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 0,
+    "cash": 1,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 0,
+    "cash": 1,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 0,
+    "cash": 1,
+    "harvest": false,
+    "interest": 0
+   }
+  ],
+  "interestTotal": 7,
   "page": 10,
   "quote": "MONTHLY CASH COSTS PER ACRE to PRODUCE WINTER FORAGE"
  },

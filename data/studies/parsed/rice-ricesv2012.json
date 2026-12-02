@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/99/3f/993fb82b-3ac1-473a-a4bc-29334264f4fe/ricesv2012.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/archived/commodities/rice",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-30",
   "archived": true,
   "indexYear": 2012,
   "priceYear": {
@@ -63,7 +63,12 @@
    "page": 8,
    "quote": "An interest rate of 4.75% is used to calculate capital recovery."
   },
-  "operatingInterestRatePct": null,
+  "operatingInterestRatePct": {
+   "value": 5.75,
+   "unit": "%",
+   "page": 10,
+   "quote": "Interest on operating capital at 5.75% 23"
+  },
   "laborMachineRate": null,
   "laborNonMachineRate": null,
   "laborOverheadPct": {
@@ -656,6 +661,32 @@
     "materials": 0,
     "customRent": 0,
     "totalCost": 7
+   }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL CULTURAL COSTS/ACRE",
+    "from": 0,
+    "rows": 23,
+    "value": 766,
+    "page": 10,
+    "quote": "TOTAL CULTURAL COSTS/ACRE 2.50 67 57 15 469 157 766"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 23,
+    "rows": 6,
+    "value": 279,
+    "page": 10,
+    "quote": "TOTAL HARVEST COSTS 0.59 15 39 17 10 198 279"
+   },
+   {
+    "label": "TOTAL POSTHARVEST COSTS",
+    "from": 29,
+    "rows": 4,
+    "value": 42,
+    "page": 10,
+    "quote": "TOTAL POSTHARVEST COSTS 0.83 20 10 3 8 0 42"
    }
   ]
  },
@@ -1328,7 +1359,129 @@
   },
   "machineLaborFactor": null
  },
- "monthly": null,
+ "monthly": {
+  "basis": "per acre",
+  "cashCostsPerAcre": null,
+  "operatingPerAcre": [
+   0,
+   8,
+   3,
+   288,
+   196,
+   136,
+   88,
+   31,
+   145,
+   215,
+   0,
+   0
+  ],
+  "harvestMonths": [
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   true,
+   true,
+   false,
+   false
+  ],
+  "totalCheck": 1110,
+  "checkedRow": "TOTAL OPERATING COSTS (TOTAL CASH COSTS row: months sum to 1137 but the Total column says 1454)",
+  "columns": [
+   "FEB",
+   "MAR",
+   "APR",
+   "MAY",
+   "JUN",
+   "JUL",
+   "AUG",
+   "SEP",
+   "OCT"
+  ],
+  "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 8,
+    "cash": 22,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 3,
+    "cash": 3,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 288,
+    "cash": 288,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 196,
+    "cash": 196,
+    "harvest": false,
+    "interest": 2
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 136,
+    "cash": 136,
+    "harvest": false,
+    "interest": 3
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 88,
+    "cash": 100,
+    "harvest": false,
+    "interest": 3
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 31,
+    "cash": 31,
+    "harvest": false,
+    "interest": 4
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 145,
+    "cash": 146,
+    "harvest": true,
+    "interest": 4
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 215,
+    "cash": 215,
+    "harvest": true,
+    "interest": 5
+   }
+  ],
+  "interestTotal": 23,
+  "page": 14,
+  "quote": "MONTHLY CASH COSTS PER ACRE TO PRODUCE RICE"
+ },
  "establishment": null,
  "establishmentSummary": {
   "perennial": false,
@@ -1363,21 +1516,22 @@
    "businessOverhead",
    "capitalRecoveryFormula",
    "insuranceRatePct",
-   "propertyTaxRatePct"
+   "propertyTaxRatePct",
+   "monthly"
   ],
   "fieldsMissing": [
    "yieldPerAcre",
    "laborMachineRate",
    "laborNonMachineRate",
    "machineLaborFactor",
-   "monthly",
    "establishment",
    "establishmentAccumulated",
    "establishmentAnnual"
   ],
   "warnings": [
    "Table 2 lists 2 return lines with different prices; pricePerUnit left null, see returns[]",
-   "monthly table not used: MONTHLY CASH COSTS PER ACRE TO PRODUCE RICE: TOTAL CASH COSTS row: months sum to 1137 but the Total column says 1454"
+   "operating interest rate read from the costs table interest row; the text states none",
+   "monthly table gives operating costs by month only; cash overhead is not spread by month in this study"
   ]
  }
 }

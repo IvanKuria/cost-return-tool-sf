@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/be/c7/bec790f2-3cb8-4a07-ac0d-ccfdcb067bb8/2018tablegrapessjvautumnkingfinaldraft.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/current/commodities/grapes–table",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-14",
   "archived": false,
   "indexYear": 2018,
   "priceYear": {
@@ -737,6 +737,24 @@
     "customRent": 0,
     "totalCost": 378
    }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 0,
+    "rows": 34,
+    "value": 9782,
+    "page": 16,
+    "quote": "TOTAL CULTURAL COSTS 11.44 7,695 108 62 1,874 44 9,782"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 34,
+    "rows": 5,
+    "value": 14913,
+    "page": 16,
+    "quote": "TOTAL HARVEST COSTS 2.83 7,438 37 30 4,608 2,754 14,913"
+   }
   ]
  },
  "equipment": [
@@ -1360,6 +1378,89 @@
    "OCT"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 1469,
+    "cash": 1531,
+    "harvest": false,
+    "interest": 6
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 1225,
+    "cash": 1462,
+    "harvest": false,
+    "interest": 11
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 82,
+    "cash": 144,
+    "harvest": false,
+    "interest": 11
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 1790,
+    "cash": 1852,
+    "harvest": false,
+    "interest": 19
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 1509,
+    "cash": 1571,
+    "harvest": false,
+    "interest": 25
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 1560,
+    "cash": 1622,
+    "harvest": false,
+    "interest": 31
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 234,
+    "cash": 470,
+    "harvest": false,
+    "interest": 32
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 167,
+    "cash": 229,
+    "harvest": false,
+    "interest": 33
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 1660,
+    "cash": 1725,
+    "harvest": false,
+    "interest": 40
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 15311,
+    "cash": 15377,
+    "harvest": true,
+    "interest": 103
+   }
+  ],
+  "interestTotal": 311,
   "page": 20,
   "quote": "MONTHLY COSTS PER ACRE TO PRODUCE TABLE GRAPES-Autumn King"
  },

@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/a2/0a/a20aa46f-a790-4012-9bf0-f0b7ea801348/spanish_translation_of_2016_strawberry_cost_study-_central_coast.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/archived/commodities/strawberries",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-30",
   "archived": true,
   "indexYear": 2016,
   "priceYear": null
@@ -24,7 +24,12 @@
   "pricePerUnit": null,
   "returns": [],
   "interestRatePct": null,
-  "operatingInterestRatePct": null,
+  "operatingInterestRatePct": {
+   "value": 4.25,
+   "unit": "%",
+   "page": 8,
+   "quote": "Los intereses sobre el capital operativo se basan en los costos operativos de efectivo y se calculan mensualmente hasta la cosecha a una tasa nominal del 4.25 por ciento al año."
+  },
   "laborMachineRate": null,
   "laborNonMachineRate": null,
   "laborOverheadPct": null,
@@ -604,6 +609,24 @@
     "customRent": 0,
     "totalCost": 158
    }
+  ],
+  "sectionTotals": [
+   {
+    "label": "OSTOS TOTALES AGRONOMICOS",
+    "from": 0,
+    "rows": 33,
+    "value": 16151,
+    "page": 12,
+    "quote": "OSTOS TOTALES AGRONOMICOS 188.32 3,507 251 121 7,917 4,356 16,151"
+   },
+   {
+    "label": "COSTOS TOTALES DE COSECHA",
+    "from": 33,
+    "rows": 5,
+    "value": 44809,
+    "page": 12,
+    "quote": "COSTOS TOTALES DE COSECHA 7.71 21,025 115 61 11,918 11,690 44,809"
+   }
   ]
  },
  "equipment": [],
@@ -681,6 +704,129 @@
    "OCT"
   ],
   "spansTwoYears": true,
+  "byColumn": [
+   {
+    "label": "AGO",
+    "month": 7,
+    "operating": 96,
+    "cash": 0,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 6767,
+    "cash": 7106,
+    "harvest": false,
+    "interest": 24
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 4260,
+    "cash": 4598,
+    "harvest": false,
+    "interest": 39
+   },
+   {
+    "label": "NOV",
+    "month": 10,
+    "operating": 46,
+    "cash": 385,
+    "harvest": false,
+    "interest": 39
+   },
+   {
+    "label": "DIC",
+    "month": 11,
+    "operating": 211,
+    "cash": 549,
+    "harvest": false,
+    "interest": 40
+   },
+   {
+    "label": "ENE",
+    "month": 0,
+    "operating": 293,
+    "cash": 631,
+    "harvest": false,
+    "interest": 40
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 212,
+    "cash": 571,
+    "harvest": false,
+    "interest": 41
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 902,
+    "cash": 1241,
+    "harvest": false,
+    "interest": 44
+   },
+   {
+    "label": "ABR",
+    "month": 3,
+    "operating": 4031,
+    "cash": 4370,
+    "harvest": true,
+    "interest": 58
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 6444,
+    "cash": 6783,
+    "harvest": true,
+    "interest": 81
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 11070,
+    "cash": 11409,
+    "harvest": true,
+    "interest": 120
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 10737,
+    "cash": 11096,
+    "harvest": true,
+    "interest": 157
+   },
+   {
+    "label": "AGO",
+    "month": 7,
+    "operating": 8524,
+    "cash": 9081,
+    "harvest": true,
+    "interest": 187
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 6347,
+    "cash": 6685,
+    "harvest": true,
+    "interest": 208
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 2316,
+    "cash": 2655,
+    "harvest": true,
+    "interest": 216
+   }
+  ],
+  "interestTotal": 1296,
   "page": 16,
   "quote": "COSTOS MENSUALES DE EFECTIVO POR ACRE PARA PRODUCIR Y COSECHAR FRESAS"
  },

@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/aa/27/aa2706a3-382b-471e-b649-e09bd3dbe228/mixedvegir09.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/archived/commodities/mixed-vegetables",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-30",
   "archived": true,
   "indexYear": 2009,
   "priceYear": {
@@ -112,7 +112,12 @@
    "page": 11,
    "quote": "An interest rate of 4.75% is used to calculate capital recovery."
   },
-  "operatingInterestRatePct": null,
+  "operatingInterestRatePct": {
+   "value": 5.75,
+   "unit": "%",
+   "page": 10,
+   "quote": "Interest on operating capital is based on cash operating costs and is calculated monthly until harvest at a nominal rate of 5.75% per year."
+  },
   "laborMachineRate": {
    "value": 11.5,
    "unit": "$/hr",
@@ -543,6 +548,32 @@
     "materials": 0,
     "customRent": 240,
     "totalCost": 1168
+   }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 0,
+    "rows": 18,
+    "value": 5027,
+    "page": 28,
+    "quote": "TOTAL CULTURAL COSTS 206.71 2,855 85 2,087 0 5,027"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 18,
+    "rows": 1,
+    "value": 4530,
+    "page": 28,
+    "quote": "TOTAL HARVEST COSTS 42.00 4,153 377 0 0 4,530"
+   },
+   {
+    "label": "TOTAL MARKET COSTS",
+    "from": 19,
+    "rows": 3,
+    "value": 3700,
+    "page": 28,
+    "quote": "TOTAL MARKET COSTS 192.66 3,307 152 0 240 3,700"
    }
   ]
  },
@@ -1118,6 +1149,105 @@
    "SEP"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 95,
+    "cash": 141,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "NOV",
+    "month": 10,
+    "operating": 0,
+    "cash": 46,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "DEC",
+    "month": 11,
+    "operating": 0,
+    "cash": 46,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 0,
+    "cash": 642,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 87,
+    "cash": 132,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 1,
+    "cash": 47,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 1720,
+    "cash": 1766,
+    "harvest": false,
+    "interest": 9
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 1707,
+    "cash": 1879,
+    "harvest": false,
+    "interest": 17
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 1049,
+    "cash": 1095,
+    "harvest": false,
+    "interest": 22
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 2332,
+    "cash": 2956,
+    "harvest": true,
+    "interest": 33
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 4450,
+    "cash": 4496,
+    "harvest": true,
+    "interest": 54
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 2018,
+    "cash": 2064,
+    "harvest": true,
+    "interest": 64
+   }
+  ],
+  "interestTotal": 203,
   "page": 31,
   "quote": "MONTHLY CASH COSTS PER ACRE TO PRODUCE MELONS"
  },

@@ -5,6 +5,7 @@ import type { AllocationBasis, Citation, Condition, Crop, CropOperation, CustomW
 import { uid } from './store';
 import { isMonthlyProfile } from './inputs';
 import postHarvestCreditJson from './postHarvestCredit.json';
+import { scaledInterest, seasonInterest, type Season } from './seasonInterest';
 
 /** Studies whose text says post-harvest operations are discounted back to the last harvest month with a negative interest charge (page and sentence). */
 const POST_HARVEST_CREDIT: Record<string, { page: number; quote: string }> = postHarvestCreditJson;
@@ -132,7 +133,18 @@ export function machineHoursFromOperations(ops: CropOperation[]): MachineUse[] {
   return [...acc].map(([equipmentId, hoursPerAcre]) => ({ equipmentId, hoursPerAcre }));
 }
 
-export const usesOperations = (c: Pick<Crop, 'operations'>) => (c.operations?.length ?? 0) > 0;
+/** True when calendar cost weights and sales months are the ones a study season gives (its months summed by calendar month). */
+export function seasonFitsMonths(season: Season, costMonths: number[], revenueMonths: number[]): boolean {
+  const byMonth = Array.from({ length: 12 }, () => 0);
+  for (const m of season.months) byMonth[m.month] += Math.max(0, m.weight);
+  const total = byMonth.reduce((a, b) => a + b, 0);
+  if (!(total > 0)) return false;
+  const harvest = new Set(season.months.filter(m => m.harvest).map(m => m.month));
+  return byMonth.every((w, m) => Math.abs(w / total - (costMonths[m] ?? 0)) < 1e-6)
+    && revenueMonths.every((w, m) => (w > 0) === harvest.has(m) || (harvest.size === 0));
+}
+
+export const usesOperations =(c: Pick<Crop, 'operations'>) => (c.operations?.length ?? 0) > 0;
 
 export function computePlan(plan: Plan): FarmResult {
   // Incomplete drafts use zero placeholders; malformed nonfinite values must not poison totals.
@@ -250,34 +262,39 @@ export function computePlan(plan: Plan): FarmResult {
 
     // Cash timing comes from the farmer or a study; require valid profiles for both costs and sales.
     // Interest on operating capital, as the studies charge it ("calculated monthly until harvest") and the same way the
-    // Cost Study Repricer recomputes it (operatingInterest in its reprice.ts): each month the cumulative operating cost so
-    // far, not netted against sales, carries the monthly rate, from January through the last harvest month, the last month
+    // Cost Study Repricer recomputes it (seasonInterest.ts, shared word for word): each month the cumulative operating cost
+    // so far, not netted against sales, carries the monthly rate through the last harvest month; a study that says so then
+    // discounts post-harvest operations back to that month with a negative charge. While the timing is the study's, the
+    // months run in the study's monthly table order (OCT..APR for lettuce, AUG..OCT of the next year for strawberries) and
+    // end where the study's own interest row ends. With the farmer's own timing they run JAN..DEC through the last month
     // with sales (December when there is none). Each month's charge is a cost of that month, so the cash chart carries it.
     // Without month timing there is nothing to charge it on.
     const hasMonths = isMonthlyProfile(c.costMonths) && isMonthlyProfile(c.revenueMonths);
+    const credit = !!(c.studyId && POST_HARVEST_CREDIT[c.studyId]);
+    const rate = farm.operatingInterestRate || 0;
+    // The study's season holds while the crop's months are still the study's: none of its own, or the same calendar weights
+    // and sales months the season gives. Months the farmer changed are the farmer's, charged JAN..DEC below.
+    const studySeason = c.timingSource !== 'custom' && c.season && (!hasMonths || seasonFitsMonths(c.season, c.costMonths!, c.revenueMonths!)) ? c.season : null;
+    const calendarSeason = (): Season | null => {
+      if (!hasMonths) return null;
+      const lastSale = c.revenueMonths!.reduce((last, w, m) => (w > 0 ? m : last), -1);
+      return { months: c.costMonths!.map((w, m) => ({ month: m, weight: w, harvest: c.revenueMonths![m] > 0 })), lastHarvest: lastSale >= 0 ? lastSale : 11, basis: lastSale >= 0 ? 'harvest' : 'last month' };
+    };
+    // A study whose printed interest month by month does not reproduce (seasonInterest.ts interestPlan): its printed
+    // interest per planting, scaled by the rate and operating cost, spread over the months like the costs.
+    const scaled = c.timingSource !== 'custom' && !studySeason && c.studyInterest
+      ? scaledInterest(c.studyInterest, seasons > 0 ? operatingBeforeInterest / seasons : 0, rate) * seasons : null;
+    const season = scaled != null ? null : studySeason ?? calendarSeason();
+    const charged = season ? seasonInterest(season, operatingBeforeInterest, rate, credit) : null;
+    const interest = scaled ?? charged?.value ?? 0;
     let monthly: CropResult['monthly'] = null;
-    let interest = 0;
     if (hasMonths) {
       withMonths++;
-      const monthlyRate = (farm.operatingInterestRate || 0) / 12;
       const revenueByMonth = c.revenueMonths!.map(w => revenue * w);
       const costsByMonth = c.costMonths!.map(w => operatingBeforeInterest * w);
-      const lastSale = c.revenueMonths!.reduce((last, w, m) => (w > 0 ? m : last), -1);
-      const end = lastSale >= 0 ? lastSale : 11;
-      let cumulative = 0;
-      for (let m = 0; m <= end; m++) {
-        cumulative += costsByMonth[m];
-        const charge = cumulative * monthlyRate;
-        costsByMonth[m] += charge;
-        interest += charge;
-      }
-      // A study that says so discounts post-harvest operations back to the last harvest month with a negative charge: each
-      // month after harvest takes off the monthly rate x the operating cost still to come that year (same as the repricer).
-      if (c.studyId && POST_HARVEST_CREDIT[c.studyId]) for (let m = end + 1; m < 12; m++) {
-        const credit = costsByMonth.slice(m).reduce((a, b) => a + b, 0) * monthlyRate;
-        costsByMonth[m] -= credit;
-        interest -= credit;
-      }
+      // each season month's charge lands in its calendar month (a season longer than a year adds both years' charges)
+      if (charged) season!.months.forEach((m, i) => { costsByMonth[m.month] += charged.charges[i]; });
+      if (scaled != null) c.costMonths!.forEach((w, m) => { costsByMonth[m] += scaled * w; });
       monthly = { revenue: revenueByMonth, costs: costsByMonth };
       for (let m = 0; m < 12; m++) monthlyCash[m] += monthly.revenue[m] - monthly.costs[m];
     }
@@ -350,7 +367,7 @@ export function newCropFromStudy(s: ParsedStudy, area: number, id: string = uid(
     machineHours: [], customHire: [],
     operations: operationsFromStudy(s),
     establishment: d.establishment,
-    costMonths: d.costMonths, revenueMonths: d.revenueMonths,
+    costMonths: d.costMonths, revenueMonths: d.revenueMonths, season: d.season, studyInterest: d.studyInterest,
     citations: d.citations,
     missingFields: [
       ...(area > 0 ? [] : ['area' as const]),

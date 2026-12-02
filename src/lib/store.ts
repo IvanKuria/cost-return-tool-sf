@@ -132,9 +132,12 @@ function isCurrentPlan(p: unknown): p is Plan {
 export function hydratePlan(plan: Plan): Plan {
   return { ...plan, crops: plan.crops.map(c => {
     const study = studyById(c.studyId);
-    if (c.timingSource === 'custom' || (c.costMonths && c.revenueMonths) || !study) return c;
+    if (!study) return c;
+    // The study's season (monthly table in printed order) is always refreshed: it is the study's, never the farmer's.
     const defaults = cropDefaultsFromStudy(study);
-    return { ...c, costMonths: c.costMonths ?? defaults.costMonths, revenueMonths: c.revenueMonths ?? defaults.revenueMonths,
+    const withSeason = { ...c, season: defaults.season, studyInterest: defaults.studyInterest };
+    if (c.timingSource === 'custom' || (c.costMonths && c.revenueMonths)) return withSeason;
+    return { ...withSeason, costMonths: c.costMonths ?? defaults.costMonths, revenueMonths: c.revenueMonths ?? defaults.revenueMonths,
       citations: { ...c.citations, ...(defaults.citations.months ? { months: defaults.citations.months } : {}) } };
   }) };
 }

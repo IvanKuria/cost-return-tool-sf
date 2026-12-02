@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/4e/f5/4ef54da3-114e-4952-a66a-049765b9a747/15potatofreshmktklamathfinaldraftdec10.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/archived/commodities/potatoes",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-30",
   "archived": true,
   "indexYear": 2015,
   "priceYear": {
@@ -59,7 +59,12 @@
    "page": 8,
    "quote": "The interest rate of 4.75% used to calculate capital recovery cost is the effective long term interest rate as of January 2015."
   },
-  "operatingInterestRatePct": null,
+  "operatingInterestRatePct": {
+   "value": 5.75,
+   "unit": "%",
+   "page": 6,
+   "quote": "Interest on operating capital is based on cash operating costs and is calculated monthly until harvest at a nominal rate of 5.75% per year."
+  },
   "laborMachineRate": {
    "value": 20,
    "unit": "$/hr",
@@ -713,6 +718,48 @@
     "materials": 19,
     "customRent": 0,
     "totalCost": 19
+   }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL PRE-PLANT COSTS",
+    "from": 0,
+    "rows": 10,
+    "value": 584,
+    "page": 10,
+    "quote": "TOTAL PRE-PLANT COSTS 0.94 23 36 18 460 48 584"
+   },
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 10,
+    "rows": 17,
+    "value": 1312,
+    "page": 10,
+    "quote": "TOTAL CULTURAL COSTS 1.27 195 32 15 1,012 59 1,312"
+   },
+   {
+    "label": "TOTAL PRE-HARVEST COSTS",
+    "from": 27,
+    "rows": 2,
+    "value": 36,
+    "page": 10,
+    "quote": "TOTAL PRE-HARVEST COSTS 0.15 4 4 1 18 10 36"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 29,
+    "rows": 4,
+    "value": 175,
+    "page": 10,
+    "quote": "TOTAL HARVEST COSTS 1.17 92 48 25 10 0 175"
+   },
+   {
+    "label": "TOTAL POST-HARVEST COSTS",
+    "from": 33,
+    "rows": 3,
+    "value": 363,
+    "page": 10,
+    "quote": "TOTAL POST-HARVEST COSTS 0.40 24 10 10 19 300 363"
    }
   ]
  },
@@ -1871,6 +1918,113 @@
    "OCT"
   ],
   "spansTwoYears": true,
+  "byColumn": [
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 125,
+    "cash": 130,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "NOV",
+    "month": 10,
+    "operating": 5,
+    "cash": 10,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "DEC",
+    "month": 11,
+    "operating": 5,
+    "cash": 10,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 5,
+    "cash": 18,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 5,
+    "cash": 10,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 5,
+    "cash": 10,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 168,
+    "cash": 172,
+    "harvest": false,
+    "interest": 2
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 1143,
+    "cash": 1148,
+    "harvest": false,
+    "interest": 7
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 147,
+    "cash": 152,
+    "harvest": false,
+    "interest": 8
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 128,
+    "cash": 141,
+    "harvest": false,
+    "interest": 8
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 153,
+    "cash": 158,
+    "harvest": false,
+    "interest": 9
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 84,
+    "cash": 324,
+    "harvest": false,
+    "interest": 9
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 554,
+    "cash": 559,
+    "harvest": true,
+    "interest": 12
+   }
+  ],
+  "interestTotal": 58,
   "page": 14,
   "quote": "MONTHLY COSTS PER ACRE TO PRODUCE POTATOES-FRESH MARKET"
  },

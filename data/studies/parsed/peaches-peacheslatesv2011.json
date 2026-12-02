@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/67/04/6704c84a-02fa-45a4-8026-508bd019a35f/peacheslatesv2011.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/archived/commodities/peaches",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-30",
   "archived": true,
   "indexYear": 2011,
   "priceYear": {
@@ -64,7 +64,12 @@
    "page": 9,
    "quote": "The interest rate of 4.75% for investments is used to calculate capital recovery."
   },
-  "operatingInterestRatePct": null,
+  "operatingInterestRatePct": {
+   "value": 5.75,
+   "unit": "%",
+   "page": 7,
+   "quote": "Interest on operating capital is based on cash operating costs and is calculated monthly until harvest at a nominal rate of 5.75% per year."
+  },
   "laborMachineRate": {
    "value": 17.29,
    "unit": "$/hr",
@@ -572,6 +577,24 @@
     "materials": 58,
     "customRent": 0,
     "totalCost": 58
+   }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 0,
+    "rows": 23,
+    "value": 2521,
+    "page": 13,
+    "quote": "TOTAL CULTURAL COSTS 117.25 1,463 178 879 2 2,521"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 23,
+    "rows": 4,
+    "value": 1531,
+    "page": 13,
+    "quote": "TOTAL HARVEST COSTS 1.00 21 12 58 1,440 1,531"
    }
   ]
  },
@@ -1133,6 +1156,105 @@
    "DEC"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 246,
+    "cash": 259,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 396,
+    "cash": 415,
+    "harvest": false,
+    "interest": 3
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 127,
+    "cash": 226,
+    "harvest": false,
+    "interest": 4
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 101,
+    "cash": 114,
+    "harvest": false,
+    "interest": 4
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 210,
+    "cash": 224,
+    "harvest": false,
+    "interest": 5
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 916,
+    "cash": 932,
+    "harvest": false,
+    "interest": 9
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 211,
+    "cash": 225,
+    "harvest": false,
+    "interest": 10
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 1732,
+    "cash": 1746,
+    "harvest": true,
+    "interest": 19
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 13,
+    "cash": 112,
+    "harvest": false,
+    "interest": -1
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 13,
+    "cash": 27,
+    "harvest": false,
+    "interest": -1
+   },
+   {
+    "label": "NOV",
+    "month": 10,
+    "operating": 141,
+    "cash": 154,
+    "harvest": false,
+    "interest": -1
+   },
+   {
+    "label": "DEC",
+    "month": 11,
+    "operating": 0,
+    "cash": 9,
+    "harvest": false,
+    "interest": 0
+   }
+  ],
+  "interestTotal": 53,
   "page": 16,
   "quote": "MONTHLY CASH COSTS PER ACRE TO PRODUCE CLING PEACHES"
  },

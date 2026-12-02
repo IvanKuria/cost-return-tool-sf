@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/a6/b3/a6b35d9d-bd82-495c-86b1-1987dd6154ae/alfalfa_im_scott2012.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/archived/commodities/alfalfa",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-30",
   "archived": true,
   "indexYear": 2012,
   "priceYear": {
@@ -64,7 +64,12 @@
    "page": 7,
    "quote": "An interest rate of 4.75% is used to calculate capital recovery."
   },
-  "operatingInterestRatePct": null,
+  "operatingInterestRatePct": {
+   "value": 5.75,
+   "unit": "%",
+   "page": 6,
+   "quote": "Interest on operating capital is based on cash operating costs and is calculated monthly at a nominal rate of 5.75% per year until harvest, or until the hay is sold."
+  },
   "laborMachineRate": {
    "value": 17.81,
    "unit": "$/hr",
@@ -398,6 +403,24 @@
     "materials": 0,
     "customRent": 0,
     "totalCost": 8
+   }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 0,
+    "rows": 9,
+    "value": 381,
+    "page": 11,
+    "quote": "TOTAL CULTURAL COSTS 3.96 58 7 280 36 381"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 9,
+    "rows": 6,
+    "value": 100,
+    "page": 11,
+    "quote": "TOTAL HARVEST COSTS 1.78 38 62 0 0 100"
    }
   ]
  },
@@ -805,7 +828,120 @@
    "quote": "Machinery labor cost is approximately 20% higher than general labor prices, which accounts for the extra labor involved in equipment set up, moving, maintenance, work breaks, and field repair."
   }
  },
- "monthly": null,
+ "monthly": {
+  "basis": "per acre",
+  "cashCostsPerAcre": null,
+  "operatingPerAcre": [
+   0,
+   45,
+   164,
+   37,
+   24,
+   58,
+   79,
+   25,
+   59,
+   0,
+   0,
+   0
+  ],
+  "harvestMonths": [
+   false,
+   false,
+   false,
+   false,
+   false,
+   true,
+   true,
+   false,
+   true,
+   false,
+   false,
+   false
+  ],
+  "totalCheck": 492,
+  "checkedRow": "TOTAL OPERATING COSTS (TOTAL CASH COSTS row: months sum to 506 but the Total column says 583)",
+  "columns": [
+   "FEB",
+   "MAR",
+   "APR",
+   "MAY",
+   "JUN",
+   "JUL",
+   "AUG",
+   "SEP"
+  ],
+  "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 45,
+    "cash": 46,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 164,
+    "cash": 166,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 37,
+    "cash": 39,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 24,
+    "cash": 26,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 58,
+    "cash": 60,
+    "harvest": true,
+    "interest": 2
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 79,
+    "cash": 81,
+    "harvest": true,
+    "interest": 2
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 25,
+    "cash": 27,
+    "harvest": false,
+    "interest": 2
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 59,
+    "cash": 61,
+    "harvest": true,
+    "interest": 2
+   }
+  ],
+  "interestTotal": 11,
+  "page": 14,
+  "quote": "MONTHLY CASH COSTS PER ACRE TO PRODUCE ALFALFA"
+ },
  "establishment": {
   "table": {
    "title": "COSTS PER ACRE TO ESTABLISH ALFALFA",
@@ -1261,18 +1397,18 @@
    "insuranceRatePct",
    "propertyTaxRatePct",
    "machineLaborFactor",
+   "monthly",
    "establishment",
    "establishmentAccumulated",
    "establishmentAnnual"
   ],
   "fieldsMissing": [
-   "landRentPerAcre",
-   "monthly"
+   "landRentPerAcre"
   ],
   "warnings": [
    "Table 1 prints one combined fuel, lube and repairs column; it is stored under fuel with lubeRepairs null",
    "2 annual equipment blocks (establishment and production); using the last",
-   "monthly table not used: MONTHLY CASH COSTS PER ACRE TO PRODUCE ALFALFA: TOTAL CASH COSTS row: months sum to 506 but the Total column says 583"
+   "monthly table gives operating costs by month only; cash overhead is not spread by month in this study"
   ]
  }
 }

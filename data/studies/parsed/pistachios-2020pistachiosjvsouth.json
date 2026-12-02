@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/e4/bd/e4bd9353-25a1-4258-b5b1-42a203bc09ad/2020pistachiosjvsouth.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/current/commodities/pistachios",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-14",
   "archived": false,
   "indexYear": 2020,
   "priceYear": {
@@ -59,7 +59,12 @@
    "page": 18,
    "quote": "An interest rate of 5.5% is used to calculate capital recovery."
   },
-  "operatingInterestRatePct": null,
+  "operatingInterestRatePct": {
+   "value": 5.25,
+   "unit": "%",
+   "page": 15,
+   "quote": "Interest on operating capital is based on cash operating costs and is calculated monthly until harvest at a nominal rate of 5.25% per year."
+  },
   "laborMachineRate": {
    "value": 18,
    "unit": "$/hr",
@@ -633,6 +638,24 @@
     "customRent": 0,
     "totalCost": 84
    }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 0,
+    "rows": 29,
+    "value": 2747,
+    "page": 25,
+    "quote": "TOTAL CULTURAL COSTS 8.96 356 57 37 1,737 560 2,747"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 29,
+    "rows": 2,
+    "value": 404,
+    "page": 25,
+    "quote": "TOTAL HARVEST COSTS 0.00 0 0 0 84 320 404"
+   }
   ]
  },
  "equipment": [
@@ -1098,6 +1121,97 @@
    "NOV"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 581,
+    "cash": 753,
+    "harvest": false,
+    "interest": 2.53
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 104,
+    "cash": 113,
+    "harvest": false,
+    "interest": 2.97
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 106,
+    "cash": 122,
+    "harvest": false,
+    "interest": 3.42
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 154,
+    "cash": 170,
+    "harvest": false,
+    "interest": 4.07
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 338,
+    "cash": 354,
+    "harvest": false,
+    "interest": 5.53
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 438,
+    "cash": 454,
+    "harvest": false,
+    "interest": 7.41
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 452,
+    "cash": 624,
+    "harvest": false,
+    "interest": 9.35
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 362,
+    "cash": 378,
+    "harvest": false,
+    "interest": 10.89
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 581,
+    "cash": 687,
+    "harvest": true,
+    "interest": 13.37
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 67,
+    "cash": 83,
+    "harvest": false,
+    "interest": -0.42
+   },
+   {
+    "label": "NOV",
+    "month": 10,
+    "operating": 27,
+    "cash": 43,
+    "harvest": false,
+    "interest": -0.12
+   }
+  ],
+  "interestTotal": 59,
   "page": 29,
   "quote": "MONTHLY COSTS PER ACRE TO PRODUCE PISTACHIOS"
  },

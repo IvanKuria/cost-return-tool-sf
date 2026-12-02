@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/57/c4/57c4611c-f2bb-4bde-9b77-a343ca9f0a62/lemonvs10.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/archived/commodities/lemons",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-30",
   "archived": true,
   "indexYear": 2010,
   "priceYear": {
@@ -59,7 +59,12 @@
    "page": 10,
    "quote": "The interest rate of 4.75% used to calculate capital recovery cost is the suggested basic rate by a farm lending agency as of January 2010."
   },
-  "operatingInterestRatePct": null,
+  "operatingInterestRatePct": {
+   "value": 5.75,
+   "unit": "%",
+   "page": 9,
+   "quote": "Interest on operating capital is based on cash operating costs and is calculated monthly until harvest at a nominal rate of 5.75% per year."
+  },
   "laborMachineRate": {
    "value": 14.49,
    "unit": "$/hr",
@@ -486,6 +491,24 @@
     "customRent": 0,
     "totalCost": 53
    }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 0,
+    "rows": 19,
+    "value": 2204,
+    "page": 17,
+    "quote": "TOTAL CULTURAL COSTS 18.56 255 39 1,183 726 2,204"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 19,
+    "rows": 3,
+    "value": 8135,
+    "page": 17,
+    "quote": "TOTAL HARVEST COSTS 0.00 0 0 53 8,082 8,135"
+   }
   ]
  },
  "equipment": [
@@ -799,6 +822,105 @@
    "DEC"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 131,
+    "cash": 252,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 37,
+    "cash": 59,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 2841,
+    "cash": 2863,
+    "harvest": true,
+    "interest": 14
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 503,
+    "cash": 524,
+    "harvest": false,
+    "interest": 17
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 194,
+    "cash": 216,
+    "harvest": false,
+    "interest": 18
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 136,
+    "cash": 158,
+    "harvest": false,
+    "interest": 18
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 379,
+    "cash": 490,
+    "harvest": false,
+    "interest": 20
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 150,
+    "cash": 172,
+    "harvest": false,
+    "interest": 20
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 150,
+    "cash": 172,
+    "harvest": false,
+    "interest": 21
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 2947,
+    "cash": 2969,
+    "harvest": true,
+    "interest": 35
+   },
+   {
+    "label": "NOV",
+    "month": 10,
+    "operating": 227,
+    "cash": 249,
+    "harvest": false,
+    "interest": 36
+   },
+   {
+    "label": "DEC",
+    "month": 11,
+    "operating": 2893,
+    "cash": 2914,
+    "harvest": true,
+    "interest": 50
+   }
+  ],
+  "interestTotal": 250,
   "page": 20,
   "quote": "MONTHLY CASH COSTS PER ACRE TO PRODUCE LEMONS"
  },

@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/46/c7/46c712f3-8a8f-4db5-aef4-8b9ccea1a82a/grapeconctsvs04.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/archived/commodities/grapes–concentrate",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-30",
   "archived": true,
   "indexYear": 2004,
   "priceYear": null
@@ -59,7 +59,12 @@
    "page": 6,
    "quote": "The interest rate of 6.25% used to calculate capital recovery cost is the USDA-ERS’s ten- year average of California’s agricultural sector long-run rate of return to production assets from current income."
   },
-  "operatingInterestRatePct": null,
+  "operatingInterestRatePct": {
+   "value": 6.89,
+   "unit": "%",
+   "page": 5,
+   "quote": "Interest on operating capital is based on cash operating costs and is calculated monthly until harvest at a nominal rate of 6.89% per year."
+  },
   "laborMachineRate": {
    "value": 12.73,
    "unit": "$/hr",
@@ -449,6 +454,24 @@
     "materials": 0,
     "customRent": 345,
     "totalCost": 345
+   }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 0,
+    "rows": 18,
+    "value": 893,
+    "page": 9,
+    "quote": "TOTAL CULTURAL COSTS 35.01 436 83 374 0 893"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 18,
+    "rows": 1,
+    "value": 345,
+    "page": 9,
+    "quote": "TOTAL HARVEST COSTS 0.00 0 0 0 345 345"
    }
   ]
  },
@@ -889,11 +912,11 @@
    false,
    false,
    false,
+   true,
    false,
    false,
    false,
-   false,
-   true
+   false
   ],
   "totalCheck": 1671,
   "checkedRow": "TOTAL CASH COSTS",
@@ -912,6 +935,105 @@
    "DEC"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 229,
+    "cash": 326,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 86,
+    "cash": 109,
+    "harvest": false,
+    "interest": 2
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 25,
+    "cash": 48,
+    "harvest": false,
+    "interest": 2
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 105,
+    "cash": 128,
+    "harvest": false,
+    "interest": 3
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 107,
+    "cash": 129,
+    "harvest": false,
+    "interest": 3
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 137,
+    "cash": 160,
+    "harvest": false,
+    "interest": 4
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 128,
+    "cash": 219,
+    "harvest": false,
+    "interest": 5
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 396,
+    "cash": 418,
+    "harvest": true,
+    "interest": 7
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 32,
+    "cash": 55,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 6,
+    "cash": 27,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "NOV",
+    "month": 10,
+    "operating": 6,
+    "cash": 27,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "DEC",
+    "month": 11,
+    "operating": 6,
+    "cash": 27,
+    "harvest": false,
+    "interest": 0
+   }
+  ],
+  "interestTotal": 25,
   "page": 11,
   "quote": "MONTHLY CASH to PRODUCE GRAPES FOR CONCENTRATE – Thompson Seedless"
  },

@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/2024/05/10/2023Onions-Final.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/current/commodities/onions",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-14",
   "archived": false,
   "indexYear": 2023,
   "priceYear": {
@@ -907,6 +907,105 @@
    "Oct"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "Nov",
+    "month": 10,
+    "operating": 18,
+    "cash": 33.92,
+    "harvest": false,
+    "interest": null
+   },
+   {
+    "label": "Dec",
+    "month": 11,
+    "operating": 0,
+    "cash": 15.95,
+    "harvest": false,
+    "interest": null
+   },
+   {
+    "label": "Jan",
+    "month": 0,
+    "operating": 0,
+    "cash": 18.33,
+    "harvest": false,
+    "interest": null
+   },
+   {
+    "label": "Feb",
+    "month": 1,
+    "operating": 0,
+    "cash": 15.95,
+    "harvest": false,
+    "interest": null
+   },
+   {
+    "label": "Mar",
+    "month": 2,
+    "operating": 0,
+    "cash": 15.95,
+    "harvest": false,
+    "interest": null
+   },
+   {
+    "label": "Apr",
+    "month": 3,
+    "operating": 670,
+    "cash": 685.99,
+    "harvest": false,
+    "interest": null
+   },
+   {
+    "label": "May",
+    "month": 4,
+    "operating": 97,
+    "cash": 113.21,
+    "harvest": false,
+    "interest": null
+   },
+   {
+    "label": "Jun",
+    "month": 5,
+    "operating": 410,
+    "cash": 425.55,
+    "harvest": false,
+    "interest": null
+   },
+   {
+    "label": "Jul",
+    "month": 6,
+    "operating": 806,
+    "cash": 821.72,
+    "harvest": false,
+    "interest": null
+   },
+   {
+    "label": "Aug",
+    "month": 7,
+    "operating": 76,
+    "cash": 91.53,
+    "harvest": false,
+    "interest": null
+   },
+   {
+    "label": "Sept",
+    "month": 8,
+    "operating": 797,
+    "cash": 816.65,
+    "harvest": false,
+    "interest": null
+   },
+   {
+    "label": "Oct",
+    "month": 9,
+    "operating": 741,
+    "cash": 1306.62,
+    "harvest": true,
+    "interest": null
+   }
+  ],
+  "interestTotal": null,
   "page": 13,
   "quote": "MONTHLY COSTS PER ACRE TO PRODUCE ONIONS-DEHYDRATED"
  },

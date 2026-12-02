@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/c2/a9/c2a9d0ea-f089-48a9-a9b2-64ec58355b46/2016sorghumsilagesjvfinaldraftmar23.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/current/commodities/sorghum",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-14",
   "archived": false,
   "indexYear": 2016,
   "priceYear": null
@@ -390,6 +390,32 @@
     "materials": 0,
     "customRent": 0,
     "totalCost": 0
+   }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL PRE-PLANT COSTS",
+    "from": 0,
+    "rows": 4,
+    "value": 162,
+    "page": 8,
+    "quote": "TOTAL PRE-PLANT COSTS 0.38 13 9 7 133 0 162"
+   },
+   {
+    "label": "TOTAL PLANTING COSTS",
+    "from": 4,
+    "rows": 1,
+    "value": 57,
+    "page": 8,
+    "quote": "TOTAL PLANTING COSTS 0.00 0 0 0 32 25 57"
+   },
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 5,
+    "rows": 8,
+    "value": 518,
+    "page": 8,
+    "quote": "TOTAL CULTURAL COSTS 1.73 54 16 13 418 16 518"
    }
   ]
  },
@@ -784,6 +810,49 @@
    "SEP"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 225,
+    "cash": 240,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 274,
+    "cash": 290,
+    "harvest": false,
+    "interest": 2
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 140,
+    "cash": 155,
+    "harvest": false,
+    "interest": 2
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 101,
+    "cash": 117,
+    "harvest": false,
+    "interest": 3
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 7,
+    "cash": 274,
+    "harvest": false,
+    "interest": 3
+   }
+  ],
+  "interestTotal": 10,
   "page": 10,
   "quote": "MONTHLY COSTS PER ACRE TO PRODUCE SORGHUM SILAGE"
  },

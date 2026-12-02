@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/54/26/54269a47-2bdb-4a22-84dd-567556d934d4/olivetablesv2011.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/archived/commodities/olives",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-30",
   "archived": true,
   "indexYear": 2011,
   "priceYear": {
@@ -64,7 +64,12 @@
    "page": 9,
    "quote": "The interest rate of 5.75% is used to calculate capital recovery."
   },
-  "operatingInterestRatePct": null,
+  "operatingInterestRatePct": {
+   "value": 5.75,
+   "unit": "%",
+   "page": 7,
+   "quote": "Interest on operating capital is based on cash operating costs and is calculated monthly until harvest at a nominal rate of 5.75% per year."
+  },
   "laborMachineRate": {
    "value": 14.28,
    "unit": "$/hr",
@@ -405,6 +410,24 @@
     "materials": null,
     "customRent": 48,
     "totalCost": 48
+   }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 0,
+    "rows": 14,
+    "value": 1123,
+    "page": 12,
+    "quote": "TOTAL CULTURAL COSTS 26.10 331 117 620 55 1,123"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 14,
+    "rows": 2,
+    "value": 648,
+    "page": 12,
+    "quote": "TOTAL HARVEST COSTS 0.00 0 0 0 648 648"
    }
   ]
  },
@@ -784,6 +807,105 @@
    "DEC"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 2,
+    "cash": 115,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 2,
+    "cash": 22,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 61,
+    "cash": 84,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 240,
+    "cash": 263,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 147,
+    "cash": 171,
+    "harvest": false,
+    "interest": 2
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 120,
+    "cash": 144,
+    "harvest": false,
+    "interest": 3
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 126,
+    "cash": 225,
+    "harvest": false,
+    "interest": 3
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 125,
+    "cash": 148,
+    "harvest": false,
+    "interest": 4
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 138,
+    "cash": 161,
+    "harvest": false,
+    "interest": 5
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 748,
+    "cash": 771,
+    "harvest": true,
+    "interest": 8
+   },
+   {
+    "label": "NOV",
+    "month": 10,
+    "operating": 87,
+    "cash": 110,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "DEC",
+    "month": 11,
+    "operating": 2,
+    "cash": 22,
+    "harvest": false,
+    "interest": 0
+   }
+  ],
+  "interestTotal": 26,
   "page": 14,
   "quote": "MONTHLY PER ACRE CASH COSTS TO PRODUCE TABLE OLIVES"
  },

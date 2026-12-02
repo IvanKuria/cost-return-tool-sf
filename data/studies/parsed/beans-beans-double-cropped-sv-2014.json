@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/a2/fe/a2fec200-2ff7-4166-9ff9-59b47bb28a70/beans_double-cropped_sv_2014.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/current/commodities/beans",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-14",
   "archived": false,
   "indexYear": 2014,
   "priceYear": {
@@ -54,7 +54,12 @@
    "page": 6,
    "quote": "An interest rate of 4.75% is used to calculate capital recovery."
   },
-  "operatingInterestRatePct": null,
+  "operatingInterestRatePct": {
+   "value": 5.75,
+   "unit": "%",
+   "page": 5,
+   "quote": "Interest on operating capital is based on cash operating costs and is calculated monthly until harvest at a nominal rate of 5.75% per year."
+  },
   "laborMachineRate": {
    "value": 17,
    "unit": "$/hr",
@@ -476,6 +481,48 @@
     "materials": 8,
     "customRent": 0,
     "totalCost": 8
+   }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL PRE-PLANT COSTS",
+    "from": 0,
+    "rows": 7,
+    "value": 159,
+    "page": 9,
+    "quote": "TOTAL PRE-PLANT COSTS 0.95 26 43 17 74 0 159"
+   },
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 7,
+    "rows": 8,
+    "value": 408,
+    "page": 9,
+    "quote": "TOTAL CULTURAL COSTS 1.20 54 31 12 300 12 408"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 15,
+    "rows": 4,
+    "value": 293,
+    "page": 9,
+    "quote": "TOTAL HARVEST COSTS 0.00 0 0 0 173 121 293"
+   },
+   {
+    "label": "TOTAL POST-HARVEST COSTS",
+    "from": 19,
+    "rows": 1,
+    "value": 131,
+    "page": 9,
+    "quote": "TOTAL POST-HARVEST COSTS 0.00 0 0 0 0 131 131"
+   },
+   {
+    "label": "TOTAL ASSESSMENT COSTS",
+    "from": 20,
+    "rows": 1,
+    "value": 8,
+    "page": 9,
+    "quote": "TOTAL ASSESSMENT COSTS 0.00 0 0 0 8 0 8"
    }
   ]
  },
@@ -1249,6 +1296,49 @@
    "OCT"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 345,
+    "cash": 350,
+    "harvest": false,
+    "interest": 2
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 90,
+    "cash": 96,
+    "harvest": false,
+    "interest": 2
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 90,
+    "cash": 95,
+    "harvest": false,
+    "interest": 2
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 345,
+    "cash": 349,
+    "harvest": true,
+    "interest": 4
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 144,
+    "cash": 184,
+    "harvest": false,
+    "interest": 5
+   }
+  ],
+  "interestTotal": 15,
   "page": 13,
   "quote": "MONTHLY COSTS PER ACRE TO PRODUCE BEANS (DOUBLE CROP)"
  },

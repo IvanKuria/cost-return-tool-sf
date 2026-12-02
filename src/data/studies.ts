@@ -6,6 +6,9 @@ import bundle from './studies.generated.json';
 import studyIndex from './studies/index.json';
 import type { Cited, EquipmentRow, HourlyEquipmentRow, ParsedStudy } from './studySchema';
 import type { Citation, CropOperation, Establishment } from '../lib/types';
+import type { InterestPlan, Season } from '../lib/seasonInterest';
+import { studyInterestPlan, unpackPlan, type PackedPlan } from '../lib/studyInterest';
+import { INSURANCE_RATE_STUDY } from '../lib/rates';
 
 interface Bundle {
   generatedAt: string;
@@ -99,6 +102,8 @@ export interface CropDefaults {
   establishment: Establishment | null;
   costMonths: number[] | null;
   revenueMonths: number[] | null;
+  season: Season | null; // the monthly table's columns in printed order, for interest on operating capital
+  studyInterest: InterestPlan['scaled']; // when month by month does not reproduce the study: its printed interest, to scale
   citations: { yieldPerAcre?: Citation; price?: Citation; operatingCostPerAcre?: Citation; months?: Citation; plantingsPerYear?: Citation; establishment?: Citation };
 }
 
@@ -185,12 +190,24 @@ export function cropDefaultsFromStudy(s: ParsedStudy): CropDefaults {
   let establishment: Establishment | null = null;
   const e = s.establishment;
   if (e?.accumulatedNetCost && e.productionYears) {
-    establishment = { accumulatedNetCostPerAcre: e.accumulatedNetCost.value, productionYears: e.productionYears.value, removalCostPerAcre: 0 };
+    // Where the study's printed yearly charge is reproduced by a cost and years the parser verified (establishmentSummary:
+    // the accumulated cost of the column the study amortizes, the years of its investment row), those are the ones it
+    // charged with: the 2019 SJV wine grape studies recover 20,645 over the 25 years of their investment row (page 22)
+    // while the text's production years are 22; the 2009 timothy study amortizes its 621 total cash costs (page 10).
+    const sum = s.establishmentSummary, cr = sum?.capitalRecovery;
+    const verified = cr?.reproduces && sum?.total && cr.years ? { cost: sum.total, years: cr.years } : null;
+    const cost = verified?.cost ?? e.accumulatedNetCost, years = verified?.years ?? e.productionYears;
+    establishment = { accumulatedNetCostPerAcre: cost.value, productionYears: years.value, removalCostPerAcre: 0 };
     const printed = e.annualCharge ? ` The study prints the resulting yearly charge as $${e.annualCharge.value} per acre.` : '';
     const method = e.method ? ` ${e.method.quote}` : '';
-    cit.establishment = cite(s, e.accumulatedNetCost.page, `${e.accumulatedNetCost.quote} Recovered over ${e.productionYears.value} production years (${e.productionYears.quote}) with salvage zero.${printed}${method}`, 'Establishment cost per acre and production years', e.accumulatedNetCost.value);
+    cit.establishment = cite(s, cost.page, `${cost.quote} Recovered over ${years.value} production years (${years.quote}) with salvage zero.${printed}${method}`, 'Establishment cost per acre and production years', cost.value);
   }
-  return { yieldPerAcre, unit, price, plantingsPerYear, operatingCostPerAcre, establishment, costMonths, revenueMonths, citations: cit };
+  // Interest on operating capital the way the Cost Study Repricer charges it (seasonInterest.ts interestPlan): month by month
+  // over the study's season when that reproduces its printed interest, else the printed interest scaled.
+  // The bundle carries the plan worked out at build time (its monthly columns are not shipped); a full parsed study works it out.
+  const packed = (s as { interestPlan?: PackedPlan }).interestPlan;
+  const plan = packed !== undefined ? unpackPlan(packed, s.monthly) : studyInterestPlan(s);
+  return { yieldPerAcre, unit, price, plantingsPerYear, operatingCostPerAcre, establishment, costMonths, revenueMonths, season: plan.season, studyInterest: plan.scaled, citations: cit };
 }
 
 /**
@@ -400,7 +417,8 @@ export function studyHoursFromRepairsCitation(c: Citation | undefined): number |
 
 export interface MethodItem { key: 'capitalRecovery' | 'salvage' | 'insurance' | 'propertyTax' | 'interest' | 'allocation'; quote: string; page: number; citation: Citation }
 
-/** The formulas the engine uses, quoted from the 2015 organic spinach study, the reference study for this tool. */
+/** The formulas the engine uses, quoted from the 2015 organic spinach study, the reference study for this tool; the
+ *  property insurance rate from the most recent studies (rates.ts). */
 export function methodFromStudies(): MethodItem[] {
   const s = studyById('spinach-2015-organicspinach-finaldraftjan29') ?? STUDIES.find(x => x.method.capitalRecoveryFormula);
   if (!s) return [];
@@ -408,7 +426,10 @@ export function methodFromStudies(): MethodItem[] {
   const m = s.method;
   if (m.capitalRecoveryFormula) out.push({ key: 'capitalRecovery', quote: m.capitalRecoveryFormula.quote, page: m.capitalRecoveryFormula.page, citation: cite(s, m.capitalRecoveryFormula.page, m.capitalRecoveryFormula.quote, 'Capital recovery formula', null) });
   if (m.salvageMethod) out.push({ key: 'salvage', quote: m.salvageMethod.quote, page: m.salvageMethod.page, citation: cite(s, m.salvageMethod.page, m.salvageMethod.quote, 'Salvage value', null) });
-  if (m.insuranceRatePct) out.push({ key: 'insurance', quote: m.insuranceRatePct.quote, page: m.insuranceRatePct.page, citation: citeCited(s, m.insuranceRatePct, 'Property insurance rate') });
+  // Property insurance: the rate the most recent studies state (rates.ts), not the 2015 spinach study's 0.843 percent.
+  const ins = studyById(INSURANCE_RATE_STUDY);
+  const insRate = ins?.method.insuranceRatePct ?? m.insuranceRatePct;
+  if (insRate) out.push({ key: 'insurance', quote: insRate.quote, page: insRate.page, citation: citeCited(ins?.method.insuranceRatePct ? ins : s, insRate, 'Property insurance rate') });
   if (m.propertyTaxRatePct) out.push({ key: 'propertyTax', quote: m.propertyTaxRatePct.quote, page: m.propertyTaxRatePct.page, citation: citeCited(s, m.propertyTaxRatePct, 'Property tax rate') });
   if (s.assumptions.interestRatePct) out.push({ key: 'interest', quote: s.assumptions.interestRatePct.quote, page: s.assumptions.interestRatePct.page, citation: citeCited(s, s.assumptions.interestRatePct, 'Interest rate for capital recovery') });
   if (s.assumptions.cropsPerAcrePerYear) out.push({ key: 'allocation', quote: s.assumptions.cropsPerAcrePerYear.quote, page: s.assumptions.cropsPerAcrePerYear.page, citation: citeCited(s, s.assumptions.cropsPerAcrePerYear, 'How overhead is shared between crops') });

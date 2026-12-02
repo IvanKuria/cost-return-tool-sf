@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/df/68/df68d252-a08d-49d1-8eb6-965637c0b615/wine-grape-sn-2015.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/current/commodities/grapes–wine",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-14",
   "archived": false,
   "indexYear": 2015,
   "priceYear": {
@@ -59,7 +59,12 @@
    "page": 13,
    "quote": "An interest rate of 4.75% is used to calculate capital recovery."
   },
-  "operatingInterestRatePct": null,
+  "operatingInterestRatePct": {
+   "value": 5.75,
+   "unit": "%",
+   "page": 11,
+   "quote": "Interest on operating capital is based on cash operating costs and is calculated monthly until harvest at a nominal rate of 5.75% per year."
+  },
   "laborMachineRate": {
    "value": 14.1,
    "unit": "$/hr",
@@ -326,6 +331,81 @@
    "SEP"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 309,
+    "cash": 316,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 115,
+    "cash": 338,
+    "harvest": false,
+    "interest": 2
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 206,
+    "cash": 212,
+    "harvest": false,
+    "interest": 3
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 86,
+    "cash": 92,
+    "harvest": false,
+    "interest": 3
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 756,
+    "cash": 763,
+    "harvest": false,
+    "interest": 7
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 504,
+    "cash": 511,
+    "harvest": false,
+    "interest": 9
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 342,
+    "cash": 544,
+    "harvest": false,
+    "interest": 11
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 1078,
+    "cash": 1084,
+    "harvest": false,
+    "interest": 16
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 1095,
+    "cash": 1252,
+    "harvest": true,
+    "interest": 21
+   }
+  ],
+  "interestTotal": 74,
   "page": 22,
   "quote": "MONTHLY COSTS PER ACRE TO PRODUCE WINE GRAPES"
  },

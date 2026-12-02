@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/61/f3/61f39345-0ee2-43cf-872b-755fee442f54/cucurbitmovs05.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/archived/commodities/cucurbits",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-30",
   "archived": true,
   "indexYear": 2005,
   "priceYear": {
@@ -54,7 +54,12 @@
    "page": 6,
    "quote": "The interest rate of 6.01% used to calculate capital recovery cost is the USDA-ERS’s ten- year average of California’s agricultural sector long-run rate of return to production assets from current income."
   },
-  "operatingInterestRatePct": null,
+  "operatingInterestRatePct": {
+   "value": 7.65,
+   "unit": "%",
+   "page": 5,
+   "quote": "Interest on operating capital is based on cash operating costs and is calculated monthly until harvest at a nominal rate of 7.65% per year."
+  },
   "laborMachineRate": {
    "value": 12.42,
    "unit": "$/hr",
@@ -414,6 +419,24 @@
     "customRent": 0,
     "totalCost": 494
    }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 0,
+    "rows": 14,
+    "value": 3655,
+    "page": 8,
+    "quote": "TOTAL CULTURAL COSTS 109.13 1,795 67 1,686 107 3,655"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 14,
+    "rows": 2,
+    "value": 6529,
+    "page": 8,
+    "quote": "TOTAL HARVEST COSTS 518.00 4,928 226 1,375 0 6,529"
+   }
   ]
  },
  "equipment": [
@@ -666,6 +689,105 @@
    "DEC"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 216,
+    "cash": 237,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 212,
+    "cash": 213,
+    "harvest": false,
+    "interest": 3
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 1834,
+    "cash": 1877,
+    "harvest": false,
+    "interest": 14
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 77,
+    "cash": 79,
+    "harvest": false,
+    "interest": 15
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 118,
+    "cash": 120,
+    "harvest": false,
+    "interest": 15
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 824,
+    "cash": 825,
+    "harvest": true,
+    "interest": 20
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 1582,
+    "cash": 1584,
+    "harvest": true,
+    "interest": 30
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 1684,
+    "cash": 1686,
+    "harvest": true,
+    "interest": 41
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 1572,
+    "cash": 1573,
+    "harvest": true,
+    "interest": 51
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 1538,
+    "cash": 1540,
+    "harvest": true,
+    "interest": 60
+   },
+   {
+    "label": "NOV",
+    "month": 10,
+    "operating": 773,
+    "cash": 775,
+    "harvest": false,
+    "interest": -5
+   },
+   {
+    "label": "DEC",
+    "month": 11,
+    "operating": 0,
+    "cash": 301,
+    "harvest": false,
+    "interest": 0
+   }
+  ],
+  "interestTotal": 245,
   "page": 10,
   "quote": "MONTHLY CASH COST PER ACRE TO PRODUCE CUCURBITS - MOQUA / OPO"
  },

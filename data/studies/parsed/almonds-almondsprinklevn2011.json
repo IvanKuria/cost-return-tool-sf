@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/0b/a3/0ba3e804-7e05-4d7d-8c6b-8412190b45c3/almondsprinklevn2011.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/archived/commodities/almonds",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-30",
   "archived": true,
   "indexYear": 2011,
   "priceYear": {
@@ -64,7 +64,12 @@
    "page": 9,
    "quote": "The interest rate of 5.75% is used to calculate capital recovery."
   },
-  "operatingInterestRatePct": null,
+  "operatingInterestRatePct": {
+   "value": 5.75,
+   "unit": "%",
+   "page": 8,
+   "quote": "Interest on operating capital is based on cash operating costs and is calculated monthly until harvest at a nominal rate of 5.75% per year."
+  },
   "laborMachineRate": {
    "value": 12,
    "unit": "$/hr",
@@ -613,6 +618,24 @@
     "customRent": 100,
     "totalCost": 100
    }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 0,
+    "rows": 25,
+    "value": 1782,
+    "page": 14,
+    "quote": "TOTAL CULTURAL COSTS 28.73 386 105 821 471 1,782"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 25,
+    "rows": 5,
+    "value": 345,
+    "page": 14,
+    "quote": "TOTAL HARVEST COSTS 0.25 3 0 0 343 345"
+   }
   ]
  },
  "equipment": [
@@ -1042,6 +1065,105 @@
    "DEC"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 10,
+    "cash": 148,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 331,
+    "cash": 350,
+    "harvest": false,
+    "interest": 2
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 124,
+    "cash": 138,
+    "harvest": false,
+    "interest": 2
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 109,
+    "cash": 132,
+    "harvest": false,
+    "interest": 2
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 138,
+    "cash": 152,
+    "harvest": false,
+    "interest": 3
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 80,
+    "cash": 94,
+    "harvest": false,
+    "interest": 4
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 171,
+    "cash": 302,
+    "harvest": false,
+    "interest": 5
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 125,
+    "cash": 138,
+    "harvest": false,
+    "interest": 5
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 391,
+    "cash": 404,
+    "harvest": true,
+    "interest": 7
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 204,
+    "cash": 218,
+    "harvest": false,
+    "interest": -3
+   },
+   {
+    "label": "NOV",
+    "month": 10,
+    "operating": 292,
+    "cash": 305,
+    "harvest": false,
+    "interest": -2
+   },
+   {
+    "label": "DEC",
+    "month": 11,
+    "operating": 175,
+    "cash": 188,
+    "harvest": false,
+    "interest": -1
+   }
+  ],
+  "interestTotal": 24,
   "page": 17,
   "quote": "MONTHLY PER ACRE CASH COSTS - ALMONDS"
  },

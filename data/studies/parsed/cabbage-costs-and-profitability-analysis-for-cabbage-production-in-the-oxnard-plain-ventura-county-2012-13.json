@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/b0/fa/b0fa617f-329f-4993-b3e3-0aaf055238f6/costs-and-profitability-analysis-for-cabbage-production-in-the-oxnard-plain-ventura-county-2012-13.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/archived/commodities/cabbage",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-30",
   "archived": true,
   "indexYear": 2013,
   "priceYear": {
@@ -59,7 +59,12 @@
    "page": 8,
    "quote": "The interest we used to calculate ownership cost is 4.75%, which is California’s long-term rate of return on agricultural production assets from current income."
   },
-  "operatingInterestRatePct": null,
+  "operatingInterestRatePct": {
+   "value": 5.75,
+   "unit": "%",
+   "page": 11,
+   "quote": "Interest on Operating Capital @ 5.75% 53.43"
+  },
   "laborMachineRate": null,
   "laborNonMachineRate": null,
   "laborOverheadPct": null,
@@ -549,6 +554,40 @@
     "customRent": 11.81,
     "totalCost": 11.81
    }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL Land Prep COSTS",
+    "from": 0,
+    "rows": 11,
+    "value": 848,
+    "page": 11,
+    "quote": "TOTAL Land Prep COSTS 2.83 52 229 73 332 163 848"
+   },
+   {
+    "label": "TOTAL Transplant COSTS",
+    "from": 11,
+    "rows": 3,
+    "value": 687,
+    "page": 11,
+    "quote": "TOTAL Transplant COSTS 0.42 6 3 1 342 335 687"
+   },
+   {
+    "label": "TOTAL Growing COSTS",
+    "from": 14,
+    "rows": 11,
+    "value": 1008,
+    "page": 11,
+    "quote": "TOTAL Growing COSTS 5.04 75 18 10 435 469 1,008"
+   },
+   {
+    "label": "TOTAL Harvesting and Marketing COSTS",
+    "from": 25,
+    "rows": 2,
+    "value": 4200,
+    "page": 11,
+    "quote": "TOTAL Harvesting and Marketing COSTS 0 0 0 0 0 4,200 4,200"
+   }
   ]
  },
  "equipment": [],
@@ -625,6 +664,41 @@
    "OCT"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 869,
+    "cash": 1169,
+    "harvest": false,
+    "interest": 6.83
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 1133,
+    "cash": 1584,
+    "harvest": false,
+    "interest": 8.9
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 354,
+    "cash": 645,
+    "harvest": false,
+    "interest": 2.78
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 4441,
+    "cash": 4733,
+    "harvest": true,
+    "interest": 34.91
+   }
+  ],
+  "interestTotal": 53.43,
   "page": 13,
   "quote": "Monthly Cash Costs per Acre to Produce Cabbage in Ventura County, 2012/2013"
  },
@@ -675,6 +749,7 @@
    "establishmentAnnual"
   ],
   "warnings": [
+   "operating interest rate read from the costs table interest row; the text states none",
    "no whole-farm equipment table"
   ]
  }

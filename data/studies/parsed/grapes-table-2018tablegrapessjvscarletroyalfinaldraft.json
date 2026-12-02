@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/a0/49/a049aa0b-6c15-4f16-b8d1-6f971a003d78/2018tablegrapessjvscarletroyalfinaldraft.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/current/commodities/grapes–table",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-14",
   "archived": false,
   "indexYear": 2018,
   "priceYear": {
@@ -59,7 +59,12 @@
    "page": 11,
    "quote": "An interest rate of 5.5 percent is used to calculate capital recovery."
   },
-  "operatingInterestRatePct": null,
+  "operatingInterestRatePct": {
+   "value": 5,
+   "unit": "%",
+   "page": 16,
+   "quote": "Interest on Operating Capital at 5.0% 210"
+  },
   "laborMachineRate": null,
   "laborNonMachineRate": null,
   "laborOverheadPct": null,
@@ -660,6 +665,24 @@
     "materials": 351,
     "customRent": 0,
     "totalCost": 351
+   }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 0,
+    "rows": 30,
+    "value": 8015,
+    "page": 16,
+    "quote": "TOTAL CULTURAL COSTS 11.57 6,287 109 63 1,513 44 8,015"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 30,
+    "rows": 5,
+    "value": 13578,
+    "page": 16,
+    "quote": "TOTAL HARVEST COSTS 2.83 6,664 37 30 4,111 2,736 13,578"
    }
   ]
  },
@@ -1273,6 +1296,89 @@
    "OCT"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 2063,
+    "cash": 2125,
+    "harvest": false,
+    "interest": 9
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 59,
+    "cash": 291,
+    "harvest": false,
+    "interest": 9
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 79,
+    "cash": 141,
+    "harvest": false,
+    "interest": 9
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 1898,
+    "cash": 1960,
+    "harvest": false,
+    "interest": 17
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 281,
+    "cash": 343,
+    "harvest": false,
+    "interest": 18
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 3038,
+    "cash": 3100,
+    "harvest": false,
+    "interest": 31
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 296,
+    "cash": 528,
+    "harvest": false,
+    "interest": 32
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 13824,
+    "cash": 13886,
+    "harvest": true,
+    "interest": 89
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 69,
+    "cash": 137,
+    "harvest": false,
+    "interest": -1
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 198,
+    "cash": 260,
+    "harvest": false,
+    "interest": -1
+   }
+  ],
+  "interestTotal": 210,
   "page": 20,
   "quote": "MONTHLY COSTS PER ACRE TO PRODUCE TABLE GRAPES-Scarlet Royal"
  },
@@ -2434,6 +2540,7 @@
    "establishmentAccumulated"
   ],
   "warnings": [
+   "operating interest rate read from the costs table interest row; the text states none",
    "establishment table: NET CASH COSTS/ACRE FOR THE YEAR column 2nd prints 9.278 with a period for the thousands comma; read as 9278 (page 15)",
    "establishment table: NET COST/ACRE FOR THE YEAR column 2nd prints 10.711 with a period for the thousands comma; read as 10711 (page 15)",
    "establishment year 2: running net 6164.278 differs from printed accumulated 15433"

@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/pub/2023/11/30/2023moderntableolivedraft11302023.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/current/commodities/olives",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-14",
   "archived": false,
   "indexYear": 2023,
   "priceYear": null
@@ -426,6 +426,24 @@
     "customRent": 140,
     "totalCost": 140
    }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 0,
+    "rows": 14,
+    "value": 2085,
+    "page": 14,
+    "quote": "TOTAL CULTURAL COSTS 8.01 360 81 33 1,026 585 2,085"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 14,
+    "rows": 2,
+    "value": 1940,
+    "page": 14,
+    "quote": "TOTAL HARVEST COSTS 0.00 0 0 0 0 1,940 1,940"
+   }
   ]
  },
  "equipment": [
@@ -789,7 +807,120 @@
    "quote": "Labor for operations involving machinery are 20 percent higher than the operation time given in Table 1 to account for the extra labor involved in equipment set up, moving, maintenance, work breaks, and field repair."
   }
  },
- "monthly": null,
+ "monthly": {
+  "basis": "per acre",
+  "cashCostsPerAcre": null,
+  "operatingPerAcre": [
+   0,
+   0,
+   0,
+   346,
+   193,
+   712,
+   187,
+   243,
+   164,
+   2080,
+   176,
+   0
+  ],
+  "harvestMonths": [
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   true,
+   false,
+   false
+  ],
+  "totalCheck": 4101,
+  "checkedRow": "TOTAL OPERATING COSTS (TOTAL CASH COSTS row: months sum to 4787 but the Total column says 4941)",
+  "columns": [
+   "APR",
+   "MAY",
+   "JUN",
+   "JUL",
+   "AUG",
+   "SEP",
+   "OCT",
+   "NOV"
+  ],
+  "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 346,
+    "cash": 392,
+    "harvest": false,
+    "interest": 2
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 193,
+    "cash": 239,
+    "harvest": false,
+    "interest": 4
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 712,
+    "cash": 757,
+    "harvest": false,
+    "interest": 9
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 187,
+    "cash": 387,
+    "harvest": false,
+    "interest": 10
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 243,
+    "cash": 289,
+    "harvest": false,
+    "interest": 12
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 164,
+    "cash": 376,
+    "harvest": false,
+    "interest": 13
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 2080,
+    "cash": 2125,
+    "harvest": true,
+    "interest": 27
+   },
+   {
+    "label": "NOV",
+    "month": 10,
+    "operating": 176,
+    "cash": 222,
+    "harvest": false,
+    "interest": -1
+   }
+  ],
+  "interestTotal": 75,
+  "page": 16,
+  "quote": "MONTHLY CASH COSTS – TABLE OLIVES"
+ },
  "establishment": {
   "table": {
    "title": "COSTS PER ACRE TO ESTABLISH A MODERN TABLE OLIVE ORCHARD",
@@ -2013,17 +2144,17 @@
    "insuranceRatePct",
    "propertyTaxRatePct",
    "machineLaborFactor",
+   "monthly",
    "establishment",
    "establishmentAccumulated",
    "establishmentAnnual"
   ],
   "fieldsMissing": [
    "laborOverheadPct",
-   "landRentPerAcre",
-   "monthly"
+   "landRentPerAcre"
   ],
   "warnings": [
-   "monthly table not used: MONTHLY CASH COSTS – TABLE OLIVES: TOTAL CASH COSTS row: months sum to 4787 but the Total column says 4941"
+   "monthly table gives operating costs by month only; cash overhead is not spread by month in this study"
   ]
  }
 }

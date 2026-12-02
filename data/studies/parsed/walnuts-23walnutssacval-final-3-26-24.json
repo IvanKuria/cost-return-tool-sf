@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/2024/03/27/23WalnutsSacVal-Final-3.26.24.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/current/commodities/walnuts",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-14",
   "archived": false,
   "indexYear": 2023,
   "priceYear": {
@@ -529,6 +529,24 @@
     "customRent": 0,
     "totalCost": 60
    }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 0,
+    "rows": 21,
+    "value": 1601,
+    "page": 15,
+    "quote": "TOTAL CULTURAL COSTS 1.31 152 13 4 923 509 1,601"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 21,
+    "rows": 2,
+    "value": 1260,
+    "page": 15,
+    "quote": "TOTAL HARVEST COSTS 0.00 0 0 0 60 1,200 1,260"
+   }
   ]
  },
  "equipment": [
@@ -883,6 +901,105 @@
    "DEC"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 32,
+    "cash": 59,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 55,
+    "cash": 308,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 51,
+    "cash": 104,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 26,
+    "cash": 53,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 275,
+    "cash": 302,
+    "harvest": false,
+    "interest": 3
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 228,
+    "cash": 481,
+    "harvest": false,
+    "interest": 5
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 291,
+    "cash": 318,
+    "harvest": false,
+    "interest": 7
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 279,
+    "cash": 306,
+    "harvest": false,
+    "interest": 9
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 137,
+    "cash": 164,
+    "harvest": false,
+    "interest": 9
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 1323,
+    "cash": 1350,
+    "harvest": true,
+    "interest": 19
+   },
+   {
+    "label": "NOV",
+    "month": 10,
+    "operating": 89,
+    "cash": 116,
+    "harvest": false,
+    "interest": -2
+   },
+   {
+    "label": "DEC",
+    "month": 11,
+    "operating": 129,
+    "cash": 156,
+    "harvest": false,
+    "interest": -1
+   }
+  ],
+  "interestTotal": 52,
   "page": 19,
   "quote": "MONTHLY COSTS PER ACRE TO PRODUCE WALNUTS"
  },

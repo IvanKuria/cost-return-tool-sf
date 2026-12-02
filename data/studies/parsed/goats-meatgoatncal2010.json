@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/6f/e7/6fe73e77-bc05-4fb1-b9dd-4d7cd3055a61/meatgoatncal2010.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/archived/commodities/goats",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-30",
   "archived": true,
   "indexYear": 2010,
   "priceYear": null
@@ -127,6 +127,105 @@
    "Dec"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "Jan",
+    "month": 0,
+    "operating": 1791,
+    "cash": null,
+    "harvest": false,
+    "interest": null
+   },
+   {
+    "label": "Feb",
+    "month": 1,
+    "operating": 1717,
+    "cash": null,
+    "harvest": false,
+    "interest": null
+   },
+   {
+    "label": "Mar",
+    "month": 2,
+    "operating": 1078,
+    "cash": null,
+    "harvest": false,
+    "interest": null
+   },
+   {
+    "label": "Apr",
+    "month": 3,
+    "operating": 1220,
+    "cash": null,
+    "harvest": false,
+    "interest": null
+   },
+   {
+    "label": "May",
+    "month": 4,
+    "operating": 1209,
+    "cash": null,
+    "harvest": false,
+    "interest": null
+   },
+   {
+    "label": "Jun",
+    "month": 5,
+    "operating": 1149,
+    "cash": null,
+    "harvest": false,
+    "interest": null
+   },
+   {
+    "label": "Jul",
+    "month": 6,
+    "operating": 1706,
+    "cash": null,
+    "harvest": false,
+    "interest": null
+   },
+   {
+    "label": "Aug",
+    "month": 7,
+    "operating": 2330,
+    "cash": null,
+    "harvest": false,
+    "interest": null
+   },
+   {
+    "label": "Sep",
+    "month": 8,
+    "operating": 756,
+    "cash": null,
+    "harvest": false,
+    "interest": null
+   },
+   {
+    "label": "Oct",
+    "month": 9,
+    "operating": 761,
+    "cash": null,
+    "harvest": false,
+    "interest": null
+   },
+   {
+    "label": "Nov",
+    "month": 10,
+    "operating": 773,
+    "cash": null,
+    "harvest": false,
+    "interest": null
+   },
+   {
+    "label": "Dec",
+    "month": 11,
+    "operating": 971,
+    "cash": null,
+    "harvest": false,
+    "interest": null
+   }
+  ],
+  "interestTotal": null,
   "page": 12,
   "quote": "monthly table without a heading"
  },

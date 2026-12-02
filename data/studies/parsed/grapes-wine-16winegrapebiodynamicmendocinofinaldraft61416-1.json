@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/62/3a/623a8e4d-ba4c-4c7b-9f13-389e17fd1928/16winegrapebiodynamicmendocinofinaldraft61416-1.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/current/commodities/grapes–wine",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-14",
   "archived": false,
   "indexYear": 2016,
   "priceYear": {
@@ -697,6 +697,24 @@
     "materials": 0,
     "customRent": 690,
     "totalCost": 802
+   }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 0,
+    "rows": 35,
+    "value": 2316,
+    "page": 16,
+    "quote": "TOTAL CULTURAL COSTS 10.04 1,886 70 42 208 110 2,316"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 35,
+    "rows": 1,
+    "value": 802,
+    "page": 16,
+    "quote": "TOTAL HARVEST COSTS 3.00 85 21 5 0 690 802"
    }
   ]
  },
@@ -1416,6 +1434,97 @@
    "NOV"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 53,
+    "cash": null,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 330,
+    "cash": null,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 228,
+    "cash": null,
+    "harvest": false,
+    "interest": 2
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 357,
+    "cash": null,
+    "harvest": false,
+    "interest": 3
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 129,
+    "cash": null,
+    "harvest": false,
+    "interest": 4
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 510,
+    "cash": null,
+    "harvest": false,
+    "interest": 6
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 387,
+    "cash": null,
+    "harvest": false,
+    "interest": 7
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 76,
+    "cash": null,
+    "harvest": false,
+    "interest": 7
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 867,
+    "cash": null,
+    "harvest": true,
+    "interest": 10
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 126,
+    "cash": null,
+    "harvest": false,
+    "interest": -1
+   },
+   {
+    "label": "NOV",
+    "month": 10,
+    "operating": 93,
+    "cash": null,
+    "harvest": false,
+    "interest": 0
+   }
+  ],
+  "interestTotal": 40,
   "page": 23,
   "quote": "MONTHLY COSTS PER ACRE TO PRODUCE WINE GRAPES-WHITE VARIETY"
  },

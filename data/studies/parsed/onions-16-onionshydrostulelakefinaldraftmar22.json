@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/a7/1e/a71ed327-7d6c-4ae5-92a2-52854cb4195c/16_onionshydrostulelakefinaldraftmar22.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/archived/commodities/onions",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-30",
   "archived": true,
   "indexYear": 2016,
   "priceYear": {
@@ -703,6 +703,48 @@
     "materials": 8,
     "customRent": 0,
     "totalCost": 8
+   }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL PRE-PLANT COSTS",
+    "from": 0,
+    "rows": 9,
+    "value": 343,
+    "page": 9,
+    "quote": "TOTAL PRE-PLANT COSTS 1.55 58 40 23 222 0 343"
+   },
+   {
+    "label": "TOTAL PLANT COSTS",
+    "from": 9,
+    "rows": 1,
+    "value": 98,
+    "page": 9,
+    "quote": "TOTAL PLANT COSTS 0.24 8 9 8 74 0 98"
+   },
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 10,
+    "rows": 17,
+    "value": 1679,
+    "page": 9,
+    "quote": "TOTAL CULTURAL COSTS 2.26 659 18 10 917 75 1,679"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 27,
+    "rows": 6,
+    "value": 441,
+    "page": 9,
+    "quote": "TOTAL HARVEST COSTS 2.54 203 69 29 0 140 441"
+   },
+   {
+    "label": "TOTAL ASSESSMENT COSTS",
+    "from": 33,
+    "rows": 2,
+    "value": 13,
+    "page": 9,
+    "quote": "TOTAL ASSESSMENT COSTS 0.00 0 0 0 13 0 13"
    }
   ]
  },
@@ -1678,6 +1720,105 @@
    "OCT"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "NOV",
+    "month": 10,
+    "operating": 21,
+    "cash": 39,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "DEC",
+    "month": 11,
+    "operating": 6,
+    "cash": 23,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 6,
+    "cash": 24,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 6,
+    "cash": 23,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 6,
+    "cash": 23,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 579,
+    "cash": 597,
+    "harvest": false,
+    "interest": 2
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 93,
+    "cash": 110,
+    "harvest": false,
+    "interest": 3
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 321,
+    "cash": 339,
+    "harvest": false,
+    "interest": 4
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 475,
+    "cash": 494,
+    "harvest": false,
+    "interest": 5
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 97,
+    "cash": 114,
+    "harvest": false,
+    "interest": 6
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 525,
+    "cash": 543,
+    "harvest": false,
+    "interest": 7
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 476,
+    "cash": 833,
+    "harvest": true,
+    "interest": 9
+   }
+  ],
+  "interestTotal": 36,
   "page": 12,
   "quote": "MONTHLY COSTS PER ACRE TO PRODUCE ONIONS-DEHYDRATED"
  },

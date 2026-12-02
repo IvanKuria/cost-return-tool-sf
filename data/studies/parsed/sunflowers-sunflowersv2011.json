@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/4a/38/4a388600-edff-4946-9110-0b0356499b6c/sunflowersv2011.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/archived/commodities/sunflowers",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-30",
   "archived": true,
   "indexYear": 2011,
   "priceYear": {
@@ -59,7 +59,12 @@
    "page": 6,
    "quote": "The interest rate of 4.75% is used to calculate capital recovery cost is the effective long term interest rate in January 2011."
   },
-  "operatingInterestRatePct": null,
+  "operatingInterestRatePct": {
+   "value": 5.75,
+   "unit": "%",
+   "page": 5,
+   "quote": "Interest on operating capital is based on cash operating costs and is calculated monthly until harvest at a nominal rate of 5.75% per year."
+  },
   "laborMachineRate": {
    "value": 11.35,
    "unit": "$/hr",
@@ -485,6 +490,32 @@
     "materials": 0,
     "customRent": 0,
     "totalCost": 11
+   }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 0,
+    "rows": 18,
+    "value": 397,
+    "page": 8,
+    "quote": "TOTAL CULTURAL COSTS 3.54 62 58 251 25 397"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 18,
+    "rows": 2,
+    "value": 30,
+    "page": 8,
+    "quote": "TOTAL HARVEST COSTS 0.33 6 18 0 5 30"
+   },
+   {
+    "label": "TOTAL POSTHARVEST COSTS",
+    "from": 20,
+    "rows": 1,
+    "value": 11,
+    "page": 8,
+    "quote": "TOTAL POSTHARVEST COSTS 0.20 4 8 0 0 11"
    }
   ]
  },
@@ -1191,6 +1222,113 @@
    "OCT"
   ],
   "spansTwoYears": true,
+  "byColumn": [
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 51,
+    "cash": 55,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "NOV",
+    "month": 10,
+    "operating": 13,
+    "cash": 17,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "DEC",
+    "month": 11,
+    "operating": 2,
+    "cash": 6,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 29,
+    "cash": 39,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 2,
+    "cash": 6,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 2,
+    "cash": 6,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 66,
+    "cash": 70,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 65,
+    "cash": 69,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 79,
+    "cash": 83,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 47,
+    "cash": 51,
+    "harvest": false,
+    "interest": 2
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 65,
+    "cash": 69,
+    "harvest": true,
+    "interest": 2
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 15,
+    "cash": 250,
+    "harvest": true,
+    "interest": 0
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 11,
+    "cash": 14,
+    "harvest": false,
+    "interest": 0
+   }
+  ],
+  "interestTotal": 9,
   "page": 10,
   "quote": "MONTHLY COSTS PER ACRE TO PRODUCE SUNFLOWER SEED"
  },

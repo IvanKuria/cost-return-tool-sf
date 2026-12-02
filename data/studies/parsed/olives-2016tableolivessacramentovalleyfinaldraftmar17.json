@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/ad/97/ad9753c5-0cdc-4d82-b358-31157d6e6061/2016tableolivessacramentovalleyfinaldraftmar17.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/archived/commodities/olives",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-30",
   "archived": true,
   "indexYear": 2016,
   "priceYear": null
@@ -361,6 +361,24 @@
     "materials": 0,
     "customRent": 2500,
     "totalCost": 2500
+   }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 0,
+    "rows": 12,
+    "value": 1321,
+    "page": 10,
+    "quote": "TOTAL CULTURAL COSTS 4.10 561 30 18 677 35 1,321"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 12,
+    "rows": 1,
+    "value": 2500,
+    "page": 10,
+    "quote": "TOTAL HARVEST COSTS 0.00 0 0 0 0 2,500 2,500"
    }
   ]
  },
@@ -781,6 +799,97 @@
    "NOV"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 6,
+    "cash": 163,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 6,
+    "cash": 22,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 74,
+    "cash": 91,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 477,
+    "cash": 494,
+    "harvest": false,
+    "interest": 2
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 132,
+    "cash": 148,
+    "harvest": false,
+    "interest": 2
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 119,
+    "cash": 135,
+    "harvest": false,
+    "interest": 3
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 125,
+    "cash": 141,
+    "harvest": false,
+    "interest": 3
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 123,
+    "cash": 140,
+    "harvest": false,
+    "interest": 4
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 132,
+    "cash": 188,
+    "harvest": false,
+    "interest": 4
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 2609,
+    "cash": 2626,
+    "harvest": true,
+    "interest": 13
+   },
+   {
+    "label": "NOV",
+    "month": 10,
+    "operating": 50,
+    "cash": 67,
+    "harvest": false,
+    "interest": 0
+   }
+  ],
+  "interestTotal": 32,
   "page": 12,
   "quote": "MONTHLY COSTS PER ACRE TO PRODUCE TABLE OLIVES MEDIUM DENSITY"
  },

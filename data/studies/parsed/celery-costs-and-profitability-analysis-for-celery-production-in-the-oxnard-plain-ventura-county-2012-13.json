@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/3c/da/3cda417c-e970-4882-be23-f97b785acb3d/costs-and-profitability-analysis-for-celery-production-in-the-oxnard-plain-ventura-county-2012-13.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/archived/commodities/celery",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-30",
   "archived": true,
   "indexYear": 2013,
   "priceYear": {
@@ -59,7 +59,12 @@
    "page": 8,
    "quote": "The interest we used to calculate ownership cost is 4.75%, which is California’s long-term rate of return on agricultural production assets from current income."
   },
-  "operatingInterestRatePct": null,
+  "operatingInterestRatePct": {
+   "value": 5.75,
+   "unit": "%",
+   "page": 12,
+   "quote": "Interest on Operating Capital @ 5.75% 90.86"
+  },
   "laborMachineRate": null,
   "laborNonMachineRate": null,
   "laborOverheadPct": null,
@@ -633,6 +638,40 @@
     "customRent": 11.88,
     "totalCost": 11.88
    }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL Land Prep COSTS",
+    "from": 0,
+    "rows": 8,
+    "value": 430,
+    "page": 12,
+    "quote": "TOTAL Land Prep COSTS 2.7 49 219 70 92 0 430"
+   },
+   {
+    "label": "TOTAL Transplant COSTS",
+    "from": 8,
+    "rows": 5,
+    "value": 1502,
+    "page": 12,
+    "quote": "TOTAL Transplant COSTS 4.04 52 9 4 1,038 400 1,502"
+   },
+   {
+    "label": "TOTAL Growing COSTS",
+    "from": 13,
+    "rows": 18,
+    "value": 1428,
+    "page": 12,
+    "quote": "TOTAL Growing COSTS 10.72 149 31 17 723 508 1,428"
+   },
+   {
+    "label": "TOTAL Harvesting and Marketing COSTS",
+    "from": 31,
+    "rows": 2,
+    "value": 6750,
+    "page": 12,
+    "quote": "TOTAL Harvesting and Marketing COSTS 0 0 0 0 0 6,750 6,750"
+   }
   ]
  },
  "equipment": [],
@@ -710,6 +749,49 @@
    "NOV"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 446,
+    "cash": 751,
+    "harvest": false,
+    "interest": 3.97
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 1881,
+    "cash": 2334,
+    "harvest": false,
+    "interest": 16.76
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 439,
+    "cash": 732,
+    "harvest": false,
+    "interest": 3.91
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 613,
+    "cash": 906,
+    "harvest": false,
+    "interest": 5.46
+   },
+   {
+    "label": "NOV",
+    "month": 10,
+    "operating": 6823,
+    "cash": 7116,
+    "harvest": true,
+    "interest": 60.77
+   }
+  ],
+  "interestTotal": 90.86,
   "page": 14,
   "quote": "Monthly Cash Costs per Acre to Produce Celery in Ventura County, 2012/2013"
  },
@@ -760,6 +842,7 @@
    "establishmentAnnual"
   ],
   "warnings": [
+   "operating interest rate read from the costs table interest row; the text states none",
    "no whole-farm equipment table"
   ]
  }

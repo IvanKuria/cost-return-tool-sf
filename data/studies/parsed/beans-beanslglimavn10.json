@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/e9/1f/e91f8ba2-2df2-48f7-af33-bf1c0b0456b1/beanslglimavn10.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/archived/commodities/beans",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-30",
   "archived": true,
   "indexYear": 2010,
   "priceYear": {
@@ -59,7 +59,12 @@
    "page": 7,
    "quote": "The interest rate of 4.75% used to calculate capital recovery cost is the suggested basic rate by a farm lending agency as of January 2010."
   },
-  "operatingInterestRatePct": null,
+  "operatingInterestRatePct": {
+   "value": 5.75,
+   "unit": "%",
+   "page": 5,
+   "quote": "Interest on operating capital is based on cash operating costs and is calculated monthly until harvest at a nominal rate of 5.75% per year."
+  },
   "laborMachineRate": {
    "value": 13.7,
    "unit": "$/hr",
@@ -522,6 +527,24 @@
     "materials": 5,
     "customRent": 0,
     "totalCost": 5
+   }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 0,
+    "rows": 19,
+    "value": 647,
+    "page": 9,
+    "quote": "TOTAL CULTURAL COSTS 5.78 86 67 395 100 647"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 19,
+    "rows": 4,
+    "value": 226,
+    "page": 9,
+    "quote": "TOTAL HARVEST COSTS 0 0 0 5 222 226"
    }
   ]
  },
@@ -1134,6 +1157,105 @@
    "OCT"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "NOV",
+    "month": 10,
+    "operating": 34,
+    "cash": 38,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "DEC",
+    "month": 11,
+    "operating": 1,
+    "cash": 5,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 1,
+    "cash": 8,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 1,
+    "cash": 5,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 1,
+    "cash": 5,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 174,
+    "cash": 178,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 225,
+    "cash": 296,
+    "harvest": false,
+    "interest": 2
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 76,
+    "cash": 80,
+    "harvest": false,
+    "interest": 2
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 45,
+    "cash": 51,
+    "harvest": false,
+    "interest": 3
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 70,
+    "cash": 74,
+    "harvest": false,
+    "interest": 3
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 34,
+    "cash": 39,
+    "harvest": false,
+    "interest": 3
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 231,
+    "cash": 436,
+    "harvest": true,
+    "interest": 4
+   }
+  ],
+  "interestTotal": 19,
   "page": 12,
   "quote": "MONTHLY CASH COSTS PER ACRE TO PRODUCE LARGE LIMA BEANS"
  },

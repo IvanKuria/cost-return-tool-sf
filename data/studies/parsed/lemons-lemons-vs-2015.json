@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/a1/39/a139af36-5c70-48ec-8367-bc534c314eb3/lemons-vs-2015.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/current/commodities/lemons",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-14",
   "archived": false,
   "indexYear": 2015,
   "priceYear": {
@@ -58,7 +58,12 @@
    "page": 11,
    "quote": "An interest rate of 4.75% is used to calculate capital recovery."
   },
-  "operatingInterestRatePct": null,
+  "operatingInterestRatePct": {
+   "value": 5.75,
+   "unit": "%",
+   "page": 9,
+   "quote": "Interest on operating capital is based on cash operating costs and is calculated monthly until harvest at a nominal rate of 5.75% per year."
+  },
   "laborMachineRate": {
    "value": 16.92,
    "unit": "$/hr",
@@ -480,6 +485,24 @@
     "customRent": 0,
     "totalCost": 85
    }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 0,
+    "rows": 18,
+    "value": 2326,
+    "page": 18,
+    "quote": "TOTAL CULTURAL COSTS 7.92 304 35 16 1,140 831 2,326"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 18,
+    "rows": 3,
+    "value": 6228,
+    "page": 18,
+    "quote": "TOTAL HARVEST COSTS 0.00 0 0 0 85 6,142 6,228"
+   }
   ]
  },
  "equipment": [
@@ -741,7 +764,156 @@
    "quote": "Labor for operations involving machinery are 20% higher than the operation time given in Table 3 to account for the extra labor involved in equipment set up, moving, maintenance, work breaks, and field repair."
   }
  },
- "monthly": null,
+ "monthly": {
+  "basis": "per acre",
+  "cashCostsPerAcre": null,
+  "operatingPerAcre": [
+   139,
+   50,
+   2208,
+   612,
+   196,
+   138,
+   320,
+   151,
+   150,
+   2315,
+   231,
+   2256
+  ],
+  "harvestMonths": [
+   false,
+   false,
+   true,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   true,
+   false,
+   true
+  ],
+  "totalCheck": 8766,
+  "checkedRow": "TOTAL OPERATING COSTS (TOTAL CASH COSTS row: months sum to 8906 but the Total column says 9573)",
+  "columns": [
+   "JAN",
+   "FEB",
+   "MAR",
+   "APR",
+   "MAY",
+   "JUN",
+   "JUL",
+   "AUG",
+   "SEP",
+   "OCT",
+   "NOV",
+   "DEC"
+  ],
+  "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 139,
+    "cash": 159,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 50,
+    "cash": 60,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 2208,
+    "cash": 2218,
+    "harvest": true,
+    "interest": 11
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 612,
+    "cash": 622,
+    "harvest": false,
+    "interest": 14
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 196,
+    "cash": 206,
+    "harvest": false,
+    "interest": 15
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 138,
+    "cash": 148,
+    "harvest": false,
+    "interest": 16
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 320,
+    "cash": 340,
+    "harvest": false,
+    "interest": 17
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 151,
+    "cash": 161,
+    "harvest": false,
+    "interest": 18
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 150,
+    "cash": 160,
+    "harvest": false,
+    "interest": 18
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 2315,
+    "cash": 2325,
+    "harvest": true,
+    "interest": 29
+   },
+   {
+    "label": "NOV",
+    "month": 10,
+    "operating": 231,
+    "cash": 241,
+    "harvest": false,
+    "interest": 30
+   },
+   {
+    "label": "DEC",
+    "month": 11,
+    "operating": 2256,
+    "cash": 2266,
+    "harvest": true,
+    "interest": 41
+   }
+  ],
+  "interestTotal": 212,
+  "page": 21,
+  "quote": "MONTHLY PER ACRE CASH COSTS - LEMONS"
+ },
  "establishment": {
   "table": {
    "title": "COSTS PER ACRE TO ESTABLISH A LEMON ORCHARD",
@@ -1787,6 +1959,7 @@
    "insuranceRatePct",
    "propertyTaxRatePct",
    "machineLaborFactor",
+   "monthly",
    "establishment",
    "establishmentAccumulated",
    "establishmentAnnual"
@@ -1795,12 +1968,11 @@
    "counties",
    "yieldPerAcre",
    "pricePerUnit",
-   "landRentPerAcre",
-   "monthly"
+   "landRentPerAcre"
   ],
   "warnings": [
    "Table 2 lists 2 return lines with different prices; pricePerUnit left null, see returns[]",
-   "monthly table not used: MONTHLY PER ACRE CASH COSTS - LEMONS: TOTAL CASH COSTS row: months sum to 8906 but the Total column says 9573"
+   "monthly table gives operating costs by month only; cash overhead is not spread by month in this study"
   ]
  }
 }

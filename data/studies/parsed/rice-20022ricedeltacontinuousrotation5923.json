@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/pub/2023/05/11/20022ricedeltacontinuousrotation5923.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/current/commodities/rice",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-14",
   "archived": false,
   "indexYear": 2022,
   "priceYear": {
@@ -59,7 +59,12 @@
    "page": 8,
    "quote": "An interest rate of 6.50 percent is used to calculate capital recovery."
   },
-  "operatingInterestRatePct": null,
+  "operatingInterestRatePct": {
+   "value": 7,
+   "unit": "%",
+   "page": 6,
+   "quote": "Interest on operating capital is based on cash operating costs and is calculated monthly until harvest at a nominal rate of 7.00% per year."
+  },
   "laborMachineRate": {
    "value": 23.93,
    "unit": "$/hr",
@@ -582,6 +587,32 @@
     "materials": 0,
     "customRent": 0,
     "totalCost": 0
+   }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 0,
+    "rows": 20,
+    "value": 702,
+    "page": 11,
+    "quote": "TOTAL CULTURAL COSTS 1.70 63 80 24 499 36 702"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 20,
+    "rows": 5,
+    "value": 363,
+    "page": 11,
+    "quote": "TOTAL HARVEST COSTS 0.33 9 27 27 14 284 363"
+   },
+   {
+    "label": "TOTAL POST-HARVEST COSTS",
+    "from": 25,
+    "rows": 3,
+    "value": 36,
+    "page": 11,
+    "quote": "TOTAL POST-HARVEST COSTS 0.22 7 22 7 0 0 36"
    }
   ]
  },
@@ -1422,6 +1453,105 @@
    "FEB"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 9,
+    "cash": 417,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 73,
+    "cash": 80,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 514,
+    "cash": 520,
+    "harvest": false,
+    "interest": 3
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 10,
+    "cash": 17,
+    "harvest": false,
+    "interest": 4
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 96,
+    "cash": 102,
+    "harvest": false,
+    "interest": 4
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 11,
+    "cash": 18,
+    "harvest": false,
+    "interest": 4
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 355,
+    "cash": 373,
+    "harvest": true,
+    "interest": 6
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 51,
+    "cash": 57,
+    "harvest": true,
+    "interest": 0
+   },
+   {
+    "label": "NOV",
+    "month": 10,
+    "operating": 1,
+    "cash": 1,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "DEC",
+    "month": 11,
+    "operating": 1,
+    "cash": 1,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 1,
+    "cash": 1,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 1,
+    "cash": 10,
+    "harvest": false,
+    "interest": 0
+   }
+  ],
+  "interestTotal": 21,
   "page": 14,
   "quote": "MONTHLY CASH COSTS PER ACRE to PRODUCE RICE"
  },

@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/2024/03/28/2023%20Baby%20Lima%20Final.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/current/commodities/beans",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-14",
   "archived": false,
   "indexYear": 2023,
   "priceYear": {
@@ -59,7 +59,12 @@
    "page": 9,
    "quote": "An interest rate of 7% is used to calculate capital recovery."
   },
-  "operatingInterestRatePct": null,
+  "operatingInterestRatePct": {
+   "value": 8.5,
+   "unit": "%",
+   "page": 6,
+   "quote": "Interest on operating capital is based on cash operating costs and is calculated monthly until harvest at a nominal rate of 8.5% per year."
+  },
   "laborMachineRate": {
    "value": 23,
    "unit": "$/hr",
@@ -503,6 +508,32 @@
     "customRent": 0,
     "totalCost": 13.72
    }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL PRE-PLANT COSTS",
+    "from": 0,
+    "rows": 9,
+    "value": 204.26,
+    "page": 11,
+    "quote": "TOTAL PRE-PLANT COSTS 1.33 59.23 50.35 20.53 54.15 20.00 204.26"
+   },
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 9,
+    "rows": 12,
+    "value": 667.88,
+    "page": 11,
+    "quote": "TOTAL CULTURAL COSTS 1.87 125.22 26.96 14.20 471.51 30.00 667.88"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 21,
+    "rows": 4,
+    "value": 421.22,
+    "page": 11,
+    "quote": "TOTAL HARVEST COSTS 0.00 0.00 0.00 0.00 13.72 407.50 421.22"
+   }
   ]
  },
  "equipment": [],
@@ -744,6 +775,105 @@
    "Sept"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "Oct",
+    "month": 9,
+    "operating": 119.09,
+    "cash": 125.51,
+    "harvest": false,
+    "interest": 0.81
+   },
+   {
+    "label": "Nov",
+    "month": 10,
+    "operating": 2.35,
+    "cash": 8.78,
+    "harvest": false,
+    "interest": 0.82
+   },
+   {
+    "label": "Dec",
+    "month": 11,
+    "operating": 2.36,
+    "cash": 8.79,
+    "harvest": false,
+    "interest": 0.83
+   },
+   {
+    "label": "Jan",
+    "month": 0,
+    "operating": 2.37,
+    "cash": 8.99,
+    "harvest": false,
+    "interest": 0.84
+   },
+   {
+    "label": "Feb",
+    "month": 1,
+    "operating": 22.36,
+    "cash": 28.79,
+    "harvest": false,
+    "interest": 0.98
+   },
+   {
+    "label": "Mar",
+    "month": 2,
+    "operating": 2.52,
+    "cash": 8.95,
+    "harvest": false,
+    "interest": 0.99
+   },
+   {
+    "label": "April",
+    "month": 3,
+    "operating": 2.53,
+    "cash": 8.96,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "May",
+    "month": 4,
+    "operating": 251.84,
+    "cash": 258.26,
+    "harvest": false,
+    "interest": 2.7
+   },
+   {
+    "label": "June",
+    "month": 5,
+    "operating": 175.37,
+    "cash": 181.79,
+    "harvest": false,
+    "interest": 3.87
+   },
+   {
+    "label": "Jul",
+    "month": 6,
+    "operating": 172.06,
+    "cash": 178.68,
+    "harvest": false,
+    "interest": 5.01
+   },
+   {
+    "label": "Aug",
+    "month": 7,
+    "operating": 141.57,
+    "cash": 151.27,
+    "harvest": false,
+    "interest": 5.94
+   },
+   {
+    "label": "Sept",
+    "month": 8,
+    "operating": 422.75,
+    "cash": 830.21,
+    "harvest": true,
+    "interest": 0
+   }
+  ],
+  "interestTotal": 23.8,
   "page": 14,
   "quote": "MONTHLY CASH COSTS PER ACRE TO PRODUCE BABY LIMA BEANS"
  },

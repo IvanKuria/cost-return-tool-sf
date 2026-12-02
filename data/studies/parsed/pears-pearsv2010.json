@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/3d/89/3d892a7b-b898-466c-9024-2d8d3efc04c3/pearsv2010.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/archived/commodities/pears",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-30",
   "archived": true,
   "indexYear": 2010,
   "priceYear": {
@@ -67,7 +67,12 @@
    "page": 8,
    "quote": "The interest rate of 4.75% is used to calculate capital recovery."
   },
-  "operatingInterestRatePct": null,
+  "operatingInterestRatePct": {
+   "value": 5.75,
+   "unit": "%",
+   "page": 6,
+   "quote": "Interest on operating capital is based on cash operating costs and is calculated monthly until harvest at a nominal rate of 5.75% per year."
+  },
   "laborMachineRate": {
    "value": 14.28,
    "unit": "$/hr",
@@ -646,6 +651,24 @@
     "materials": 259,
     "customRent": 0,
     "totalCost": 259
+   }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 0,
+    "rows": 28,
+    "value": 3175,
+    "page": 11,
+    "quote": "TOTAL CULTURAL COSTS 19.65 312 129 1,238 1,496 3,175"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 28,
+    "rows": 3,
+    "value": 1999,
+    "page": 11,
+    "quote": "TOTAL HARVEST COSTS 10.00 173 15 259 1,552 1,999"
    }
   ]
  },
@@ -1444,6 +1467,105 @@
    "OCT"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "NOV",
+    "month": 10,
+    "operating": 37,
+    "cash": 78,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "DEC",
+    "month": 11,
+    "operating": 1068,
+    "cash": 1108,
+    "harvest": false,
+    "interest": 5
+   },
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 15,
+    "cash": 58,
+    "harvest": false,
+    "interest": 5
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 45,
+    "cash": 202,
+    "harvest": false,
+    "interest": 6
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 157,
+    "cash": 197,
+    "harvest": false,
+    "interest": 6
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 748,
+    "cash": 789,
+    "harvest": false,
+    "interest": 10
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 298,
+    "cash": 338,
+    "harvest": false,
+    "interest": 11
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 462,
+    "cash": 503,
+    "harvest": false,
+    "interest": 13
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 2112,
+    "cash": 2228,
+    "harvest": true,
+    "interest": 23
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 51,
+    "cash": 91,
+    "harvest": false,
+    "interest": -1
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 175,
+    "cash": 215,
+    "harvest": false,
+    "interest": -1
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 82,
+    "cash": 123,
+    "harvest": false,
+    "interest": 0
+   }
+  ],
+  "interestTotal": 77,
   "page": 15,
   "quote": ".MONTHLY CASH COSTS PER ACRE TO PRODUCE PEARS"
  },

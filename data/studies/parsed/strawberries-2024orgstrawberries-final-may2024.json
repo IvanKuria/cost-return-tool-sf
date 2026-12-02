@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/2024/05/10/2024OrgStrawberries-FINAL-May2024.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/current/commodities/strawberries",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-14",
   "archived": false,
   "indexYear": 2024,
   "priceYear": {
@@ -780,6 +780,24 @@
     "materials": 0,
     "customRent": 8960,
     "totalCost": 8960
+   }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 0,
+    "rows": 34,
+    "value": 27636,
+    "page": 12,
+    "quote": "TOTAL CULTURAL COSTS 464.75 12,123 737 299 13,426 1,050 27,636"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 34,
+    "rows": 5,
+    "value": 65727,
+    "page": 12,
+    "quote": "TOTAL HARVEST COSTS 37.75 1,129 111 53 13,475 50,960 65,727"
    }
   ]
  },
@@ -1654,6 +1672,121 @@
    "OCT"
   ],
   "spansTwoYears": true,
+  "byColumn": [
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 1348,
+    "cash": 1754,
+    "harvest": false,
+    "interest": 10
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 11690,
+    "cash": 12096,
+    "harvest": false,
+    "interest": 97
+   },
+   {
+    "label": "NOV",
+    "month": 10,
+    "operating": 107,
+    "cash": 513,
+    "harvest": false,
+    "interest": 97
+   },
+   {
+    "label": "DEC",
+    "month": 11,
+    "operating": 956,
+    "cash": 1362,
+    "harvest": false,
+    "interest": 103
+   },
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 962,
+    "cash": 1368,
+    "harvest": false,
+    "interest": 110
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 1501,
+    "cash": 1937,
+    "harvest": false,
+    "interest": 120
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 1792,
+    "cash": 2197,
+    "harvest": false,
+    "interest": 133
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 5146,
+    "cash": 5552,
+    "harvest": true,
+    "interest": 170
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 9702,
+    "cash": 10108,
+    "harvest": true,
+    "interest": 241
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 18249,
+    "cash": 18655,
+    "harvest": true,
+    "interest": 375
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 18275,
+    "cash": 18711,
+    "harvest": true,
+    "interest": 508
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 13943,
+    "cash": 14349,
+    "harvest": true,
+    "interest": 608
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 9221,
+    "cash": 9626,
+    "harvest": true,
+    "interest": -92
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 2931,
+    "cash": 3923,
+    "harvest": true,
+    "interest": -22
+   }
+  ],
+  "interestTotal": 2458,
   "page": 16,
   "quote": "MONTHLY CASH COSTS PER ACRE TO PRODUCE AND HARVEST ORGANIC STRAWBERRIES"
  },

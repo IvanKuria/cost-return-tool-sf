@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/2024/04/23/2024Blackberries-CorrectedFINAL-APRIL2024.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/current/commodities/blackberries",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-14",
   "archived": false,
   "indexYear": 2024,
   "priceYear": {
@@ -593,6 +593,32 @@
     "customRent": 0,
     "totalCost": 26
    }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 0,
+    "rows": 18,
+    "value": 7598,
+    "page": 20,
+    "quote": "TOTAL CULTURAL COSTS 215.94 5,356 95 45 1,495 607 7,598"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 18,
+    "rows": 4,
+    "value": 53766,
+    "page": 20,
+    "quote": "TOTAL HARVEST COSTS 149.40 3,908 323 215 9,450 39,870 53,766"
+   },
+   {
+    "label": "TOTAL POSTHARVEST COSTS",
+    "from": 22,
+    "rows": 4,
+    "value": 1059,
+    "page": 20,
+    "quote": "TOTAL POSTHARVEST COSTS 41.78 1,029 12 5 14 0 1,059"
+   }
   ]
  },
  "equipment": [
@@ -1133,6 +1159,105 @@
    "DEC"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 32,
+    "cash": 293,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 155,
+    "cash": 572,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 359,
+    "cash": 620,
+    "harvest": false,
+    "interest": 4
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 1901,
+    "cash": 2162,
+    "harvest": false,
+    "interest": 18
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 2563,
+    "cash": 2824,
+    "harvest": false,
+    "interest": 37
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 642,
+    "cash": 903,
+    "harvest": false,
+    "interest": 42
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 10181,
+    "cash": 10598,
+    "harvest": true,
+    "interest": 117
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 18246,
+    "cash": 18507,
+    "harvest": true,
+    "interest": 252
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 18336,
+    "cash": 18597,
+    "harvest": true,
+    "interest": 387
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 10222,
+    "cash": 13911,
+    "harvest": true,
+    "interest": 460
+   },
+   {
+    "label": "NOV",
+    "month": 10,
+    "operating": 14,
+    "cash": 275,
+    "harvest": false,
+    "interest": -8
+   },
+   {
+    "label": "DEC",
+    "month": 11,
+    "operating": 1073,
+    "cash": 1334,
+    "harvest": false,
+    "interest": -8
+   }
+  ],
+  "interestTotal": 1302,
   "page": 24,
   "quote": "MONTHLY CASH COSTS PER ACRE TO PRODUCE AND HARVEST BLACKBERRIES – PRODUCTION YEARS 2-5"
  },

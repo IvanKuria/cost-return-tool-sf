@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/pub/2022/01/04/strawberrycentralcoastfinaldraft-121321.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/archived/commodities/strawberries",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-30",
   "archived": true,
   "indexYear": 2021,
   "priceYear": {
@@ -789,6 +789,24 @@
     "customRent": 0,
     "totalCost": 203
    }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 0,
+    "rows": 35,
+    "value": 21685,
+    "page": 11,
+    "quote": "TOTAL CULTURAL COSTS 21.82 6,777 378 145 8,629 5,756 21,685"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 35,
+    "rows": 5,
+    "value": 66259,
+    "page": 11,
+    "quote": "TOTAL HARVEST COSTS 7.71 35,705 138 64 15,322 15,030 66,259"
+   }
   ]
  },
  "equipment": [
@@ -1492,7 +1510,183 @@
    "quote": "Labor for operations involving machinery are 20 percent higher than the operation time given in Table 1 to account for the extra labor involved in equipment set up, moving, maintenance, work breaks, and field repair."
   }
  },
- "monthly": null,
+ "monthly": {
+  "basis": "per acre",
+  "cashCostsPerAcre": null,
+  "operatingPerAcre": [
+   637,
+   639,
+   1451,
+   5988,
+   9667,
+   16202,
+   15690,
+   12835,
+   18001,
+   7991,
+   53,
+   484
+  ],
+  "harvestMonths": [
+   false,
+   false,
+   false,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   false,
+   false
+  ],
+  "totalCheck": 89639,
+  "checkedRow": "TOTAL OPERATING COSTS (TOTAL CASH COSTS row: months sum to 79337 but the Total column says 95041)",
+  "columns": [
+   "AUG",
+   "SEP",
+   "OCT",
+   "NOV",
+   "DEC",
+   "JAN",
+   "FEB",
+   "MAR",
+   "APR",
+   "MAY",
+   "JUN",
+   "JUL",
+   "AUG",
+   "SEP",
+   "OCT"
+  ],
+  "spansTwoYears": true,
+  "byColumn": [
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 129,
+    "cash": 510,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 8389,
+    "cash": 8769,
+    "harvest": false,
+    "interest": 28
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 4836,
+    "cash": 5216,
+    "harvest": false,
+    "interest": 44
+   },
+   {
+    "label": "NOV",
+    "month": 10,
+    "operating": 53,
+    "cash": 433,
+    "harvest": false,
+    "interest": 44
+   },
+   {
+    "label": "DEC",
+    "month": 11,
+    "operating": 484,
+    "cash": 864,
+    "harvest": false,
+    "interest": 46
+   },
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 637,
+    "cash": 1018,
+    "harvest": false,
+    "interest": 48
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 639,
+    "cash": 1040,
+    "harvest": false,
+    "interest": 50
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 1451,
+    "cash": 1832,
+    "harvest": false,
+    "interest": 54
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 5988,
+    "cash": 6368,
+    "harvest": true,
+    "interest": 74
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 9667,
+    "cash": 10048,
+    "harvest": true,
+    "interest": 106
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 16202,
+    "cash": 16582,
+    "harvest": true,
+    "interest": 159
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 15690,
+    "cash": -75,
+    "harvest": true,
+    "interest": 211
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 12706,
+    "cash": 13205,
+    "harvest": true,
+    "interest": 253
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 9612,
+    "cash": 9992,
+    "harvest": true,
+    "interest": 284
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 3155,
+    "cash": 3535,
+    "harvest": true,
+    "interest": 293
+   }
+  ],
+  "interestTotal": 1695,
+  "page": 15,
+  "quote": "MONTHLY CASH COSTS PER ACRE to PRODUCE AND HARVEST STRAWBERRIES"
+ },
  "establishment": null,
  "establishmentSummary": {
   "perennial": false,
@@ -1531,16 +1725,16 @@
    "capitalRecoveryFormula",
    "insuranceRatePct",
    "propertyTaxRatePct",
-   "machineLaborFactor"
+   "machineLaborFactor",
+   "monthly"
   ],
   "fieldsMissing": [
-   "monthly",
    "establishment",
    "establishmentAccumulated",
    "establishmentAnnual"
   ],
   "warnings": [
-   "monthly table not used: MONTHLY CASH COSTS PER ACRE to PRODUCE AND HARVEST STRAWBERRIES: TOTAL CASH COSTS row: months sum to 79337 but the Total column says 95041"
+   "monthly table gives operating costs by month only; cash overhead is not spread by month in this study"
   ]
  }
 }

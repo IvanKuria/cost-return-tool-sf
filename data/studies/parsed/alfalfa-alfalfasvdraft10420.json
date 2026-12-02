@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/02/ee/02ee0710-8c2c-41ea-8b25-736d1854b737/alfalfasvdraft10420.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/current/commodities/alfalfa",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-14",
   "archived": false,
   "indexYear": 2020,
   "priceYear": {
@@ -412,6 +412,24 @@
     "materials": 0,
     "customRent": 0,
     "totalCost": 97
+   }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 0,
+    "rows": 11,
+    "value": 798,
+    "page": 15,
+    "quote": "TOTAL CULTURAL COSTS 1.65 224 28 11 524 12 798"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 11,
+    "rows": 4,
+    "value": 290,
+    "page": 15,
+    "quote": "TOTAL HARVEST COSTS 3.22 90 95 98 7 0 290"
    }
   ]
  },
@@ -1110,6 +1128,89 @@
    "SEP"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "DEC",
+    "month": 11,
+    "operating": 71,
+    "cash": 75,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 92,
+    "cash": 397,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 6,
+    "cash": 9,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 12,
+    "cash": 16,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 110,
+    "cash": 114,
+    "harvest": true,
+    "interest": 1
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 98,
+    "cash": 102,
+    "harvest": true,
+    "interest": 2
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 99,
+    "cash": 102,
+    "harvest": true,
+    "interest": 2
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 217,
+    "cash": 195,
+    "harvest": true,
+    "interest": 3
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 119,
+    "cash": 126,
+    "harvest": true,
+    "interest": 4
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 291,
+    "cash": 339,
+    "harvest": true,
+    "interest": 5
+   }
+  ],
+  "interestTotal": 19,
   "page": 17,
   "quote": "MONTHLY COSTS PER ACRE TO PRODUCE ALFALFA HAY"
  },

@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/5a/87/5a87bb11-59b3-4056-a2d6-a6e14507dd84/avocadoconventionalsdr2011.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/archived/commodities/avocados",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-30",
   "archived": true,
   "indexYear": 2011,
   "priceYear": {
@@ -39,7 +39,12 @@
    "page": 10,
    "quote": "The interest used to calculate ownership cost is 4.75%, which is California’s long-term rate of return on agricultural production assets from current income."
   },
-  "operatingInterestRatePct": null,
+  "operatingInterestRatePct": {
+   "value": 5.75,
+   "unit": "%",
+   "page": 19,
+   "quote": "Interest on Operating Capital @ 5.75% 94.73"
+  },
   "laborMachineRate": null,
   "laborNonMachineRate": null,
   "laborOverheadPct": null,
@@ -388,6 +393,16 @@
     "customRent": 105.93,
     "totalCost": 105.93
    }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL Cultural COSTS",
+    "from": 0,
+    "rows": 13,
+    "value": 4318,
+    "page": 19,
+    "quote": "TOTAL Cultural COSTS 85.66 1370.24 122.57 65.81 2560.18 199 4318"
+   }
   ]
  },
  "equipment": [
@@ -689,6 +704,113 @@
    "DEC"
   ],
   "spansTwoYears": true,
+  "byColumn": [
+   {
+    "label": "DEC",
+    "month": 11,
+    "operating": 21.33,
+    "cash": 21.33,
+    "harvest": false,
+    "interest": 0.33
+   },
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 683.7,
+    "cash": 702.41,
+    "harvest": true,
+    "interest": 10.5
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 327.62,
+    "cash": 674.25,
+    "harvest": true,
+    "interest": 5.03
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 673.39,
+    "cash": 692.1,
+    "harvest": true,
+    "interest": 10.35
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 736.35,
+    "cash": 755.07,
+    "harvest": true,
+    "interest": 11.31
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 636.93,
+    "cash": 655.64,
+    "harvest": true,
+    "interest": 9.79
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 755.77,
+    "cash": 798.33,
+    "harvest": true,
+    "interest": 11.61
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 584.01,
+    "cash": 930.65,
+    "harvest": true,
+    "interest": 8.97
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 606.93,
+    "cash": 625.64,
+    "harvest": true,
+    "interest": 9.79
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 390.34,
+    "cash": 418.05,
+    "harvest": false,
+    "interest": 5.54
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 360.34,
+    "cash": 379.05,
+    "harvest": false,
+    "interest": 5.54
+   },
+   {
+    "label": "NOV",
+    "month": 10,
+    "operating": 338.36,
+    "cash": 357.07,
+    "harvest": false,
+    "interest": 5.2
+   },
+   {
+    "label": "DEC",
+    "month": 11,
+    "operating": 59.52,
+    "cash": 78.23,
+    "harvest": false,
+    "interest": 0.91
+   }
+  ],
+  "interestTotal": 94.73,
   "page": 22,
   "quote": "Monthly Cash Costs per Acre to Produce Avocados in Riverside County using Conventional Production Practices in 2011"
  },
@@ -1775,6 +1897,7 @@
   "warnings": [
    "Table 2 found but no GROSS RETURNS block",
    "several costs-per-acre tables (establishment and production); using the production one",
+   "operating interest rate read from the costs table interest row; the text states none",
    "2 establishment tables, one per region; using the last (Costs per Acre to Establish an Avocado Orchard in Riverside County using Conventional Production Practices in 2011)",
    "establishment investment row 764700: no acreage in the study turns it into the per acre total 32407"
   ]

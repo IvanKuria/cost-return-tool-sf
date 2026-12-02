@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/fe/24/fe24e27a-5c29-4cc3-a83c-63a31cd0c767/2020napawinegrape.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/current/commodities/grapes–wine",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-14",
   "archived": false,
   "indexYear": 2020,
   "priceYear": {
@@ -671,6 +671,32 @@
     "customRent": 0,
     "totalCost": 1400
    }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 0,
+    "rows": 30,
+    "value": 7173,
+    "page": 18,
+    "quote": "TOTAL CULTURAL COSTS 0.00 3,629 0 0 3,544 0 7,173"
+   },
+   {
+    "label": "TOTAL PLANTING COSTS",
+    "from": 30,
+    "rows": 2,
+    "value": 287,
+    "page": 18,
+    "quote": "TOTAL PLANTING COSTS 0.00 0 0 0 287 0 287"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 32,
+    "rows": 1,
+    "value": 1400,
+    "page": 18,
+    "quote": "TOTAL HARVEST COSTS 0.00 0 0 0 1,400 0 1,400"
+   }
   ]
  },
  "equipment": [],
@@ -852,6 +878,89 @@
    "OCT"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 387,
+    "cash": 395,
+    "harvest": false,
+    "interest": 2
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 72,
+    "cash": 1205,
+    "harvest": false,
+    "interest": 2
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 1374,
+    "cash": 1382,
+    "harvest": false,
+    "interest": 8
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 1787,
+    "cash": 1795,
+    "harvest": false,
+    "interest": 16
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 781,
+    "cash": 939,
+    "harvest": false,
+    "interest": 19
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 863,
+    "cash": 871,
+    "harvest": false,
+    "interest": 23
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 1043,
+    "cash": 2176,
+    "harvest": false,
+    "interest": 27
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 535,
+    "cash": 543,
+    "harvest": false,
+    "interest": 29
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 1610,
+    "cash": 1990,
+    "harvest": true,
+    "interest": 36
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 566,
+    "cash": 574,
+    "harvest": false,
+    "interest": -2
+   }
+  ],
+  "interestTotal": 159,
   "page": 22,
   "quote": "MONTHLY CASH COSTS PER ACRE TO PRODUCE WINEGRAPES"
  },

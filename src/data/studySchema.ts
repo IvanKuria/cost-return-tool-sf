@@ -55,6 +55,8 @@ export interface CostsPerAcre {
   title?: string | null;      // the production costs table heading as printed
   operatingTotal: Cited | null;
   operatingInterest?: Cited | null; // interest on operating capital; operations rows + this = operatingTotal
+  /** Each printed section subtotal ("TOTAL CULTURAL COSTS ... 3,189"): operations[from .. from + rows - 1] are the rows above it in its section. */
+  sectionTotals?: { label: string; from: number; rows: number; value: number; page: number; quote: string }[];
   cashOverheadTotal: Cited | null;
   nonCashOverheadTotal: Cited | null;
   totalCost: Cited | null;
@@ -100,9 +102,16 @@ export interface MonthlyCosts {
   checkedRow: string;
   columns: string[];
   spansTwoYears: boolean;
+  /** The month columns in printed order: the crop year starts where the study starts it and may run past twelve months.
+   *  Interest on operating capital accumulates in this order. Null when the rows cannot be lined up column by column. */
+  byColumn?: MonthlyColumn[] | null;
+  interestTotal?: number | null; // Total column of the table's interest on operating capital row
   page: number;
   quote: string;
 }
+
+/** One month column of the monthly table, per acre. */
+export interface MonthlyColumn { label: string; month: number; operating: number | null; cash: number | null; harvest: boolean; interest: number | null }
 
 export interface EstablishmentYear { year: number; label: string; totalCost: number | null; returns: number | null; netCost: number | null; accumulated: number | null; page: number; quote: string }
 /** How a perennial study turns its establishment years into a yearly charge during production. Only what the study prints. */

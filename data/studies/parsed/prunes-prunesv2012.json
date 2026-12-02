@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/dd/6b/dd6b6a51-8d7b-4392-8a03-723e50f6fa91/prunesv2012.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/archived/commodities/prunes",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-30",
   "archived": true,
   "indexYear": 2012,
   "priceYear": {
@@ -64,7 +64,12 @@
    "page": 9,
    "quote": "An interest rate of 4.75% is used to calculate capital recovery."
   },
-  "operatingInterestRatePct": null,
+  "operatingInterestRatePct": {
+   "value": 5.75,
+   "unit": "%",
+   "page": 7,
+   "quote": "Interest on operating capital is based on cash operating costs and is calculated monthly until harvest at a nominal rate of 5.75% per year."
+  },
   "laborMachineRate": {
    "value": 10.5,
    "unit": "$/hr",
@@ -576,6 +581,24 @@
     "customRent": 0,
     "totalCost": 101
    }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL Cultural COSTS",
+    "from": 0,
+    "rows": 24,
+    "value": 1243,
+    "page": 13,
+    "quote": "TOTAL Cultural COSTS 43.01 532 78 37 515 81 1,243"
+   },
+   {
+    "label": "TOTAL Harvest COSTS",
+    "from": 24,
+    "rows": 4,
+    "value": 1883,
+    "page": 13,
+    "quote": "TOTAL Harvest COSTS 0.00 0 0 0 101 1,782 1,883"
+   }
   ]
  },
  "equipment": [
@@ -996,6 +1019,105 @@
    "DEC"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 439,
+    "cash": 458,
+    "harvest": false,
+    "interest": 2
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 11,
+    "cash": 31,
+    "harvest": false,
+    "interest": 2
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 140,
+    "cash": 216,
+    "harvest": false,
+    "interest": 3
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 106,
+    "cash": 203,
+    "harvest": false,
+    "interest": 3
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 188,
+    "cash": 208,
+    "harvest": false,
+    "interest": 4
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 140,
+    "cash": 160,
+    "harvest": false,
+    "interest": 5
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 52,
+    "cash": 71,
+    "harvest": false,
+    "interest": 5
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 1947,
+    "cash": 1967,
+    "harvest": true,
+    "interest": 14
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 27,
+    "cash": 46,
+    "harvest": false,
+    "interest": -1
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 9,
+    "cash": 29,
+    "harvest": false,
+    "interest": -1
+   },
+   {
+    "label": "NOV",
+    "month": 10,
+    "operating": 99,
+    "cash": 119,
+    "harvest": false,
+    "interest": -1
+   },
+   {
+    "label": "DEC",
+    "month": 11,
+    "operating": 6,
+    "cash": 103,
+    "harvest": false,
+    "interest": 0
+   }
+  ],
+  "interestTotal": 37,
   "page": 16,
   "quote": "MONTHLY CASH COSTS PER ACRE TO PRODUCE PRUNES"
  },

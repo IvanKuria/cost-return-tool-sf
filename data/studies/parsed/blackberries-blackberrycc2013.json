@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/2e/f8/2ef8342f-19bd-41e8-bc14-5b5abc2b2488/blackberrycc2013.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/archived/commodities/blackberries",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-30",
   "archived": true,
   "indexYear": 2013,
   "priceYear": {
@@ -64,7 +64,12 @@
    "page": 9,
    "quote": "The interest rate of 4.75% used to calculate capital recovery cost is the effective long term interest rate effective January 2013."
   },
-  "operatingInterestRatePct": null,
+  "operatingInterestRatePct": {
+   "value": 5.75,
+   "unit": "%",
+   "page": 7,
+   "quote": "Interest on operating capital is based on cash operating costs and is calculated monthly until harvest at a nominal rate of 5.75% per year."
+  },
   "laborMachineRate": null,
   "laborNonMachineRate": null,
   "laborOverheadPct": {
@@ -637,6 +642,32 @@
     "customRent": 0,
     "totalCost": 19
    }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 0,
+    "rows": 19,
+    "value": 2197,
+    "page": 17,
+    "quote": "TOTAL CULTURAL COSTS 51.84 780 126 47 1,064 180 2,197"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 19,
+    "rows": 4,
+    "value": 30757,
+    "page": 17,
+    "quote": "TOTAL HARVEST COSTS 136.30 1,945 297 131 13,510 14,875 30,757"
+   },
+   {
+    "label": "TOTAL POST HARVEST COSTS",
+    "from": 23,
+    "rows": 8,
+    "value": 3699,
+    "page": 17,
+    "quote": "TOTAL POST HARVEST COSTS 282.53 3,515 15 6 163 0 3,699"
+   }
   ]
  },
  "equipment": [
@@ -1099,6 +1130,105 @@
    "DEC"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": null,
+    "cash": 167,
+    "harvest": false,
+    "interest": null
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": null,
+    "cash": 124,
+    "harvest": false,
+    "interest": null
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": null,
+    "cash": 2522,
+    "harvest": false,
+    "interest": null
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": null,
+    "cash": 393,
+    "harvest": false,
+    "interest": null
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": null,
+    "cash": 458,
+    "harvest": false,
+    "interest": null
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": null,
+    "cash": 5596,
+    "harvest": false,
+    "interest": null
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": null,
+    "cash": 10567,
+    "harvest": false,
+    "interest": null
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": null,
+    "cash": 10570,
+    "harvest": false,
+    "interest": null
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": null,
+    "cash": 5583,
+    "harvest": false,
+    "interest": null
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": null,
+    "cash": 1402,
+    "harvest": false,
+    "interest": null
+   },
+   {
+    "label": "NOV",
+    "month": 10,
+    "operating": null,
+    "cash": 2508,
+    "harvest": false,
+    "interest": null
+   },
+   {
+    "label": "DEC",
+    "month": 11,
+    "operating": null,
+    "cash": 274,
+    "harvest": false,
+    "interest": null
+   }
+  ],
+  "interestTotal": null,
   "page": 22,
   "quote": "(continued) MONTHLY CASH COSTS PER ACRE TO PRODUCE BLACKBERRIES: PRODUCTION YEARS 2-5"
  },

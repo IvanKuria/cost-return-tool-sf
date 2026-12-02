@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/08/4a/084a8c93-1e36-496e-ad76-bd984109834e/2016oliveoilsacvalley-highdensityfinaldraft7.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/current/commodities/olive-oil",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-14",
   "archived": false,
   "indexYear": 2016,
   "priceYear": {
@@ -406,6 +406,32 @@
     "customRent": 0,
     "totalCost": 98
    }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 0,
+    "rows": 12,
+    "value": 561,
+    "page": 14,
+    "quote": "TOTAL CULTURAL COSTS 6.31 173 29 17 251 91 561"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 12,
+    "rows": 2,
+    "value": 400,
+    "page": 14,
+    "quote": "TOTAL HARVEST COSTS 0.00 0 0 0 0 400 400"
+   },
+   {
+    "label": "TOTAL POSTHARVES COSTS",
+    "from": 14,
+    "rows": 2,
+    "value": 144,
+    "page": 14,
+    "quote": "TOTAL POSTHARVES COSTS 0.57 13 6 4 120 0 144"
+   }
   ]
  },
  "equipment": [
@@ -784,6 +810,105 @@
    "FEB"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 49,
+    "cash": 61,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 128,
+    "cash": 139,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 62,
+    "cash": 74,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 97,
+    "cash": 109,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 77,
+    "cash": 88,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 32,
+    "cash": 43,
+    "harvest": false,
+    "interest": 2
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 45,
+    "cash": 104,
+    "harvest": false,
+    "interest": 2
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 434,
+    "cash": 445,
+    "harvest": true,
+    "interest": 3
+   },
+   {
+    "label": "NOV",
+    "month": 10,
+    "operating": 155,
+    "cash": 166,
+    "harvest": false,
+    "interest": -1
+   },
+   {
+    "label": "DEC",
+    "month": 11,
+    "operating": 12,
+    "cash": 15,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 12,
+    "cash": 63,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 12,
+    "cash": 15,
+    "harvest": false,
+    "interest": 0
+   }
+  ],
+  "interestTotal": 10,
   "page": 16,
   "quote": "MONTHLY CASH COSTS – SUPER-HIGH DENSITY OLIVES"
  },

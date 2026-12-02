@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/84/4f/844f0de3-7c1c-4bd3-89ac-893e3388c140/cherry2017_nsjv_final_draft4.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/current/commodities/cherries",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-14",
   "archived": false,
   "indexYear": 2017,
   "priceYear": {
@@ -620,6 +620,32 @@
     "customRent": 0,
     "totalCost": 41
    }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 0,
+    "rows": 24,
+    "value": 2967,
+    "page": 14,
+    "quote": "TOTAL CULTURAL COSTS 11.37 1,273 90 56 1,488 59 2,967"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 24,
+    "rows": 5,
+    "value": 11781,
+    "page": 14,
+    "quote": "TOTAL HARVEST COSTS 0.00 0 0 0 11,781 0 11,781"
+   },
+   {
+    "label": "TOTAL ASSESSMENT COSTS",
+    "from": 29,
+    "rows": 1,
+    "value": 41,
+    "page": 14,
+    "quote": "TOTAL ASSESSMENT COSTS 0.00 0 0 0 41 0 41"
+   }
   ]
  },
  "equipment": [
@@ -1076,6 +1102,97 @@
    "NOV"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 1127,
+    "cash": 1149,
+    "harvest": false,
+    "interest": 4
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 93,
+    "cash": 303,
+    "harvest": false,
+    "interest": 5
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 498,
+    "cash": 520,
+    "harvest": false,
+    "interest": 6
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 304,
+    "cash": 326,
+    "harvest": false,
+    "interest": 8
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 12032,
+    "cash": 12054,
+    "harvest": true,
+    "interest": 52
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 364,
+    "cash": 386,
+    "harvest": false,
+    "interest": -3
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 83,
+    "cash": 293,
+    "harvest": false,
+    "interest": -1
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 95,
+    "cash": 611,
+    "harvest": false,
+    "interest": -1
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 63,
+    "cash": 85,
+    "harvest": false,
+    "interest": -1
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 18,
+    "cash": 40,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "NOV",
+    "month": 10,
+    "operating": 104,
+    "cash": 126,
+    "harvest": false,
+    "interest": 0
+   }
+  ],
+  "interestTotal": 69,
   "page": 18,
   "quote": "MONTHLY COSTS PER ACRE TO PRODUCE CHERRY"
  },

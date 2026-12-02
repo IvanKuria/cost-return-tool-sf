@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/79/77/7977d8f7-9f4e-4858-abc8-74c81163b3a5/blueberryvs2009.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/archived/commodities/blueberries",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-30",
   "archived": true,
   "indexYear": 2009,
   "priceYear": {
@@ -64,7 +64,12 @@
    "page": 9,
    "quote": "The interest rate of 4.75% used to calculate capital recovery cost is the effective long term interest rate effective January 1, 2009."
   },
-  "operatingInterestRatePct": null,
+  "operatingInterestRatePct": {
+   "value": 5.75,
+   "unit": "%",
+   "page": 7,
+   "quote": "Interest on operating capital is based on cash operating costs and is calculated monthly until harvest at a nominal rate of 5.75% per year."
+  },
   "laborMachineRate": null,
   "laborNonMachineRate": null,
   "laborOverheadPct": {
@@ -408,6 +413,24 @@
     "materials": 9500,
     "customRent": 0,
     "totalCost": 9500
+   }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 0,
+    "rows": 13,
+    "value": 3921,
+    "page": 14,
+    "quote": "TOTAL CULTURAL COSTS 122.57 1,431 140 2,020 330 3,921"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 13,
+    "rows": 3,
+    "value": 23086,
+    "page": 14,
+    "quote": "TOTAL HARVEST COSTS 1,008.34 10,793 133 12,160 0 23,086"
    }
   ]
  },
@@ -857,6 +880,105 @@
    "DEC"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 22,
+    "cash": 335,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 629,
+    "cash": 684,
+    "harvest": false,
+    "interest": 3
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 181,
+    "cash": 236,
+    "harvest": false,
+    "interest": 4
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 326,
+    "cash": 381,
+    "harvest": false,
+    "interest": 5
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 11954,
+    "cash": 12008,
+    "harvest": true,
+    "interest": 62
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 12031,
+    "cash": 12086,
+    "harvest": true,
+    "interest": 120
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 609,
+    "cash": 663,
+    "harvest": false,
+    "interest": -9
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 269,
+    "cash": 324,
+    "harvest": false,
+    "interest": -7
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 270,
+    "cash": 325,
+    "harvest": false,
+    "interest": -5
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 151,
+    "cash": 206,
+    "harvest": false,
+    "interest": -4
+   },
+   {
+    "label": "NOV",
+    "month": 10,
+    "operating": 18,
+    "cash": 73,
+    "harvest": false,
+    "interest": -4
+   },
+   {
+    "label": "DEC",
+    "month": 11,
+    "operating": 710,
+    "cash": 765,
+    "harvest": false,
+    "interest": -4
+   }
+  ],
+  "interestTotal": 161,
   "page": 16,
   "quote": "MONTHLY CASH COSTS PER ACRE to PRODUCE BLUEBERRIES"
  },

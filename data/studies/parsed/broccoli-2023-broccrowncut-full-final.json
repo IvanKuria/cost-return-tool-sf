@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/pub/2023/08/04/2023-broccrowncut-full-final.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/current/commodities/broccoli",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-14",
   "archived": false,
   "indexYear": 2023,
   "priceYear": {
@@ -524,6 +524,24 @@
     "materials": 0,
     "customRent": 756,
     "totalCost": 756
+   }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 0,
+    "rows": 20,
+    "value": 3550,
+    "page": 11,
+    "quote": "TOTAL CULTURAL COSTS 27.83 775 456 229 1,765 325 3,550"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 20,
+    "rows": 3,
+    "value": 6188,
+    "page": 11,
+    "quote": "TOTAL HARVEST COSTS 0.00 0 0 0 0 6,188 6,188"
    }
   ]
  },
@@ -1246,6 +1264,57 @@
    "OCT"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 777,
+    "cash": 846,
+    "harvest": false,
+    "interest": 5
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 1208,
+    "cash": 1277,
+    "harvest": false,
+    "interest": 11
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 508,
+    "cash": 582,
+    "harvest": false,
+    "interest": 14
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 773,
+    "cash": 2575,
+    "harvest": false,
+    "interest": 19
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 339,
+    "cash": 408,
+    "harvest": false,
+    "interest": 21
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 6260,
+    "cash": 6328,
+    "harvest": true,
+    "interest": 57
+   }
+  ],
+  "interestTotal": 127,
   "page": 14,
   "quote": "MONTHLY COSTS PER ACRE TO PRODUCE AND HARVEST BROCCOLI – CROWN CUT"
  },

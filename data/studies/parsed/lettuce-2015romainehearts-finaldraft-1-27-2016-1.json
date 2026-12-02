@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/50/a0/50a0bad6-1cf0-4d61-a632-78b6fe2ff538/2015romainehearts-finaldraft_1-27-2016-1.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/archived/commodities/lettuce",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-30",
   "archived": true,
   "indexYear": 2015,
   "priceYear": {
@@ -573,6 +573,24 @@
     "materials": 0,
     "customRent": 563,
     "totalCost": 563
+   }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 0,
+    "rows": 23,
+    "value": 2874,
+    "page": 10,
+    "quote": "TOTAL CULTURAL COSTS 8.66 588 241 200 1,439 406 2,874"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 23,
+    "rows": 3,
+    "value": 5813,
+    "page": 10,
+    "quote": "TOTAL HARVEST COSTS 0.00 0 0 0 0 5,813 5,813"
    }
   ]
  },
@@ -1324,6 +1342,65 @@
    "APR"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 255,
+    "cash": 310,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "NOV",
+    "month": 10,
+    "operating": 349,
+    "cash": 403,
+    "harvest": false,
+    "interest": 3
+   },
+   {
+    "label": "DEC",
+    "month": 11,
+    "operating": 13,
+    "cash": 67,
+    "harvest": false,
+    "interest": 3
+   },
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 736,
+    "cash": 797,
+    "harvest": false,
+    "interest": 6
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 875,
+    "cash": 929,
+    "harvest": false,
+    "interest": 11
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 410,
+    "cash": 464,
+    "harvest": false,
+    "interest": 12
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 6127,
+    "cash": 7481,
+    "harvest": true,
+    "interest": 42
+   }
+  ],
+  "interestTotal": 78,
   "page": 13,
   "quote": "MONTHLY CASH COSTS PER ACRE TO PRODUCE AND HARVEST ROMAINE HEARTS"
  },

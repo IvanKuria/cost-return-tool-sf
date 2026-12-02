@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/18/2d/182dcc66-2b3e-4048-b639-b87d0a6456fd/2018sunflowerssacval-finaldraft_92618.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/current/commodities/sunflowers",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-14",
   "archived": false,
   "indexYear": 2018,
   "priceYear": {
@@ -546,6 +546,48 @@
     "materials": 0,
     "customRent": 5,
     "totalCost": 5
+   }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL PRE-PLANT COSTS",
+    "from": 0,
+    "rows": 10,
+    "value": 241,
+    "page": 11,
+    "quote": "TOTAL PRE-PLANT COSTS 1.11 84 52 22 83 0 241"
+   },
+   {
+    "label": "TOTAL PLANTING COSTS",
+    "from": 10,
+    "rows": 1,
+    "value": 69,
+    "page": 11,
+    "quote": "TOTAL PLANTING COSTS 0.14 4 6 4 55 0 69"
+   },
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 11,
+    "rows": 11,
+    "value": 649,
+    "page": 11,
+    "quote": "TOTAL CULTURAL COSTS 2.63 170 28 10 416 24 649"
+   },
+   {
+    "label": "TOTAL POST-HARVEST COSTS",
+    "from": 22,
+    "rows": 1,
+    "value": 15,
+    "page": 11,
+    "quote": "TOTAL POST-HARVEST COSTS 0.00 9 0 0 6 0 15"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 23,
+    "rows": 2,
+    "value": 13,
+    "page": 11,
+    "quote": "TOTAL HARVEST COSTS 0.07 2 3 3 0 5 13"
    }
   ]
  },
@@ -1444,6 +1486,113 @@
    "OCT"
   ],
   "spansTwoYears": true,
+  "byColumn": [
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 75,
+    "cash": 97,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "NOV",
+    "month": 10,
+    "operating": 28,
+    "cash": 34,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "DEC",
+    "month": 11,
+    "operating": 84,
+    "cash": 89,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 15,
+    "cash": 23,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 6,
+    "cash": 14,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 70,
+    "cash": 76,
+    "harvest": false,
+    "interest": 1
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 193,
+    "cash": 199,
+    "harvest": false,
+    "interest": 2
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 92,
+    "cash": 97,
+    "harvest": false,
+    "interest": 2
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 220,
+    "cash": 226,
+    "harvest": false,
+    "interest": 3
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 136,
+    "cash": 417,
+    "harvest": false,
+    "interest": 4
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 47,
+    "cash": 52,
+    "harvest": false,
+    "interest": 4
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 18,
+    "cash": 24,
+    "harvest": true,
+    "interest": 0
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 20,
+    "cash": 26,
+    "harvest": false,
+    "interest": 0
+   }
+  ],
+  "interestTotal": 19,
   "page": 15,
   "quote": "MONTHLY COSTS PER ACRE TO PRODUCE SUNFLOWERS"
  },

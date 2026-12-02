@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/50/a8/50a8805e-03a8-4092-82ca-ce18cfb92b2b/2015pistachios_san_joaquin_valley-south_oct29.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/archived/commodities/pistachios",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-30",
   "archived": true,
   "indexYear": 2015,
   "priceYear": {
@@ -59,7 +59,12 @@
    "page": 12,
    "quote": "An interest rate of 4.75% is used to calculate capital recovery."
   },
-  "operatingInterestRatePct": null,
+  "operatingInterestRatePct": {
+   "value": 5.75,
+   "unit": "%",
+   "page": 19,
+   "quote": "Interest on operating capital @ 5.75% 53"
+  },
   "laborMachineRate": null,
   "laborNonMachineRate": null,
   "laborOverheadPct": null,
@@ -591,6 +596,24 @@
     "customRent": 0,
     "totalCost": 70
    }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 0,
+    "rows": 28,
+    "value": 2198,
+    "page": 19,
+    "quote": "TOTAL CULTURAL COSTS 10.88 277 84 35 1,346 455 2,198"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 28,
+    "rows": 2,
+    "value": 390,
+    "page": 19,
+    "quote": "TOTAL HARVEST COSTS 0.00 0 0 0 70 320 390"
+   }
   ]
  },
  "equipment": [
@@ -985,7 +1008,147 @@
   },
   "machineLaborFactor": null
  },
- "monthly": null,
+ "monthly": {
+  "basis": "per acre",
+  "cashCostsPerAcre": null,
+  "operatingPerAcre": [
+   472,
+   117,
+   82,
+   117,
+   225,
+   340,
+   440,
+   280,
+   496,
+   43,
+   31,
+   0
+  ],
+  "harvestMonths": [
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   true,
+   false,
+   false,
+   false
+  ],
+  "totalCheck": 2641,
+  "checkedRow": "TOTAL OPERATING COSTS (TOTAL CASH COSTS row: months sum to 2905 but the Total column says 3461)",
+  "columns": [
+   "JAN",
+   "FEB",
+   "MAR",
+   "APR",
+   "MAY",
+   "JUN",
+   "JUL",
+   "AUG",
+   "SEP",
+   "OCT",
+   "NOV"
+  ],
+  "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 472,
+    "cash": 582,
+    "harvest": false,
+    "interest": 2
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 117,
+    "cash": 127,
+    "harvest": false,
+    "interest": 3
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 82,
+    "cash": 90,
+    "harvest": false,
+    "interest": 3
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 117,
+    "cash": 128,
+    "harvest": false,
+    "interest": 4
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 225,
+    "cash": 226,
+    "harvest": false,
+    "interest": 5
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 340,
+    "cash": 342,
+    "harvest": false,
+    "interest": 6
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 440,
+    "cash": 544,
+    "harvest": false,
+    "interest": 8
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 280,
+    "cash": 283,
+    "harvest": false,
+    "interest": 10
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 496,
+    "cash": 497,
+    "harvest": true,
+    "interest": 12
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 43,
+    "cash": 45,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "NOV",
+    "month": 10,
+    "operating": 31,
+    "cash": 41,
+    "harvest": false,
+    "interest": 0
+   }
+  ],
+  "interestTotal": 53,
+  "page": 23,
+  "quote": "MONTHLY CASH COSTS PER ACRE TO PRODUCE PISTACHIOS"
+ },
  "establishment": {
   "table": {
    "title": "COSTS PER ACRE TO ESTABLISH A PISTACHIO ORCHARD",
@@ -2249,6 +2412,7 @@
    "businessOverhead",
    "insuranceRatePct",
    "propertyTaxRatePct",
+   "monthly",
    "establishment"
   ],
   "fieldsMissing": [
@@ -2259,12 +2423,12 @@
    "landRentPerAcre",
    "capitalRecoveryFormula",
    "machineLaborFactor",
-   "monthly",
    "establishmentAccumulated",
    "establishmentAnnual"
   ],
   "warnings": [
-   "monthly table not used: MONTHLY CASH COSTS PER ACRE TO PRODUCE PISTACHIOS: TOTAL CASH COSTS row: months sum to 2905 but the Total column says 3461",
+   "operating interest rate read from the costs table interest row; the text states none",
+   "monthly table gives operating costs by month only; cash overhead is not spread by month in this study",
    "establishment table: Total Yield: Dry, In-Shell Pounds Per Acre (page 15) is a yield line, not a cost; left out of the table",
    "establishment table: Total Yield: Dry, In-Shell Pounds Per Acre (page 16) is a yield line, not a cost; left out of the table",
    "establishment total: no printed figure names the amortized column; took the last column (6th) of ACCUMULATED NET CASH COSTS/ACRE"

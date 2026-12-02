@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/f1/ce/f1ce757f-c350-482c-a4fb-89657da2b07a/walnut_org_nc2013.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/archived/commodities/walnuts",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-30",
   "archived": true,
   "indexYear": 2013,
   "priceYear": {
@@ -59,7 +59,12 @@
    "page": 7,
    "quote": "The interest rate of 4.75% is used to calculate capital recovery."
   },
-  "operatingInterestRatePct": null,
+  "operatingInterestRatePct": {
+   "value": 5.75,
+   "unit": "%",
+   "page": 6,
+   "quote": "Interest on operating capital is based on cash operating costs and is calculated monthly until harvest at a nominal rate of 5.75% per year."
+  },
   "laborMachineRate": {
    "value": 15,
    "unit": "$/hr",
@@ -414,6 +419,24 @@
     "materials": 9,
     "customRent": 0,
     "totalCost": 9
+   }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL Cultural COSTS",
+    "from": 0,
+    "rows": 12,
+    "value": 886,
+    "page": 10,
+    "quote": "TOTAL Cultural COSTS 8.12 189 90 23 518 66 886"
+   },
+   {
+    "label": "TOTAL Harvest COSTS",
+    "from": 12,
+    "rows": 4,
+    "value": 304,
+    "page": 10,
+    "quote": "TOTAL Harvest COSTS 2.00 27 0 0 9 268 304"
    }
   ]
  },
@@ -816,6 +839,105 @@
    "DEC"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 321,
+    "cash": 440,
+    "harvest": false,
+    "interest": 2
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 73,
+    "cash": 95,
+    "harvest": false,
+    "interest": 2
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 16,
+    "cash": 94,
+    "harvest": false,
+    "interest": 2
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 16,
+    "cash": 118,
+    "harvest": false,
+    "interest": 2
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 24,
+    "cash": 46,
+    "harvest": false,
+    "interest": 2
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 70,
+    "cash": 111,
+    "harvest": false,
+    "interest": 2
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 111,
+    "cash": 133,
+    "harvest": false,
+    "interest": 3
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 142,
+    "cash": 164,
+    "harvest": false,
+    "interest": 4
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 93,
+    "cash": 115,
+    "harvest": false,
+    "interest": 4
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 323,
+    "cash": 383,
+    "harvest": true,
+    "interest": 6
+   },
+   {
+    "label": "NOV",
+    "month": 10,
+    "operating": 14,
+    "cash": 36,
+    "harvest": false,
+    "interest": 0
+   },
+   {
+    "label": "DEC",
+    "month": 11,
+    "operating": 14,
+    "cash": 116,
+    "harvest": false,
+    "interest": 0
+   }
+  ],
+  "interestTotal": 28,
   "page": 12,
   "quote": "MONTHLY CASH COSTS PER ACRE TO PRODUCE ORGANIC WALNUTS"
  },

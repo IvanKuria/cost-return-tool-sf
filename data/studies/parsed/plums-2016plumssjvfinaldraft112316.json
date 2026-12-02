@@ -11,7 +11,7 @@
   "url": "https://coststudyfiles.ucdavis.edu/uploads/cs_public/05/1e/051eabc3-9bdd-45cc-9c85-f122f8f275f0/2016plumssjvfinaldraft112316.pdf",
   "indexPage": "https://coststudies.ucdavis.edu/current/commodities/plums",
   "publisher": "UC Davis Department of Agricultural and Resource Economics / UC Cooperative Extension",
-  "fetchedAt": "2026-10-28",
+  "fetchedAt": "2026-09-14",
   "archived": false,
   "indexYear": 2016,
   "priceYear": {
@@ -502,6 +502,24 @@
     "materials": 0,
     "customRent": 1440,
     "totalCost": 1440
+   }
+  ],
+  "sectionTotals": [
+   {
+    "label": "TOTAL CULTURAL COSTS",
+    "from": 0,
+    "rows": 18,
+    "value": 2570,
+    "page": 13,
+    "quote": "TOTAL CULTURAL COSTS 4.89 1,275 35 24 1,059 177 2,570"
+   },
+   {
+    "label": "TOTAL HARVEST COSTS",
+    "from": 18,
+    "rows": 4,
+    "value": 8732,
+    "page": 13,
+    "quote": "TOTAL HARVEST COSTS 1.00 535 6 2 0 8,189 8,732"
    }
   ]
  },
@@ -1001,6 +1019,97 @@
    "OCT"
   ],
   "spansTwoYears": false,
+  "byColumn": [
+   {
+    "label": "DEC",
+    "month": 11,
+    "operating": 242,
+    "cash": 268,
+    "harvest": false,
+    "interest": 0.86
+   },
+   {
+    "label": "JAN",
+    "month": 0,
+    "operating": 321,
+    "cash": 347,
+    "harvest": false,
+    "interest": 1.99
+   },
+   {
+    "label": "FEB",
+    "month": 1,
+    "operating": 230,
+    "cash": 255,
+    "harvest": false,
+    "interest": 2.79
+   },
+   {
+    "label": "MAR",
+    "month": 2,
+    "operating": 47,
+    "cash": 198,
+    "harvest": false,
+    "interest": 2.95
+   },
+   {
+    "label": "APR",
+    "month": 3,
+    "operating": 729,
+    "cash": 755,
+    "harvest": false,
+    "interest": 5.51
+   },
+   {
+    "label": "MAY",
+    "month": 4,
+    "operating": 162,
+    "cash": 187,
+    "harvest": false,
+    "interest": 6.06
+   },
+   {
+    "label": "JUN",
+    "month": 5,
+    "operating": 174,
+    "cash": 200,
+    "harvest": false,
+    "interest": 6.65
+   },
+   {
+    "label": "JUL",
+    "month": 6,
+    "operating": 9242,
+    "cash": 9267,
+    "harvest": true,
+    "interest": 39.25
+   },
+   {
+    "label": "AUG",
+    "month": 7,
+    "operating": 136,
+    "cash": 162,
+    "harvest": false,
+    "interest": -0.78
+   },
+   {
+    "label": "SEP",
+    "month": 8,
+    "operating": 56,
+    "cash": 220,
+    "harvest": false,
+    "interest": -0.29
+   },
+   {
+    "label": "OCT",
+    "month": 9,
+    "operating": 27,
+    "cash": 52,
+    "harvest": false,
+    "interest": -0.1
+   }
+  ],
+  "interestTotal": 64.88,
   "page": 17,
   "quote": "MONTHLY COSTS PER ACRE TO PRODUCE PLUMS"
  },
