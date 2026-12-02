@@ -4,6 +4,7 @@ import { inputPatch, isMissing } from '../lib/inputs';
 import { EMPTY_PLAN, uid, type Action } from '../lib/store';
 import type { AllocationBasis, AreaUnit, EquipmentBasis, Farm, FarmCitedField, FarmResult, OverheadItem, Plan } from '../lib/types';
 import { METHOD } from '../lib/engine';
+import { STUDY_INSURANCE_RATE, STUDY_PROPERTY_TAX_RATE } from '../lib/rates';
 import { Button, Card, Choice, Field, Input, NumberInput, Select, SourceTag, money } from '../ui';
 import { useT } from '../i18n';
 
@@ -25,7 +26,7 @@ export function FarmScreen({ plan, dispatch }: { plan: Plan; dispatch: Dispatch<
   const rateTag = (field: 'insuranceRate' | 'propertyTaxRate') => {
     const item = METHOD.find(m => m.key === (field === 'insuranceRate' ? 'insurance' : 'propertyTax'));
     if (!item) return undefined;
-    const studyValue = field === 'insuranceRate' ? 0.843 : 1;
+    const studyValue = field === 'insuranceRate' ? STUDY_INSURANCE_RATE * 100 : STUDY_PROPERTY_TAX_RATE * 100;
     const citation = { ...item.citation, value: studyValue };
     return <SourceTag citation={citation} value={round(farm[field] * 100, 4)} onRestore={() => set({ [field]: studyValue / 100 })} />;
   };
