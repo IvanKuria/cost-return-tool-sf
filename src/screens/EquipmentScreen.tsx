@@ -2,7 +2,7 @@ import { restoreSourceValue } from '../lib/source';
 import { useState, type Dispatch } from 'react';
 import type { Action } from '../lib/store';
 import type { Condition, Equipment, Farm, FarmResult, MachineRates, Plan } from '../lib/types';
-import { machineHoursInPlan, machineRates, machineRatesInPlan, newBlankEquipment, newEquipmentFromCatalog, ownership } from '../lib/engine';
+import { machineHoursInPlan, machineRates, repairsByHour, machineRatesInPlan, newBlankEquipment, newEquipmentFromCatalog, ownership } from '../lib/engine';
 import { EquipmentStudyPicker } from './StudyPickers';
 import { Button, Card, Choice, SourceTag, Field, Input, NumberInput, money, num, cents } from '../ui';
 import { Slider as ShadSlider } from '@/components/ui/slider';
@@ -119,6 +119,8 @@ function EquipmentForm({ farm, draft, hours, onChange, onSave, onCancel }: { far
   const o = ownership(draft, farm);
   const total = hours.crop + hours.custom;
   const r: MachineRates = machineRates(draft, farm, total);
+  // A study machine is charged repairs per hour it runs, so its year is that rate x this plan's hours, not the study's.
+  const repairsYear = repairsByHour(draft) ? r.repairsPerHour * total : o.repairsPerYear;
   const salvage = Math.min(draft.salvageValue, draft.pricePaid);
   const lossPerYear = draft.keepYears > 0 && salvage < draft.pricePaid ? (draft.pricePaid - salvage) / draft.keepYears : 0;
   const studyPct = draft.citations.repairsPctPerYear?.value ?? null;
@@ -194,7 +196,7 @@ function EquipmentForm({ farm, draft, hours, onChange, onSave, onCancel }: { far
       <div className="rounded-[var(--radius-ctl)] bg-well px-4 py-3 flex flex-col gap-2">
         {incomplete && <p className="font-medium text-[14px]">{t('inputs.provisional')}</p>}
         <div className="text-[16px]">
-          {t('equip.result.year', { year: money(o.totalPerYear), repairs: money(o.repairsPerYear) })}
+          {t('equip.result.year', { year: money(o.totalPerYear), repairs: money(repairsYear) })}
           {total > 0 && <> {t('equip.result.hour', { hours: hrs(total), hour: cents(r.allInPerHour) })}</>}
         </div>
         <div className="grid grid-cols-2 gap-x-4 gap-y-1 text-[14px] text-ink-2">
@@ -206,7 +208,7 @@ function EquipmentForm({ farm, draft, hours, onChange, onSave, onCancel }: { far
           <span>{t('equip.breakdown.insurance')}</span><span className="tnum text-ink text-right">{money(o.insurance)}</span>
           <span>{t('equip.breakdown.taxes')}</span><span className="tnum text-ink text-right">{money(o.taxes)}</span>
           <span className="font-medium text-ink">{t('equip.breakdown.total')}</span><span className="tnum text-ink text-right font-medium">{money(o.totalPerYear)}</span>
-          <span>{t('equip.breakdown.repairsYear')}</span><span className="tnum text-ink text-right">{money(o.repairsPerYear)}</span>
+          <span>{t('equip.breakdown.repairsYear')}</span><span className="tnum text-ink text-right">{money(repairsYear)}</span>
           {total > 0 ? (
             <>
               <span className="col-span-2 border-t border-line pt-1 mt-1 font-medium text-ink">{t('equip.breakdown.hourAt', { hours: hrs(total) })}</span>

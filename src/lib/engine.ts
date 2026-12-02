@@ -4,6 +4,10 @@ import type { ParsedStudy } from '../data/studySchema';
 import type { AllocationBasis, Citation, Condition, Crop, CropOperation, CustomWorkResult, MachineRates, MachineUse, CropResult, Equipment, Farm, FarmResult, MachineResult, OwnershipBreakdown, Plan } from './types';
 import { uid } from './store';
 import { isMonthlyProfile } from './inputs';
+import postHarvestCreditJson from './postHarvestCredit.json';
+
+/** Studies whose text says post-harvest operations are discounted back to the last harvest month with a negative interest charge (page and sentence). */
+const POST_HARVEST_CREDIT: Record<string, { page: number; quote: string }> = postHarvestCreditJson;
 
 const SQFT_PER_ACRE = 43560;
 // Both rates are quoted from the UC Davis cost study method; see METHOD below and the Sources screen.
@@ -266,6 +270,13 @@ export function computePlan(plan: Plan): FarmResult {
         const charge = cumulative * monthlyRate;
         costsByMonth[m] += charge;
         interest += charge;
+      }
+      // A study that says so discounts post-harvest operations back to the last harvest month with a negative charge: each
+      // month after harvest takes off the monthly rate x the operating cost still to come that year (same as the repricer).
+      if (c.studyId && POST_HARVEST_CREDIT[c.studyId]) for (let m = end + 1; m < 12; m++) {
+        const credit = costsByMonth.slice(m).reduce((a, b) => a + b, 0) * monthlyRate;
+        costsByMonth[m] -= credit;
+        interest -= credit;
       }
       monthly = { revenue: revenueByMonth, costs: costsByMonth };
       for (let m = 0; m < 12; m++) monthlyCash[m] += monthly.revenue[m] - monthly.costs[m];

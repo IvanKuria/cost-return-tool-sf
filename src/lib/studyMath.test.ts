@@ -31,11 +31,12 @@ function studyMachine(id: string, description: string, eid = 'm'): Equipment {
 }
 
 /** The Cost Study Repricer's operatingInterest (cost-study-repricer src/lib/reprice.ts), restated for comparison. */
-function repricerInterest(weights: number[], harvest: boolean[], operating: number, rate: number): number {
+function repricerInterest(weights: number[], harvest: boolean[], operating: number, rate: number, postHarvestCredit = false): number {
   const total = weights.reduce((a, b) => a + Math.max(0, b), 0);
   const last = harvest.lastIndexOf(true), end = last >= 0 ? last : 11;
   let cum = 0, interest = 0;
   for (let i = 0; i <= end; i++) { cum += operating * Math.max(0, weights[i]) / total; interest += cum * rate / 12; }
+  if (postHarvestCredit) for (let i = end + 1; i < 12; i++) { let rest = 0; for (let j = i; j < 12; j++) rest += operating * Math.max(0, weights[j]) / total; interest -= rest * rate / 12; }
   return interest;
 }
 
@@ -71,18 +72,17 @@ describe('1. interest on operating capital, the study way', () => {
     expect(costs[11]).toBe(0);
   });
 
-  it('reproduces blackberries and almonds as closely as the repricer does', () => {
-    // Blackberries 2024, Table 7 p.24-25: printed interest 1,302 at 9 percent, harvest July to October. The study also
-    // discounts post-harvest costs back to the last harvest month, which neither tool does: both give 1,313.88.
-    const b = oneAcre(BLACKBERRIES);
-    expect(b.r.costParts.interest).toBeCloseTo(1313.88, 1);
-    expect(Math.abs(b.r.costParts.interest - 1302) / 1302).toBeLessThan(0.01);
-    // Almonds 2024, Table 4 p.21: the interest row is 1 5 6 8 10 12 15 22 through the August harvest (79), then -6 -5 -4 -1
-    // for the post-harvest discount (p.10: "discounted back to the last harvest month using a negative interest charge"),
-    // printing 63. Both tools charge the 79 through harvest (the repricer gives 79.38).
-    const a = oneAcre(ALMONDS);
-    expect(a.r.costParts.interest).toBeCloseTo(79.34, 1);
-    expect(Math.abs(a.r.costParts.interest - (1 + 5 + 6 + 8 + 10 + 12 + 15 + 22))).toBeLessThan(1);
+  it('reproduces blackberries and almonds, post-harvest credit included, as the repricer does', () => {
+    // Both studies discount post-harvest operations back to the last harvest month with a negative interest charge
+    // (almonds p.10, blackberries p.8), and both tools now do too. Almonds 2024, Table 4 p.21: 1 5 6 8 10 12 15 22 through the
+    // August harvest (79), then -6 -5 -4 -1, printing 63. Blackberries 2024, Table 7 p.24-25: printed 1,302 at 9 percent.
+    for (const [id, printed, tolerance] of [[ALMONDS, 63, 2.5], [BLACKBERRIES, 1302, 0.01 * 1302]] as const) {
+      const { s, base, r } = oneAcre(id);
+      const m = s.monthly!;
+      const rate = s.assumptions.operatingInterestRatePct!.value / 100;
+      expect(r.costParts.interest).toBeCloseTo(repricerInterest(m.operatingPerAcre!, m.harvestMonths, base, rate, true), 6);
+      expect(Math.abs(r.costParts.interest - printed)).toBeLessThan(tolerance);
+    }
   });
 
   it('charges every month through December when sales run to December', () => {
