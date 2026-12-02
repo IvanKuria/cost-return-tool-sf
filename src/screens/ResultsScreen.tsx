@@ -341,7 +341,7 @@ function CashFlowTable({ plan, result }: { plan: Plan; result: FarmResult }) {
     if (mode === 'percent' && isTotal) return '';
     return money(v);
   };
-  const tone = (row: Row, v: number) => Math.abs(v) < 0.5 ? 'text-ink-3' : row.kind === 'out' ? 'text-loss' : row.kind === 'in' ? '' : v < 0 ? 'text-loss' : 'text-gain';
+  const tone = (row: Row, v: number) => Math.abs(v) < 0.5 ? 'text-ink-3' : row.kind === 'out' || row.kind === 'in' ? '' : v < 0 ? 'text-loss' : 'text-gain';
   const cellCls = 'px-1.5 py-1.5 text-right tnum whitespace-nowrap text-[12px] sm:text-[12.5px]';
   return (
     <section aria-labelledby="cashflow-heading">

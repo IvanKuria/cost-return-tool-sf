@@ -101,8 +101,9 @@ export function FarmScreen({ plan, dispatch }: { plan: Plan; dispatch: Dispatch<
           <div className="text-[14px] text-ink-2">{t('farm.overhead.hint')}</div>
         </div>
         {items.map(o => (
-          <div key={o.id} className="grid grid-cols-1 sm:grid-cols-[1fr_210px_auto] gap-2 items-start">
-            <div className="min-w-0">
+          <div key={o.id} className="grid grid-cols-1 sm:grid-cols-[1fr_auto] gap-2 items-start">
+            {/* The name gets the full width on its own line so long names are never cut off; amount, basis and remove sit below. */}
+            <div className="min-w-0 sm:col-span-2">
               <Input className="min-w-0" value={o.name} title={o.name || undefined} onChange={e => setItem(o.id, { name: e.target.value })} placeholder={t('farm.overhead.namePlaceholder')} aria-label={t('farm.overhead.nameAria')} />
               {o.citation && <div className="mt-1"><SourceTag citation={o.citation} value={o.amountPerYear} onRestore={o.citation.value != null ? () => setItem(o.id, { amountPerYear: o.citation!.value as number }) : undefined} /></div>}
             </div>
