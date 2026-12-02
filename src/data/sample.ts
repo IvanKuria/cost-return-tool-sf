@@ -1,6 +1,6 @@
 import type { Citation, Crop, Equipment, Plan } from '../lib/types';
 import { newCropFromStudy, newEquipmentFromCatalog, STUDY_INSURANCE_RATE, STUDY_PROPERTY_TAX_RATE } from '../lib/engine';
-import { cite, equipmentCatalog, normalizeDescription, studyById } from './studies';
+import { cite, equipmentCatalog, normalizeDescription, studyById, studyLaborFit } from './studies';
 
 // Example farm built only from UC Davis Central Coast cost studies. Every default here is cited.
 // The example inputs that are the farmer's own to make (acres, machine hours, year bought,
@@ -42,8 +42,17 @@ function sampleFarm(): Plan['farm'] {
   if (a.operatingInterestRatePct) { farm.operatingInterestRate = a.operatingInterestRatePct.value / 100; citations.operatingInterestRate = cite(s, a.operatingInterestRatePct.page, a.operatingInterestRatePct.quote, 'Interest rate on operating capital', a.operatingInterestRatePct.value); }
   if (a.interestRatePct) { farm.interestRate = a.interestRatePct.value / 100; citations.interestRate = cite(s, a.interestRatePct.page, a.interestRatePct.quote, 'Interest rate for capital recovery', a.interestRatePct.value); }
   if (a.laborNonMachineRate) {
-    farm.hiredLaborRate = a.laborNonMachineRate.value;
-    citations.hiredLaborRate = cite(s, a.laborNonMachineRate.page, a.laborNonMachineRate.quote, 'Field labor rate', a.laborNonMachineRate.value);
+    // The farm's wage is before payroll overhead and the engine adds the overhead on top. When the study's wage already
+    // includes its overhead (its labor column is reproduced by the wage as stated, or the study says so), take the
+    // overhead back out first, or labor would be counted 1 + overhead times.
+    const fit = studyLaborFit(s);
+    const oh = a.laborOverheadPct?.value ?? 0;
+    const includesOverhead = oh > 0 && (fit ? fit.overheadPct == null : /includ\w*\s+overhead/i.test(`${a.laborNonMachineRate.quote} ${a.laborOverheadPct?.quote ?? ''}`));
+    const wage = includesOverhead ? Math.round(a.laborNonMachineRate.value / (1 + oh / 100) * 100) / 100 : a.laborNonMachineRate.value;
+    farm.hiredLaborRate = wage;
+    citations.hiredLaborRate = cite(s, a.laborNonMachineRate.page, includesOverhead
+      ? `${a.laborNonMachineRate.quote} (The study's $${a.laborNonMachineRate.value} includes ${oh} percent overhead. The farm's wage is entered before overhead, so $${a.laborNonMachineRate.value} / ${1 + oh / 100} = $${wage}; the ${oh} percent is added back as payroll overhead.)`
+      : a.laborNonMachineRate.quote, 'Field labor rate', wage);
     farm.ownLaborRate = a.laborNonMachineRate.value;
     citations.ownLaborRate = cite(s, a.laborNonMachineRate.page, `${a.laborNonMachineRate.quote} (The example pays the farmer the same field labor rate.)`, 'Field labor rate, used for the farmer', a.laborNonMachineRate.value);
   }

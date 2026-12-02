@@ -1,5 +1,5 @@
 import { useEffect, useReducer } from 'react';
-import { cropDefaultsFromStudy, studyById } from '../data/studies';
+import { cropDefaultsFromStudy, studyById, studyHoursFromRepairsCitation } from '../data/studies';
 import { STUDY_INSURANCE_RATE, STUDY_PROPERTY_TAX_RATE } from './rates';
 import type { Citation, Crop, CustomWorkJob, Equipment, Farm, Plan } from './types';
 
@@ -83,8 +83,12 @@ export function migratePlan(raw: unknown): Plan {
       delete (citations as Record<string, unknown>).repairsPerHour;
       const { repairsPerHour: _r, hoursPerYear: _h, ...rest } = e;
       const missing = (rest.missingFields ?? []).filter(f => !['repairsPerHour', 'hoursPerYear'].includes(f as string)) as Equipment['missingFields'];
-      return { ...rest, repairsPctPerYear: pct, citations, missingFields: missing } as Equipment;
+      // A cited repairs per hour stays a per-hour cost: the percent was worked out at those hours.
+      const repairsStudyHours = cits.repairsPerHour && pct > 0 ? e.hoursPerYear : null;
+      return { ...rest, repairsPctPerYear: pct, repairsStudyHours, citations, missingFields: missing } as Equipment;
     }
+    // Plans saved before repairs were per hour: a study machine's percent cites the study's hours ("x 2650 hours a year").
+    if (typeof e.fuelLubePerHour === 'number' && e.repairsStudyHours === undefined) return { ...e, repairsStudyHours: studyHoursFromRepairsCitation(e.citations.repairsPctPerYear) };
     if (typeof e.fuelLubePerHour === 'number') return e;
     // A v3 plan held one running figure. Keep it whole under fuel and lube rather than invent a split.
     const legacy = (e as { operatingCostPerHour?: number }).operatingCostPerHour ?? 0;

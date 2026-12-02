@@ -201,10 +201,12 @@ export function cropDefaultsFromStudy(s: ParsedStudy): CropDefaults {
 export function operationsFromStudy(s: ParsedStudy): CropOperation[] {
   const rows = s.costsPerAcre.operations;
   if (!rows || rows.length === 0) return [];
-  const machineRate = s.assumptions.laborMachineRate?.value ?? null;
-  const handRate = s.assumptions.laborNonMachineRate?.value ?? null;
   const factorItem = (s.method as { machineLaborFactor?: { value: number; page: number; quote: string } | null }).machineLaborFactor ?? null;
-  const factor = factorItem?.value ?? 1;
+  // The wages and operator-hours ratio that reproduce the study's labor column, the way the Cost Study Repricer reads them.
+  const fit = studyLaborFit(s);
+  const machineRate = fit?.machine ?? s.assumptions.laborMachineRate?.value ?? null;
+  const handRate = fit?.general ?? s.assumptions.laborNonMachineRate?.value ?? null;
+  const factor = fit?.ratio ?? factorItem?.value ?? 1;
   const r2 = (n: number) => Math.round(n * 100) / 100;
   return rows.map((o, i) => {
     const time = o.timeHrsPerAcre ?? 0;
@@ -215,7 +217,10 @@ export function operationsFromStudy(s: ParsedStudy): CropOperation[] {
     let operatorHours = 0, operatorDollars = 0, handHours = 0, otherLabor = 0;
     if (isMachine) {
       operatorHours = r2(time * factor);
-      notes.push(factorItem ? `Operator hours are the machine time times ${factor} (${factorItem.quote})` : 'Operator hours equal the machine time; this study states no machine labor factor');
+      notes.push(factorItem && factorItem.value === factor ? `Operator hours are the machine time times ${factor} (${factorItem.quote})`
+        : fit ? `Operator hours are the machine time times ${factor}; this study states no machine labor factor, and ${factor} reproduces its labor column`
+        : 'Operator hours equal the machine time; this study states no machine labor factor');
+      if (fit?.overheadPct != null) notes.push(`The study's wages are taken with ${fit.overheadPct} percent overhead added, which reproduces its labor column`);
       if (machineRate != null) {
         operatorDollars = Math.min(labor, operatorHours * machineRate);
         const rest = Math.max(0, labor - operatorDollars);
@@ -240,6 +245,48 @@ export function operationsFromStudy(s: ParsedStudy): CropOperation[] {
       materialsPerAcre: o.materials ?? 0, customPerAcre: o.customRent ?? 0, source: 'study', citation,
     };
   });
+}
+
+/** A study's labor rates as its own labor column uses them: machine and general wages per hour with overhead in, and operator
+ *  hours per machine hour. */
+export interface StudyLaborFit { machine: number; general: number | null; ratio: number; overheadPct: number | null }
+
+/**
+ * The same reading of a study's labor as the Cost Study Repricer's studyLabor (cost-study-repricer src/lib/reprice.ts): the
+ * stated machine labor factor, else the UC default 1.2 or another ratio studies use; the stated wages as printed, or with the
+ * stated overhead added, or (stated factor, no overhead given) the whole-percent overhead that reproduces the most rows.
+ * Null unless machine time x ratio x wage reproduces at least 3 operations and half of those with time and labor.
+ */
+export function studyLaborFit(s: ParsedStudy): StudyLaborFit | null {
+  const { laborMachineRate: wm, laborNonMachineRate: wg, laborOverheadPct: oh } = s.assumptions;
+  if (!(wm?.value && wm.value > 0)) return null;
+  const fits = (pred: number, printed: number) => Math.abs(pred - printed) <= 0.5 + 0.01 * Math.max(pred, printed);
+  const general = wg?.value && wg.value > 0 ? wg.value : null;
+  const timed = s.costsPerAcre.operations.filter(o => (o.timeHrsPerAcre ?? 0) > 0 && (o.labor ?? 0) > 0);
+  const kind = (o: (typeof timed)[number], perMachineHr: number, gen: number | null) => {
+    const t = o.timeHrsPerAcre ?? 0, l = o.labor ?? 0;
+    const m = fits(t * perMachineHr, l), g = gen != null && fits(t * gen, l);
+    return m && (!g || (o.fuel ?? 0) + (o.lubeRepairs ?? 0) > 0) ? 'machine' : g ? 'general' : null;
+  };
+  const count = (ratio: number, mult: number) => timed.filter(o => kind(o, wm.value * ratio * mult, general == null ? null : general * mult)).length;
+  const stated = s.method.machineLaborFactor?.value;
+  let best: { n: number; ratio: number; pct: number | null } | null = null;
+  for (const ratio of stated ? [stated] : [1.2, 1, 1.1, 1.15, 1.25])
+    for (const pct of oh?.value ? [null, oh.value] : [null]) {
+      const n = count(ratio, 1 + (pct ?? 0) / 100);
+      if (!best || n > best.n) best = { n, ratio, pct };
+    }
+  const enough = (b: typeof best) => !!b && b.n >= 3 && b.n >= 0.5 * timed.length;
+  if (!enough(best) && stated && !oh?.value) {
+    const counts = Array.from({ length: 71 }, (_, p) => count(stated, 1 + p / 100));
+    const max = Math.max(...counts);
+    let run: [number, number] = [0, 0];
+    for (let p = 0, len = -1; p <= 70; p++) if (counts[p] === max) { let q = p; while (q < 70 && counts[q + 1] === max) q++; if (q - p > len) { run = [p, q]; len = q - p; } p = q; }
+    if (max > (best?.n ?? 0)) best = { n: max, ratio: stated, pct: Math.round((run[0] + run[1]) / 2) };
+  }
+  if (!enough(best)) return null;
+  const mult = 1 + (best!.pct ?? 0) / 100;
+  return { machine: wm.value * mult, general: general == null ? null : general * mult, ratio: best!.ratio, overheadPct: best!.pct };
 }
 
 // ---------- equipment ----------
@@ -307,7 +354,7 @@ export interface EquipmentDefaults {
   salvageValue: number;
   fuelLubePerHour: number | null;
   repairsPctPerYear: number | null;   // the study's repairs per hour x its hours per year / its price
-  studyHoursPerYear: number | null;   // the study's total annual hours for this machine, for reference
+  studyHoursPerYear: number | null;   // the study's total annual hours for this machine: the hours the repairs percent is worked out at
   citations: { pricePaid: Citation; keepYears: Citation; salvageValue: Citation; fuelLubePerHour?: Citation; repairsPctPerYear?: Citation };
 }
 
@@ -334,11 +381,19 @@ export function equipmentDefaultsFromRow(entry: CatalogEntry, pick: CatalogRow =
     if (h.totalHours && h.totalHours > 0 && r.price > 0) {
       studyHoursPerYear = h.totalHours;
       const pct = (h.repairsPerHr * h.totalHours) / r.price;
-      repairsPctPerYear = Math.round(pct * 10000) / 10000;
-      citations.repairsPctPerYear = cite(s, h.page, `${h.line} (repairs $${h.repairsPerHr} per hour x ${h.totalHours} hours a year / price $${r.price} = ${(pct * 100).toFixed(2)} percent of the price each year)`, 'Repairs as a percent of price per year, from the hourly equipment table', repairsPctPerYear);
+      // Kept to 8 decimals, not 4: price x percent / the study's hours must give the printed repairs per hour back to the cent.
+      repairsPctPerYear = Math.round(pct * 1e8) / 1e8;
+      citations.repairsPctPerYear = cite(s, h.page, `${h.line} (repairs $${h.repairsPerHr} per hour x ${h.totalHours} hours a year / price $${r.price} = ${(pct * 100).toFixed(2)} percent of the price each year at the study's hours. Repairs are charged per hour the machine runs: price x percent / ${h.totalHours} hours, the study's $${h.repairsPerHr} per hour scaled to your price.)`, 'Repairs as a percent of price per year, from the hourly equipment table', repairsPctPerYear);
     }
   }
   return { name: r.description, typeId: entry.key, pricePaid: r.price, keepYears: r.yearsLife, salvageValue: r.salvageValue, fuelLubePerHour, repairsPctPerYear, studyHoursPerYear, citations };
+}
+
+/** The study's hours a year a repairs percent was worked out at, read back from its citation; null for a typed percent. */
+export function studyHoursFromRepairsCitation(c: Citation | undefined): number | null {
+  const m = /x\s*([\d,]+(?:\.\d+)?)\s*hours a year/.exec(c?.quote ?? '');
+  const h = m ? Number(m[1].replace(/,/g, '')) : NaN;
+  return Number.isFinite(h) && h > 0 ? h : null;
 }
 
 // ---------- method ----------

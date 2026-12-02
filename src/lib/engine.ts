@@ -36,12 +36,27 @@ export function ownership(e: Equipment, rates: OwnershipRates): OwnershipBreakdo
   return { capitalRecovery, interestOnSalvage, insurance, taxes, insuranceAndTax, totalPerYear, repairsPerYear };
 }
 
-/** Per-hour rates at a given number of hours a year. Owning and repairs are yearly amounts spread over the hours the machine actually runs. */
+/** True when a machine's repairs are a cost per hour of use: its percent was worked out at a study's hours. */
+export const repairsByHour = (e: Pick<Equipment, 'repairsStudyHours'>) => (e.repairsStudyHours ?? 0) > 0;
+
+/**
+ * Repairs per hour the machine runs. A study machine is charged the way the UC studies cost repairs (ASABE, per machine
+ * hour) and the Cost Study Repricer treats them: price x percent / the study's hours, which is the study's printed repairs
+ * per hour at the study's price and moves with the farmer's price. A farmer-typed machine has no study hours: its percent is
+ * a yearly amount spread over the hours it runs this year (0 when it has none).
+ */
+export function repairsPerHourOf(e: Equipment, hoursPerYear: number): number {
+  const yearly = e.pricePaid * (e.repairsPctPerYear || 0);
+  if (repairsByHour(e)) return yearly / (e.repairsStudyHours as number);
+  return hoursPerYear > 0 ? yearly / hoursPerYear : 0;
+}
+
+/** Per-hour rates at a given number of hours a year. Owning is a yearly amount spread over the hours the machine actually runs; repairs are per hour (see repairsPerHourOf). */
 export function machineRates(e: Equipment, rates: OwnershipRates, hoursPerYear: number): MachineRates {
   const o = ownership(e, rates);
   const h = hoursPerYear > 0 ? hoursPerYear : 0;
   const ownPerHour = h > 0 ? o.totalPerYear / h : 0;
-  const repairsPerHour = h > 0 ? o.repairsPerYear / h : 0;
+  const repairsPerHour = h > 0 ? repairsPerHourOf(e, h) : 0;
   const fuelLubePerHour = e.fuelLubePerHour || 0;
   const runPerHour = fuelLubePerHour + repairsPerHour;
   return { hoursPerYear: h, ownPerHour, fuelLubePerHour, repairsPerHour, runPerHour, allInPerHour: ownPerHour + runPerHour };
@@ -164,7 +179,9 @@ export function computePlan(plan: Plan): FarmResult {
     const byCrop = crops.map((c, i) => ({ cropId: c.id, name: c.name, hours: hours[i], share: byHours ? hours[i] / total : (customHours > 0 && total > 0 ? shareBy(fallbackBasis, i) * (cropHours / total) : shareBy(fallbackBasis, i)) }));
     const customShare = total > 0 ? customHours / total : 0;
     const r = machineRates(e, farm, total);
-    return { equipmentId: e.id, name: e.name, hoursPerYear: total, cropHours, customHours, ownPerYear: o.totalPerYear, repairsPerYear: o.repairsPerYear,
+    // A per-hour machine's repairs for the year are its hours times the rate; a farmer-typed machine's are its yearly amount.
+    const repairsPerYear = repairsByHour(e) ? r.repairsPerHour * total : o.repairsPerYear;
+    return { equipmentId: e.id, name: e.name, hoursPerYear: total, cropHours, customHours, ownPerYear: o.totalPerYear, repairsPerYear,
       ownPerHour: r.ownPerHour, fuelLubePerHour: r.fuelLubePerHour, repairsPerHour: r.repairsPerHour, runPerHour: r.runPerHour, allInPerHour: r.allInPerHour, byCrop, customShare };
   });
   const ratesById = new Map(machines.map(m => [m.equipmentId, { hoursPerYear: m.hoursPerYear, ownPerHour: m.ownPerHour, fuelLubePerHour: m.fuelLubePerHour, repairsPerHour: m.repairsPerHour, runPerHour: m.runPerHour, allInPerHour: m.allInPerHour } as MachineRates]));
@@ -204,9 +221,10 @@ export function computePlan(plan: Plan): FarmResult {
       const o = ownershipByMachine[k];
       const share = m.byCrop[i].share;
       const hours = m.byCrop[i].hours;
-      // Repairs are a yearly pool; a machine with hours pays by hours, one without shares the pool like ownership.
+      // Repairs follow the hours run. A farmer-typed machine with no hours anywhere shares its yearly amount like ownership;
+      // a per-hour (study) machine that never runs has no repairs.
       const fuelLube = hours * m.fuelLubePerHour;
-      const repairs = m.hoursPerYear > 0 ? hours * m.repairsPerHour : o.repairsPerYear * share;
+      const repairs = m.hoursPerYear > 0 ? hours * m.repairsPerHour : repairsByHour(equipment[k]) ? 0 : o.repairsPerYear * share;
       return { equipmentId: m.equipmentId, name: m.name, share, hours, ownership: o.totalPerYear * share,
         capitalRecovery: o.capitalRecovery * share, interestOnSalvage: o.interestOnSalvage * share, insurance: o.insurance * share, taxes: o.taxes * share,
         running: fuelLube + repairs, fuelLube, repairs };
@@ -227,8 +245,11 @@ export function computePlan(plan: Plan): FarmResult {
     const operationRows = opCosts.map(o => ({ id: o.id, name: o.name, category: o.category, cost: o.perAcre * seasons, assigned: o.assigned }));
 
     // Cash timing comes from the farmer or a study; require valid profiles for both costs and sales.
-    // Interest on operating capital, as the studies charge it: each month's cash spent ahead of sales
-    // carries the operating rate for that month. Without month timing there is nothing to charge it on.
+    // Interest on operating capital, as the studies charge it ("calculated monthly until harvest") and the same way the
+    // Cost Study Repricer recomputes it (operatingInterest in its reprice.ts): each month the cumulative operating cost so
+    // far, not netted against sales, carries the monthly rate, from January through the last harvest month, the last month
+    // with sales (December when there is none). Each month's charge is a cost of that month, so the cash chart carries it.
+    // Without month timing there is nothing to charge it on.
     const hasMonths = isMonthlyProfile(c.costMonths) && isMonthlyProfile(c.revenueMonths);
     let monthly: CropResult['monthly'] = null;
     let interest = 0;
@@ -237,10 +258,12 @@ export function computePlan(plan: Plan): FarmResult {
       const monthlyRate = (farm.operatingInterestRate || 0) / 12;
       const revenueByMonth = c.revenueMonths!.map(w => revenue * w);
       const costsByMonth = c.costMonths!.map(w => operatingBeforeInterest * w);
-      let balance = 0;
-      for (let m = 0; m < 12; m++) {
-        balance += costsByMonth[m] - revenueByMonth[m];
-        const charge = balance > 0 ? balance * monthlyRate : 0;
+      const lastSale = c.revenueMonths!.reduce((last, w, m) => (w > 0 ? m : last), -1);
+      const end = lastSale >= 0 ? lastSale : 11;
+      let cumulative = 0;
+      for (let m = 0; m <= end; m++) {
+        cumulative += costsByMonth[m];
+        const charge = cumulative * monthlyRate;
         costsByMonth[m] += charge;
         interest += charge;
       }
@@ -263,7 +286,7 @@ export function computePlan(plan: Plan): FarmResult {
     let establishment: CropResult['establishment'] = null;
     if (est && est.productionYears > 0 && (est.accumulatedNetCostPerAcre > 0 || est.removalCostPerAcre > 0)) {
       const price = (est.accumulatedNetCostPerAcre + (est.removalCostPerAcre || 0)) * acres;
-      const o = ownership({ pricePaid: price, salvageValue: 0, keepYears: est.productionYears, repairsPctPerYear: 0 } as Equipment, farm);
+      const o = ownership({ pricePaid: price, salvageValue: 0, keepYears: est.productionYears, repairsPctPerYear: 0, repairsStudyHours: null } as Equipment, farm);
       establishment = { capitalRecovery: o.capitalRecovery, insurance: o.insurance, taxes: o.taxes, total: o.totalPerYear, perAcre: acres > 0 ? o.totalPerYear / acres : 0 };
     }
     const totalCost = operating + overheadShare + equipmentShare + (establishment?.total ?? 0);
@@ -336,6 +359,7 @@ export function newEquipmentFromCatalog(entry: CatalogEntry, condition: Conditio
     salvageValue: d.salvageValue,
     fuelLubePerHour: d.fuelLubePerHour ?? 0,
     repairsPctPerYear: d.repairsPctPerYear ?? 0,
+    repairsStudyHours: d.repairsPctPerYear != null ? d.studyHoursPerYear : null,
     citations: d.citations,
     missingFields: [...(d.fuelLubePerHour == null ? ['fuelLubePerHour' as const] : []), ...(d.repairsPctPerYear == null ? ['repairsPctPerYear' as const] : [])],
   };

@@ -107,7 +107,9 @@ export function buildRanging(plan: Plan, cropId: string, factors: number[] = [0.
 export function buildTable5(plan: Plan, result: FarmResult, landRentLabel: string, plantingLabel = (crop: string) => `Planting: ${crop}`): Table5 {
   const machines: Table5Row[] = plan.equipment.map(e => {
     const o = ownership(e, plan.farm);
-    return { equipmentId: e.id, name: e.name, price: e.pricePaid, years: e.keepYears, salvage: Math.min(e.salvageValue, e.pricePaid), capitalRecovery: o.capitalRecovery + o.interestOnSalvage, insurance: o.insurance, taxes: o.taxes, repairs: o.repairsPerYear, total: o.totalPerYear + o.repairsPerYear };
+    // Repairs for the year at this plan's hours (a study machine's repairs are per hour of use).
+    const repairs = result.machines.find(m => m.equipmentId === e.id)?.repairsPerYear ?? o.repairsPerYear;
+    return { equipmentId: e.id, name: e.name, price: e.pricePaid, years: e.keepYears, salvage: Math.min(e.salvageValue, e.pricePaid), capitalRecovery: o.capitalRecovery + o.interestOnSalvage, insurance: o.insurance, taxes: o.taxes, repairs, total: o.totalPerYear + repairs };
   });
   // Perennial plantings are investments: accumulated establishment cost (plus removal) over the production years, salvage zero.
   const investments: Table5Row[] = result.crops.flatMap(r => {
@@ -305,7 +307,7 @@ export function createExportSnapshot(plan: Plan, result: FarmResult, lang: Lang,
     const carried = t6 ? [...t6.carriedBy.map(b => `${nameFor(b.cropId, b.name)} ${Math.round(b.share * 100)}%`), ...(t6.customShare > 0 ? [`${t('uc.t6.custom')} ${Math.round(t6.customShare * 100)}%`] : [])].join(', ') : '';
     return { name: exportText(e.name), condition: x(e.condition === 'new' ? 'conditionNew' : 'conditionUsed'), paid: e.pricePaid, year: e.yearBought, keepYears: e.keepYears,
       hoursPerYear: m?.hoursPerYear ?? 0, cropHours: m?.cropHours ?? 0, customHours: m?.customHours ?? 0,
-      salvage: e.salvageValue, fuelLube: e.fuelLubePerHour, repairsPct: e.repairsPctPerYear, repairsPerYear: o.repairsPerYear, repairsPerHour: m?.repairsPerHour ?? 0,
+      salvage: e.salvageValue, fuelLube: e.fuelLubePerHour, repairsPct: e.repairsPctPerYear, repairsPerYear: m?.repairsPerYear ?? o.repairsPerYear, repairsPerHour: m?.repairsPerHour ?? 0,
       capitalRecovery: o.capitalRecovery, interestOnSalvage: o.interestOnSalvage, insurance: o.insurance, taxes: o.taxes,
       totalPerYear: o.totalPerYear, ownPerHour: m?.ownPerHour ?? 0, allInPerHour: m?.allInPerHour ?? 0,
       capitalRecoveryPerHour: t6?.capitalRecovery ?? 0, insurancePerHour: t6?.insurance ?? 0, taxesPerHour: t6?.taxes ?? 0, carriedBy: carried };

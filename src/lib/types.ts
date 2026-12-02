@@ -146,7 +146,11 @@ export interface Equipment {
   keepYears: number;           // years from now they expect to keep it
   salvageValue: number;        // what they expect to sell it for at the end
   fuelLubePerHour: number;     // fuel and lube per hour of use
-  repairsPctPerYear: number;   // 0.03 means repairs cost 3 percent of the price paid each year, however much it runs
+  repairsPctPerYear: number;   // 0.03 means repairs cost 3 percent of the price paid a year (at repairsStudyHours, when set)
+  // The study's hours a year the percent was worked out at. When set, repairs are a cost per hour of use, as the UC studies
+  // (ASABE) and the Cost Study Repricer charge them: price x percent / these hours, for every hour the machine runs.
+  // Absent for a machine the farmer typed: their percent is a yearly amount, spread over the hours it runs.
+  repairsStudyHours?: number | null;
   // hours per year are not an input: they are the sum of every crop's operation hours on the machine plus custom work hours
   citations: Partial<Record<EquipmentCitedField, Citation>>;
 }
@@ -171,7 +175,7 @@ export interface OwnershipBreakdown {
   taxes: number;               // propertyTaxRate x average value
   insuranceAndTax: number;     // the two above
   totalPerYear: number;        // what it costs to own, however much it runs
-  repairsPerYear: number;      // pricePaid x repairsPctPerYear, also fixed for the year
+  repairsPerYear: number;      // pricePaid x repairsPctPerYear: the yearly repairs at the study's hours, or the farmer's yearly amount
 }
 
 /** Per-hour rates for one machine at the hours it actually runs in this plan. */
@@ -179,7 +183,7 @@ export interface MachineRates {
   hoursPerYear: number;        // crop hours plus custom work hours
   ownPerHour: number;          // ownership / hours, 0 when it has no hours
   fuelLubePerHour: number;
-  repairsPerHour: number;      // repairsPerYear / hours, 0 when it has no hours
+  repairsPerHour: number;      // price x percent / study hours; for a farmer-typed machine repairsPerYear / hours, 0 when it has no hours
   runPerHour: number;          // fuel and lube plus repairs
   allInPerHour: number;        // own plus run
 }

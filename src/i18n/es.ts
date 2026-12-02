@@ -675,7 +675,7 @@ export const es = {
   'equip.rowSummary.derived': 'Comprado {condition} en {year} por {price}, unas {hours} horas al año, {run} por hora de uso, {perHour} en total',
   'equip.rowSummary.noHours': 'Comprado {condition} en {year} por {price}',
   'equip.repairsPct': 'Reparaciones, por ciento del precio cada año',
-  'equip.repairsPct.hint': 'Piezas y taller en el año, sin importar cuánto trabaje. La cifra del estudio es lo que dan sus reparaciones por hora a sus horas.',
+  'equip.repairsPct.hint': 'Las reparaciones se cobran por cada hora que trabaja la máquina, a las reparaciones por hora del estudio ajustadas a su precio. El por ciento es esa tarifa en un año a las horas del estudio.',
   'equip.repairsPct.studyHours': 'El estudio usó esta máquina {hours} horas al año.',
   'equip.repairsPct.study': 'estudio: {pct}%',
   'equip.repairsPct.aria': 'Control de por ciento de reparaciones',

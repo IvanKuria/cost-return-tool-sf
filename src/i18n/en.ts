@@ -684,7 +684,7 @@ export const en = {
   'equip.rowSummary.derived': 'Bought {condition} in {year} for {price}, about {hours} hours a year, {run} an hour to run, {perHour} all in',
   'equip.rowSummary.noHours': 'Bought {condition} in {year} for {price}',
   'equip.repairsPct': 'Repairs, percent of price each year',
-  'equip.repairsPct.hint': 'Parts and shop time for the year, whatever it runs. The study figure is what its repairs per hour work out to at its hours.',
+  'equip.repairsPct.hint': 'Repairs are charged for each hour the machine runs, at the study\'s repairs per hour scaled to your price. The percent is that rate over a year at the study\'s hours.',
   'equip.repairsPct.studyHours': 'The study ran this machine {hours} hours a year.',
   'equip.repairsPct.study': 'study: {pct}%',
   'equip.repairsPct.aria': 'Repairs percent slider',
