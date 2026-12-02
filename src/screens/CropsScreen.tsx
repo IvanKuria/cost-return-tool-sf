@@ -13,6 +13,8 @@ import { useT, useTypeName, useUnit } from '../i18n';
 import type { Key } from '../i18n/en';
 
 const UNIT_KEY: Record<Farm['areaUnit'], Key> = { acres: 'common.acres', beds: 'common.beds', rows100ft: 'common.rows100ft' };
+/** The unit after exactly 1: "1 bed", not "1 beds". */
+const UNIT_ONE_KEY: Record<Farm['areaUnit'], Key> = { acres: 'common.acre', beds: 'common.bed', rows100ft: 'common.row100ft' };
 const CHANNEL_SOLD: Record<SalesChannel, Key> = { market: 'channel.market.sold', csa: 'channel.csa.sold', wholesale: 'channel.wholesale.sold' };
 
 type Panel = { mode: 'closed' } | { mode: 'pick' } | { mode: 'new'; draft: Crop } | { mode: 'edit'; draft: Crop };
@@ -61,11 +63,11 @@ export function CropsScreen({ plan, dispatch, result, editId }: { plan: Plan; di
           }
           const r = result?.crops.find(x => x.cropId === c.id);
           const sales = r ? r.revenue : expectedSales(c, farm);
-          const unitWord = c.area === 1 && farm.areaUnit === 'acres' ? t('common.acre') : t(UNIT_KEY[farm.areaUnit]);
+          const unitWord = t(c.area === 1 ? UNIT_ONE_KEY[farm.areaUnit] : UNIT_KEY[farm.areaUnit]);
           return (
             <Card key={c.id} className="p-4 flex flex-wrap sm:flex-nowrap items-center gap-3">
               <div className="min-w-0 flex-1">
-                <div className="font-semibold text-[17px] truncate">{typeName('crop', c.typeId, c.name)}</div>
+                <div className="font-semibold text-[17px] break-words">{typeName('crop', c.typeId, c.name)}</div>
                 <div className="text-[14px] text-ink-2">
                   {t('crops.rowSummary', {
                     area: num(c.area, 2), unit: unitWord, plantings: c.plantingsPerYear,
@@ -121,7 +123,7 @@ function CustomWork({ plan, dispatch }: { plan: Plan; dispatch: Dispatch<Action>
             return (
               <div key={e.id} className="grid grid-cols-1 sm:grid-cols-[1fr_150px_170px] gap-3 items-end px-4 py-3">
                 <div className="min-w-0">
-                  <div className="font-medium text-[15px] truncate">{name}</div>
+                  <div className="font-medium text-[15px] break-words">{name}</div>
                   {r && (job.hoursPerYear > 0 || job.incomePerYear > 0) && <div className={`text-[13px] tnum ${r.net < 0 ? 'text-loss' : 'text-gain'}`}>{t('custom.net', { amount: money(r.net, { sign: true }) })}</div>}
                 </div>
                 <Field label={t('custom.hoursLabel')}><NumberInput className="w-full" value={job.hoursPerYear} onChange={v => setJob(e.id, { hoursPerYear: v })} aria-label={t('custom.hoursAria', { name })} /></Field>
@@ -254,7 +256,7 @@ function CropForm({ plan, draft, onChange, onSave, onCancel }: { plan: Plan; dra
               return (
                 <div key={e.id} className="flex items-center gap-3 px-4 py-2.5">
                   <div className="min-w-0 flex-1">
-                    <div className="font-medium text-[15px] truncate">{name}</div>
+                    <div className="font-medium text-[15px] break-words">{name}</div>
                     <div className="text-[13px] text-ink-2 tnum">{r && r.hoursPerYear > 0 ? t('crops.machines.perHourSplit', { run: cents(r.runPerHour), all: cents(r.allInPerHour) }) : t('equip.hoursNone')}</div>
                   </div>
                   <NumberInput className="w-[170px]" value={hoursFor(e.id)} onChange={v => setHours(e.id, v)} step={0.1} suffix={t('common.hrsPerAcre')} aria-label={t('crops.machines.aria', { name })} />

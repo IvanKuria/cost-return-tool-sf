@@ -79,7 +79,7 @@ export function EquipmentScreen({ plan, dispatch, result, editId }: { plan: Plan
           return (
             <Card key={e.id} className="p-4 flex flex-wrap items-center gap-4">
               <div className="min-w-0 flex-1 basis-48">
-                <div className="font-semibold text-[17px] truncate">{typeName('equipment', e.typeId, e.name)}</div>
+                <div className="font-semibold text-[17px] break-words">{typeName('equipment', e.typeId, e.name)}</div>
                 <div className="text-[14px] text-ink-2">
                   {incomplete ? t('inputs.incomplete')
                     : total > 0 && r ? t('equip.rowSummary.derived', { condition, year: e.yearBought, price: money(e.pricePaid), hours: hrs(total), perHour: cents(r.allInPerHour), run: cents(r.runPerHour) })

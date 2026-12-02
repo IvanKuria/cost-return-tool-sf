@@ -47,9 +47,9 @@ export default function App() {
   return (
     <div className="min-h-dvh flex flex-col">
       <header className="sticky top-0 z-20 bg-ground border-b border-line">
-        <div className="mx-auto max-w-[1040px] px-4 h-14 flex items-center gap-3 md:gap-4">
-          <div className="font-bold text-[15px] md:text-[16px] tracking-tight leading-tight whitespace-nowrap min-w-0 truncate flex-1 md:flex-none">{t('app.title')}</div>
-          <nav className="hidden md:flex items-center gap-0.5 ml-2 lg:ml-6" aria-label={t('app.steps')}>
+        <div className="mx-auto max-w-[1040px] px-4 min-h-14 py-1 flex items-center gap-3 md:gap-4">
+          <div className="font-bold text-[15px] md:text-[16px] tracking-tight leading-tight min-w-0 flex-1 lg:flex-initial">{t('app.title')}</div>
+          <nav className="hidden lg:flex items-center gap-0.5 ml-6" aria-label={t('app.steps')}>
             {STEPS.map((s, i) => (
               <button key={s.id} onClick={() => go(s.id)}
                 className={`h-9 px-2.5 lg:px-3 rounded-full text-[13px] lg:text-[14px] font-medium whitespace-nowrap transition-colors ${state.step === s.id ? 'bg-ink text-white' : i < idx ? 'text-ink hover:bg-well' : 'text-ink-2 hover:bg-well'}`}>
@@ -68,9 +68,9 @@ export default function App() {
             </div>
           </div>
         </div>
-        <nav className="md:hidden flex border-t border-line" aria-label={t('app.steps')}>
+        <nav className="lg:hidden flex border-t border-line" aria-label={t('app.steps')}>
           {STEPS.map((s, i) => (
-            <button key={s.id} onClick={() => go(s.id)} className={`flex-1 h-10 px-1 text-[12px] font-medium border-b-2 whitespace-nowrap ${state.step === s.id ? 'border-accent text-ink' : 'border-transparent text-ink-2'}`}>{i + 1}. {label(s.id)}</button>
+            <button key={s.id} onClick={() => go(s.id)} className={`flex-1 h-10 px-1 text-[12px] leading-tight font-medium border-b-2 whitespace-nowrap max-[375px]:whitespace-normal ${state.step === s.id ? 'border-accent text-ink' : 'border-transparent text-ink-2'}`}>{i + 1}. {label(s.id)}</button>
           ))}
         </nav>
       </header>

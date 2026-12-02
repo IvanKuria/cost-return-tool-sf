@@ -186,7 +186,7 @@ export function createExportSnapshot(plan: Plan, result: FarmResult, lang: Lang,
   const t = (key: Key, vars?: Record<string, string>): string => (dict[key] as string).replace(/\{(\w+)\}/g, (m, k) => vars?.[k] ?? m);
   const x = (field: string) => t(`export.${field}` as Key);
   const locale = lang === 'es' ? 'es-US' : 'en-US';
-  const moneyText = (n: number) => `${n < 0 ? '-' : ''}$${Math.abs(round(n)).toLocaleString('en-US')}`;
+  const moneyText = (n: number) => `${round(n) < 0 ? '-' : ''}$${Math.abs(round(n)).toLocaleString('en-US')}`;
   const numText = (n: number, digits = 2) => n.toLocaleString('en-US', { maximumFractionDigits: digits });
   const pctText = (fraction: number) => `${numText(fraction * 100, 3)}%`;
   const cropName = (crop: Crop) => exportText(lang === 'es' ? cropNames[crop.typeId] ?? crop.name : crop.name);

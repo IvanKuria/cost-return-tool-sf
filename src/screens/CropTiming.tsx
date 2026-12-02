@@ -75,7 +75,7 @@ export function CropTiming({ crop, onChange, yearlyCosts, yearlySales }: { crop:
               const dollars = yearly * (total > 0 && row ? pct / total : 0);
               return <div key={i} className="min-w-0">
                 <div className="text-[12px] text-ink-2 text-center mb-1">{t(`month.${i}` as Key)}</div>
-                <NumberInput plain value={pct} onChange={v => setCell(field, i, v)} min={0} max={100} className="h-10" aria-label={t('timing.cellAria', { month: t(`monthLong.${i}` as Key) })} />
+                <NumberInput plain value={pct} onChange={v => setCell(field, i, v)} min={0} max={100} className="h-10 [&_input]:px-1" aria-label={t('timing.cellAria', { month: t(`monthLong.${i}` as Key) })} />
                 <div className="text-[11px] text-ink-3 text-center mt-1 tnum truncate" title={money(dollars)}>{row ? money(dollars) : ''}</div>
               </div>;
             })}

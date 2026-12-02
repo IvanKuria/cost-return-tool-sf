@@ -1,7 +1,9 @@
 import { useEffect, useReducer } from 'react';
 import { cropDefaultsFromStudy, studyById, studyHoursFromRepairsCitation } from '../data/studies';
 import { STUDY_INSURANCE_RATE, STUDY_PROPERTY_TAX_RATE } from './rates';
-import type { Citation, Crop, CustomWorkJob, Equipment, Farm, Plan } from './types';
+import type { AreaUnit, Citation, Crop, CustomWorkJob, Equipment, Farm, Plan } from './types';
+// engine imports uid from here; both sides only call each other at run time, so the cycle is safe.
+import { toAcres } from './engine';
 
 export type Step = 'farm' | 'equipment' | 'crops' | 'results' | 'sources';
 export const STEPS: { id: Step; label: string }[] = [
@@ -23,7 +25,21 @@ export type Action =
   | { type: 'equipment.update'; id: string; patch: Partial<Equipment> }
   | { type: 'equipment.remove'; id: string }
   | { type: 'customWork.set'; jobs: CustomWorkJob[] }
+  | { type: 'areaUnit'; unit: AreaUnit }
   | { type: 'reset'; state: State };
+
+/**
+ * Measure land another way and keep the same land: each crop's area is converted at the current bed size and rounded to
+ * 2 decimals (2 acres is 348.48 beds of 100 ft by 30 in). Crop areas are the only figures stored in the farm's unit;
+ * rent, yields and costs stay per acre.
+ */
+export function switchAreaUnit(plan: Plan, unit: AreaUnit): Plan {
+  const from = plan.farm, to = { ...plan.farm, areaUnit: unit };
+  const perUnit = toAcres(1, to);
+  if (unit === from.areaUnit || !(perUnit > 0)) return { ...plan, farm: to };
+  const round2 = (n: number) => Math.round(n * 100) / 100;
+  return { ...plan, farm: to, crops: plan.crops.map(c => ({ ...c, area: round2(toAcres(c.area, from) / perUnit) })) };
+}
 
 /**
  * A plan with nothing filled in. Money fields start at 0 rather than at a guessed number.
@@ -50,6 +66,7 @@ export function reducer(s: State, a: Action): State {
     case 'equipment.update': return { ...s, plan: { ...s.plan, equipment: s.plan.equipment.map(e => e.id === a.id ? { ...e, ...a.patch } : e) } };
     case 'equipment.remove': return { ...s, plan: { ...s.plan, equipment: s.plan.equipment.filter(e => e.id !== a.id) } };
     case 'customWork.set': return { ...s, plan: { ...s.plan, customWork: a.jobs } };
+    case 'areaUnit': return { ...s, plan: switchAreaUnit(s.plan, a.unit) };
     case 'reset': return a.state;
   }
 }

@@ -1,7 +1,7 @@
 import { restoreSourceValue, sourceDisplayValue } from '../lib/source';
 import { useState, type Dispatch } from 'react';
 import { inputPatch, isMissing } from '../lib/inputs';
-import { uid, type Action } from '../lib/store';
+import { EMPTY_PLAN, uid, type Action } from '../lib/store';
 import type { AllocationBasis, AreaUnit, EquipmentBasis, Farm, FarmCitedField, FarmResult, OverheadItem, Plan } from '../lib/types';
 import { METHOD } from '../lib/engine';
 import { Button, Card, Choice, Field, Input, NumberInput, Select, SourceTag, money } from '../ui';
@@ -38,7 +38,11 @@ export function FarmScreen({ plan, dispatch }: { plan: Plan; dispatch: Dispatch<
 
   return (
     <div className="max-w-[680px] mx-auto">
-      <h1 className="text-[28px] font-bold tracking-tight">{t('farm.title')}</h1>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h1 className="text-[28px] font-bold tracking-tight">{t('farm.title')}</h1>
+        {/* Clears the whole plan, the example farm included, after a confirm. */}
+        <Button variant="secondary" onClick={() => { if (window.confirm(t('farm.startFresh.confirm'))) dispatch({ type: 'reset', state: { step: 'farm', plan: EMPTY_PLAN } }); }}>{t('farm.startFresh')}</Button>
+      </div>
       <p className="mt-1 text-ink-2">{t('farm.intro')}</p>
 
       <Card className="mt-6 p-5 flex flex-col gap-5">
@@ -55,7 +59,7 @@ export function FarmScreen({ plan, dispatch }: { plan: Plan; dispatch: Dispatch<
         <Field label={t('farm.landUnit')}>
           <Choice<AreaUnit>
             value={farm.areaUnit}
-            onChange={areaUnit => set({ areaUnit })}
+            onChange={unit => dispatch({ type: 'areaUnit', unit })}
             options={[
               { value: 'acres', label: t('farm.landUnit.acres') },
               { value: 'beds', label: t('farm.landUnit.beds') },
@@ -99,7 +103,7 @@ export function FarmScreen({ plan, dispatch }: { plan: Plan; dispatch: Dispatch<
         {items.map(o => (
           <div key={o.id} className="grid grid-cols-1 sm:grid-cols-[1fr_210px_auto] gap-2 items-start">
             <div className="min-w-0">
-              <Input className="min-w-0" value={o.name} onChange={e => setItem(o.id, { name: e.target.value })} placeholder={t('farm.overhead.namePlaceholder')} aria-label={t('farm.overhead.nameAria')} />
+              <Input className="min-w-0" value={o.name} title={o.name || undefined} onChange={e => setItem(o.id, { name: e.target.value })} placeholder={t('farm.overhead.namePlaceholder')} aria-label={t('farm.overhead.nameAria')} />
               {o.citation && <div className="mt-1"><SourceTag citation={o.citation} value={o.amountPerYear} onRestore={o.citation.value != null ? () => setItem(o.id, { amountPerYear: o.citation!.value as number }) : undefined} /></div>}
             </div>
             <NumberInput className="w-full" value={o.amountPerYear} onChange={v => setItem(o.id, { amountPerYear: v })} prefix="$" suffix={t('common.perYear')} aria-label={t('farm.overhead.amountAria')} />

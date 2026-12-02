@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { en, type Key } from './en';
 import { es } from './es';
 import { cropNames } from './names';
@@ -35,8 +35,9 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   const setLang = useCallback((l: Lang) => {
     setLangState(l);
     try { localStorage.setItem(STORAGE, l); } catch { /* ignore */ }
-    document.documentElement.lang = l;
   }, []);
+  // The page language follows the chosen one from the first render, so a saved Spanish choice is read as Spanish.
+  useEffect(() => { document.documentElement.lang = lang; }, [lang]);
   const t = useCallback((key: Key, vars?: Vars) => fill(DICT[lang][key] ?? en[key], vars), [lang]);
   const value = useMemo(() => ({ lang, setLang, t }), [lang, setLang, t]);
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

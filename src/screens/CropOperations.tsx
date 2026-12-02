@@ -85,7 +85,7 @@ export function CropOperations({ crop, farm, equipment, rates, seasons, onChange
               {machineOps.map(op => (
                 <div key={op.id} className="grid grid-cols-1 sm:grid-cols-[1fr_220px] gap-2 items-center px-4 py-2.5">
                   <div className="min-w-0">
-                    <div className="text-[15px] truncate">{nameOf(op)}</div>
+                    <div className="text-[15px] break-words">{nameOf(op)}</div>
                     <div className="text-[13px] text-ink-2 tnum">{t('ops.hoursShort', { hours: num(op.machineHoursPerAcre, 2) })} {t('common.perAcre')}</div>
                   </div>
                   {whoSelect(op, `${t('ops.who')}: ${nameOf(op)}`)}
@@ -115,8 +115,8 @@ export function CropOperations({ crop, farm, equipment, rates, seasons, onChange
                     <div className="flex items-center gap-3 px-3 py-2">
                       <input type="checkbox" className="size-5 accent-[var(--color-accent)] shrink-0" checked={op.enabled} onChange={e => update(op.id, { enabled: e.target.checked })} aria-label={t('ops.on', { name: nameOf(op) })} />
                       <button type="button" className="min-w-0 flex-1 text-left" onClick={() => setOpen(s => ({ ...s, [op.id]: !isOpen }))} aria-expanded={isOpen} aria-label={t('ops.expand', { name: nameOf(op) })}>
-                        <div className="text-[15px] truncate">{nameOf(op)}</div>
-                        {who && <div className="text-[12.5px] text-ink-2 truncate">{who}, {t('ops.hoursShort', { hours: num(op.machineHoursPerAcre, 2) })}</div>}
+                        <div className="text-[15px] break-words">{nameOf(op)}</div>
+                        {who && <div className="text-[12.5px] text-ink-2 break-words">{who}, {t('ops.hoursShort', { hours: num(op.machineHoursPerAcre, 2) })}</div>}
                       </button>
                       <div className="tnum text-[14px] text-loss whitespace-nowrap">{money(-cost.perAcre)}</div>
                     </div>

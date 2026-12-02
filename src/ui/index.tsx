@@ -179,7 +179,8 @@ export function SourceTag({ citation, value, missing = false, onRestore, restore
 
 export const money = (n: number, opts: { sign?: boolean } = {}) => {
   const abs = Math.abs(Math.round(n)).toLocaleString('en-US');
-  if (n < 0) return `−$${abs}`;
+  // The sign follows the rounded figure, so -0.4 reads $0, never "−$0".
+  if (Math.round(n) < 0) return `−$${abs}`;
   return (opts.sign ? '+' : '') + `$${abs}`;
 };
 export const cents = (n: number) => `$${n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;

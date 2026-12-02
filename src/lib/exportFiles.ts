@@ -305,10 +305,11 @@ export async function buildPdf(snapshot: ExportSnapshot, options: { includeDetai
   const text = (v: string) => v.replace(/−/g, '-').replace(/[  ]/g, ' ').replace(/[‘’]/g, "'").replace(/[“”]/g, '"');
   const upper = (v: string) => v.toLocaleUpperCase(locale);
   const cap = (v: string) => v.charAt(0).toLocaleUpperCase(locale) + v.slice(1);
-  const money = (n: number) => `${n < 0 ? '-' : ''}$${Math.abs(Math.round(n)).toLocaleString('en-US')}`;
+  // A sign only on a figure that is negative as printed: -0.4 prints $0, never "-$0".
+  const money = (n: number) => `${Math.round(n) < 0 ? '-' : ''}$${Math.abs(Math.round(n)).toLocaleString('en-US')}`;
   // UC tables print whole dollars with no sign or symbol for costs; only a loss carries a minus.
   const whole = (n: number) => `${Math.round(n) < 0 ? '-' : ''}${Math.abs(Math.round(n)).toLocaleString('en-US')}`;
-  const cents = (n: number) => `${n < 0 ? '-' : ''}${Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  const cents = (n: number) => `${Math.round(n * 100) < 0 ? '-' : ''}${Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
   const num = (n: number) => n.toLocaleString('en-US', { maximumFractionDigits: 2 });
   const M = 16; // margin
   const TOP = 16;
