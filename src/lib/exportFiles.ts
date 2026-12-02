@@ -1,3 +1,4 @@
+import type { CellHookData } from 'jspdf-autotable';
 import type { CashRow, ExportSnapshot, ValueKind } from './exportData';
 import { buildCashFlowCsv } from './exportData';
 
@@ -291,6 +292,75 @@ export async function buildWorkbook(snapshot: ExportSnapshot): Promise<Uint8Arra
 
 type Doc = import('jspdf').jsPDF;
 
+// Footnotes: table cells hold short labels and figures; long text (study titles, quoted lines, notes) is numbered and
+// printed under the table, with a raised number in the cell it belongs to.
+
+/** Numbered notes for one PDF. A text keeps the number it was first given, so a note shared by several rows is printed once. */
+class Footnotes {
+  private numbers = new Map<string, number>();
+  private unprinted: { n: number; text: string }[] = [];
+  /** The note's number, new or already given; null when there is no text. */
+  mark(text: string | null | undefined): number | null {
+    const t = text?.replace(/\s+/g, ' ').trim();
+    if (!t) return null;
+    const known = this.numbers.get(t);
+    if (known) return known;
+    const n = this.numbers.size + 1;
+    this.numbers.set(t, n);
+    this.unprinted.push({ n, text: t });
+    return n;
+  }
+  /** The notes numbered since the last call, to print under the table that first used them. */
+  take(): { n: number; text: string }[] { const out = this.unprinted; this.unprinted = []; return out; }
+}
+
+/** The marker joins the last word with a no-break space, so the number never wraps away from its word. */
+const MARK = ' ';
+const MARK_AT_END = / (\d+(?:,\d+)*)$/;
+function withMarks(text: string, nums: (number | null)[] = []): string {
+  const n = [...new Set(nums.filter((x): x is number => x != null))].sort((a, b) => a - b);
+  return n.length ? `${text}${MARK}${n.join(',')}` : text;
+}
+/** autoTable hooks that print the numbers withMarks added as superscripts. The plain number is measured with the cell, so
+ *  the column leaves room for it and nothing is clipped; it is then drawn smaller and raised after the line's last word. */
+function markHooks(doc: Doc) {
+  type Mark = { line: number; text: string; w: number };
+  const SUP = 0.68;
+  return {
+    // autoTable has applied the cell's font when this runs.
+    willDrawCell(d: CellHookData) {
+      const s = d.cell.styles, gap = (s.fontSize / doc.internal.scaleFactor) * 0.12;
+      const marks: Mark[] = [];
+      d.cell.text = d.cell.text.map((line, i) => {
+        const m = MARK_AT_END.exec(line);
+        if (!m) return line;
+        doc.setFontSize(s.fontSize * SUP);
+        const w = doc.getTextWidth(m[1]) + gap;
+        doc.setFontSize(s.fontSize);
+        marks.push({ line: i, text: m[1], w });
+        const bare = line.slice(0, m.index);
+        // Right-aligned text is placed by its width, so trailing spaces as wide as the number move it left to make room.
+        return s.halign === 'right' ? bare + ' '.repeat(Math.ceil(w / doc.getTextWidth(' '))) : bare;
+      });
+      if (marks.length) (d.cell as unknown as { marks?: Mark[] }).marks = marks;
+    },
+    didDrawCell(d: CellHookData) {
+      const marks = (d.cell as unknown as { marks?: Mark[] }).marks;
+      if (!marks) return;
+      const s = d.cell.styles, fs = s.fontSize / doc.internal.scaleFactor;
+      const lh = fs * doc.getLineHeightFactor(), n = d.cell.text.length, pos = d.cell.getTextPos();
+      // The first baseline, as autoTable sets it (its text sits 2 - 1.15 font sizes below the top).
+      const top = pos.y + fs * (2 - 1.15) - (s.valign === 'middle' ? (n / 2) * lh : s.valign === 'bottom' ? n * lh : 0);
+      for (const m of marks) {
+        const x = s.halign === 'right' ? pos.x - m.w + fs * 0.12 : pos.x + doc.getTextWidth(d.cell.text[m.line] ?? '') + fs * 0.12;
+        doc.setFontSize(s.fontSize * SUP);
+        doc.text(m.text, x, top + m.line * lh - fs * 0.36);
+        doc.setFontSize(s.fontSize);
+      }
+    },
+  };
+}
+
 export async function buildPdf(snapshot: ExportSnapshot, options: { includeDetails?: boolean; sourcesUrl?: string } = {}): Promise<Uint8Array<ArrayBuffer>> {
   const [{ jsPDF }, { autoTable }] = await Promise.all([import('jspdf'), import('jspdf-autotable')]);
   const L = snapshot.labels;
@@ -313,7 +383,7 @@ export async function buildPdf(snapshot: ExportSnapshot, options: { includeDetai
   const num = (n: number) => n.toLocaleString('en-US', { maximumFractionDigits: 2 });
   const M = 16; // margin
   const TOP = 16;
-  const BOTTOM = 18;
+  const BOTTOM = 24; // clear of the footer's link and page line
   const HEAD_END = 33; // where the body starts under a table header block
   let y = TOP;
   const pageWidth = () => doc.internal.pageSize.getWidth();
@@ -338,7 +408,9 @@ export async function buildPdf(snapshot: ExportSnapshot, options: { includeDetai
     font(10.5); doc.text(text(upper(L.publisher)), center(), y0, { align: 'center' }); y0 += 4.8;
     font(11, 'bold');
     const { prefix } = splitTitle(title);
-    const shown = continued ? `${prefix || ucTitle(title)} ${upper(L.continued)}`.trim() : ucTitle(title);
+    // A continued page names its table in full when that fits on one line, else by its number.
+    const full = `${ucTitle(title)} (${upper(L.continued)})`;
+    const shown = !continued ? ucTitle(title) : doc.getTextWidth(text(full)) <= pageWidth() - 2 * M ? full : `${prefix || ucTitle(title)} ${upper(L.continued)}`.trim();
     const lines: string[] = doc.splitTextToSize(text(shown), pageWidth() - 2 * M);
     doc.text(lines, center(), y0, { align: 'center' }); y0 += lines.length * 4.8;
     font(10.5); doc.text(text(place), center(), y0, { align: 'center' }); y0 += 6;
@@ -369,11 +441,35 @@ export async function buildPdf(snapshot: ExportSnapshot, options: { includeDetai
     y += lines.length * lh + 2;
   };
   const note = (s: string) => para(s, 8.5, 'italic');
+  const fn = new Footnotes();
+  const marks = markHooks(doc);
+  const seeNote = (n: number | null) => `${snapshot.lang === 'es' ? 'ver nota' : 'see note'} ${n}`;
+  /** The notes numbered since the last call, as a list under the table: a raised number, then the text with a hanging indent. */
+  const flushNotes = () => {
+    const notes = fn.take();
+    if (!notes.length) return;
+    const size = 8.5, lh = size * 0.42, indent = 5, width = pageWidth() - 2 * M - indent;
+    ensure(2 * lh + 4);
+    y += 1;
+    rule(y, 0.2, M, M + 30);
+    y += lh + 1;
+    for (const { n, text: t } of notes) {
+      font(size);
+      const lines: string[] = doc.splitTextToSize(text(t), width);
+      ensure(Math.min(lines.length, 3) * lh);
+      font(size * 0.7); doc.text(String(n), M, y - size * 0.13);
+      font(size);
+      for (const line of lines) { ensure(lh); doc.text(line, M + indent, y); y += lh; }
+      y += 0.8;
+    }
+    y += 2;
+  };
   // Run-in head, as UC writes "Farm. The hypothetical farm consists of ..."
   const runIn = (head: string, body: string) => {
     font(10.5, 'bold');
-    const headText = `${text(head)}. `;
-    const headW = doc.getTextWidth(headText);
+    // jsPDF measures a trailing space as nothing, so the gap after the bold head is added on its own.
+    const headText = `${text(head)}.`;
+    const headW = doc.getTextWidth(headText) + 1.6;
     font(10.5);
     const width = pageWidth() - 2 * M;
     const first: string[] = doc.splitTextToSize(text(body), width - headW);
@@ -387,7 +483,8 @@ export async function buildPdf(snapshot: ExportSnapshot, options: { includeDetai
     y += (1 + rest.length) * lh + 3;
   };
 
-  type Cell = { text: string; bold?: boolean; italic?: boolean; align?: 'left' | 'right' | 'center' };
+  /** A table cell; `marks` are footnote numbers, drawn raised after its text. */
+  type Cell = { text: string; bold?: boolean; italic?: boolean; align?: 'left' | 'right' | 'center'; marks?: (number | null)[] };
   type Row = Cell[] & { ruled?: boolean };
   const cell = (t: string, extra: Partial<Cell> = {}): Cell => ({ text: t, ...extra });
   const amt = (n: number, bold = false): Cell => ({ text: whole(n), bold });
@@ -405,9 +502,13 @@ export async function buildPdf(snapshot: ExportSnapshot, options: { includeDetai
     const left = opts.tableWidth ? (pageWidth() - opts.tableWidth) / 2 : M;
     autoTable(doc, {
       startY: y,
-      head: heads.map(h => h.map(text)),
-      body: body.map(r => r.map(c => text(c.text))),
+      // Text is cleaned before the footnote numbers are joined on: cleaning turns the no-break space into a plain one.
+      head: heads.map(h => h.map(v => { const m = /^(.*?) ([\d,]+)$/s.exec(v); return m ? `${text(m[1])}${MARK}${m[2]}` : text(v); })),
+      body: body.map(r => r.map(c => withMarks(text(c.text), c.marks))),
       showHead: head == null ? 'never' : 'everyPage',
+      rowPageBreak: 'avoid',
+      willDrawCell: marks.willDrawCell,
+      didDrawCell: marks.didDrawCell,
       margin: { top: titleForTable ? HEAD_END : TOP, bottom: BOTTOM, left, right: left },
       tableWidth: opts.tableWidth ?? 'auto',
       styles: { font: FONT, fontSize: opts.fontSize ?? 9, cellPadding: { top: 0.5, bottom: 0.5, left: 1.2, right: 1.2 }, textColor: ink, lineColor: ink, lineWidth: 0, overflow: 'linebreak', valign: 'top' },
@@ -509,12 +610,20 @@ export async function buildPdf(snapshot: ExportSnapshot, options: { includeDetai
     tablePage(L.t1Title.replace('{crop}', tb.name));
     const w = pageWidth() - 2 * M;
     if (detail) {
-      const trios: Row[] = [];
-      for (let i = 0; i < detail.inputs.length; i += 3) {
-        const trio = [detail.inputs[i], detail.inputs[i + 1], detail.inputs[i + 2]];
-        trios.push(plain(trio.flatMap(v => [cell(v ? `${v.label}:` : '', { italic: true }), cell(v?.value ?? '')])));
+      // Two inputs a line, each label wide enough for one line. A value too long for its cell (the study's full title)
+      // is a footnote under this table, so the grid keeps to short figures.
+      const labelW = w * 0.2, valueW = w * 0.3;
+      font(8.5);
+      const pairs: Row[] = [];
+      for (let i = 0; i < detail.inputs.length; i += 2) {
+        pairs.push(plain([detail.inputs[i], detail.inputs[i + 1]].flatMap(v => {
+          if (!v) return [cell(''), cell('')];
+          const long = doc.getTextWidth(text(v.value)) > valueW - 3;
+          const n = long ? fn.mark(`${v.label}: ${v.value}`) : null;
+          return [cell(`${v.label}:`, { italic: true, marks: [n] }), cell(long ? seeNote(n) : v.value)];
+        })));
       }
-      table(null, trios, { fontSize: 8.5, rightFrom: 99, widths: [w * 0.12, w * 0.21, w * 0.12, w * 0.21, w * 0.12, w * 0.22] });
+      table(null, pairs, { fontSize: 8.5, rightFrom: 99, widths: [labelW, valueW, labelW, valueW] });
       y -= 1;
     }
     const body: Row[] = [];
@@ -539,7 +648,7 @@ export async function buildPdf(snapshot: ExportSnapshot, options: { includeDetai
     body.push(total(L.t1NetOperating, [...blank(5), amt(tb.netAboveOperating), cell('')]));
     body.push(total(L.t1NetTotal, [...blank(5), amt(tb.netAboveTotal), cell('')]));
     table([L.t1Operation, L.t1Time, L.t1Labor, L.t1Flr, L.t1Materials, L.t1Custom, L.t1Total], body.map(r => Object.assign(r.slice(0, -1), { ruled: r.ruled })),
-      { fontSize: 8.5, widths: [w * 0.34, w * 0.09, w * 0.11, w * 0.12, w * 0.11, w * 0.11, w * 0.12] });
+      { fontSize: 8.5, widths: [w * 0.38, w * 0.08, w * 0.10, w * 0.12, w * 0.10, w * 0.11, w * 0.11] });
     note(`${L.t1Caption} ${L.t1PerAcreNote.replace('{acres}', num(tb.acres)).replace('{plantings}', num(tb.plantings))}`);
     if (detail && (detail.timing.costs || detail.timing.sales)) {
       for (const start of [0, 6]) {
@@ -549,6 +658,7 @@ export async function buildPdf(snapshot: ExportSnapshot, options: { includeDetai
         table(['%', ...snapshot.cashFlow.months.slice(start, start + 6).map(upper)], [plain([cell(L.timingCosts.replace(/, .*$/, '')), ...pct(detail.timing.costs)]), plain([cell(L.timingSales.replace(/, .*$/, '')), ...pct(detail.timing.sales)])], { fontSize: 8.5, widths: [lw, ...Array<number>(6).fill(mw)] });
       }
     }
+    flushNotes();
   }
 
   // ---- Table 4: ranging analysis (portrait) ----
@@ -590,14 +700,22 @@ export async function buildPdf(snapshot: ExportSnapshot, options: { includeDetai
   // ---- Hourly equipment costs ----
   if (snapshot.table6.length) {
     tablePage(L.t6Title);
-    const body: Row[] = snapshot.table6.map(m => {
+    // The cost table holds figures only: a machine with no hours carries a footnote, and the crop and custom split of the
+    // hours is a column of the second table, beside the crops that carry the machine.
+    const costs: Row[] = [], shares: Row[] = [];
+    for (const m of snapshot.table6) {
       const carried = [...m.carriedBy.map(b => `${b.name} ${Math.round(b.share * 100)}%`), ...(m.customShare > 0 ? [`${L.t6Custom} ${Math.round(m.customShare * 100)}%`] : [])].join(', ');
-      if (m.hours <= 0) return plain([cell(m.name), cell('0'), cell(L.t6None, { italic: true, align: 'left' }), ...blank(6), cell(carried, { align: 'left' })]);
-      return plain([cell(m.name), cell(`${num(m.hours)}\n${L.t6HoursSplit.replace('{crop}', num(m.cropHours)).replace('{custom}', num(m.customHours))}`), cell(cents(m.capitalRecovery)), cell(cents(m.insurance)), cell(cents(m.taxes)), cell(cents(m.repairs)), cell(cents(m.fuelLube)), cell(cents(m.totalOperating)), cell(cents(m.totalCost)), cell(carried, { align: 'left' })]);
-    });
-    table([L.t6Machine, L.t6Hours, L.t6CapitalRecovery, L.t6Insurance, L.t6Taxes, L.t6Repairs, L.t6FuelLube, L.t6TotalOperating, L.t6TotalCost], body.map(r => r.slice(0, -1) as Row), { fontSize: 8, widths: [34, 18, ...Array<number>(7).fill((pageWidth() - 2 * M - 52) / 7)] });
+      const idle = m.hours <= 0;
+      costs.push(idle
+        ? plain([cell(m.name, { marks: [fn.mark(L.t6None)] }), cell('0'), ...blank(7)])
+        : plain([cell(m.name), cell(num(m.hours)), cell(cents(m.capitalRecovery)), cell(cents(m.insurance)), cell(cents(m.taxes)), cell(cents(m.repairs)), cell(cents(m.fuelLube)), cell(cents(m.totalOperating)), cell(cents(m.totalCost))]));
+      shares.push(plain([cell(m.name), cell(idle ? '0' : L.t6HoursSplit.replace('{crop}', num(m.cropHours)).replace('{custom}', num(m.customHours))), cell(carried)]));
+    }
+    const t6w = pageWidth() - 2 * M;
+    table([L.t6Machine, L.t6Hours, L.t6CapitalRecovery, L.t6Insurance, L.t6Taxes, L.t6Repairs, L.t6FuelLube, L.t6TotalOperating, L.t6TotalCost], costs, { fontSize: 8, widths: [t6w * 0.2, ...Array<number>(8).fill(t6w * 0.1)] });
+    flushNotes();
     ensure(25);
-    table([L.t6Machine, L.t6CarriedBy], body.map(r => plain([r[0], r[r.length - 1]])), { fontSize: 9, rightFrom: 2, widths: [52, 'auto'] });
+    table([L.t6Machine, L.t6Hours, L.t6CarriedBy], shares, { fontSize: 9, rightFrom: 99, widths: [t6w * 0.24, t6w * 0.3, 'auto'] });
     note(L.t6Caption);
   }
 
@@ -607,7 +725,8 @@ export async function buildPdf(snapshot: ExportSnapshot, options: { includeDetai
     const cw = snapshot.customWork;
     const body: Row[] = cw.jobs.map(j => plain([cell(j.name), cell(j.machineName, { align: 'left' }), cell(num(j.hours)), amt(j.income), amt(j.cost), amt(j.net)]));
     body.push(total(L.cwTotal, [cell(''), cell(num(cw.jobs.reduce((a, j) => a + j.hours, 0))), amt(cw.income), amt(cw.cost), amt(cw.net)]));
-    table([L.cwJob, L.cwMachine, L.cwHours, L.cwPaid, `${L.cwCost} (${L.cwCostNote})`, L.cwNet], body, { fontSize: 8.5, rightFrom: 2 });
+    table([L.cwJob, L.cwMachine, L.cwHours, L.cwPaid, withMarks(L.cwCost, [fn.mark(`${L.cwCost}: ${L.cwCostNote}.`)]), L.cwNet], body, { fontSize: 8.5, rightFrom: 2 });
+    flushNotes();
     note(L.cwCaption);
   }
 
@@ -630,8 +749,11 @@ export async function buildPdf(snapshot: ExportSnapshot, options: { includeDetai
     ensure(40);
     para([s.title, s.year, s.region].filter(v => v != null).join(', '), 10.5, 'bold');
     para(s.url, 8.5, 'italic');
-    const body = s.items.map(it => plain([cell(it.owner), cell(it.what), cell(it.value, { align: 'right' }), cell(String(it.page), { align: 'right' }), cell(it.quote, { italic: true, align: 'left' })]));
-    table([L.owner, L.field, L.citedValue, L.page, L.quote], body, { fontSize: 8, rightFrom: 2, widths: [30, 42, 22, 12, 'auto'] });
+    // The quoted line from the study is a footnote on what it supports; the same line quoted twice keeps one number.
+    const body = s.items.map(it => plain([cell(it.owner), cell(it.what, { marks: [fn.mark(it.quote ? `"${it.quote}"` : null)] }), cell(it.value, { align: 'right' }), cell(String(it.page), { align: 'right' })]));
+    const sw = pageWidth() - 2 * M;
+    table([L.owner, L.field, L.citedValue, L.page], body, { fontSize: 8.5, rightFrom: 2, widths: [sw * 0.3, sw * 0.42, sw * 0.18, sw * 0.1] });
+    flushNotes();
   }
   if (snapshot.sources.methods.length) {
     heading(L.methods);
